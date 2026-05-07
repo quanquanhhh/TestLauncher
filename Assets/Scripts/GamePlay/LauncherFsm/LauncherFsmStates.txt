@@ -1,0 +1,85 @@
+LauncherFSM State 说明（基于当前代码）
+
+1) LauncherSetUpView
+- 进入方法: OnEnter(IFsm<LauncherFsm> fsm)
+- 主要工作:
+  - CheckStorage(): 初始化并注册本地存储对象
+    * BaseInfo / PhotoInfo / DailyInfo / ActivityInfo / StatisticsInfo
+  - ViewUtility.SetUpViewSize(): 适配视图尺寸
+  - ScreenSecurity.EnableAndroidSecureFlag(): Android防截屏标记
+  - ShowLoading(fsm):
+    * 通过 Resources.Load("Loading/Loading") 实例化加载界面
+    * 设置 Canvas sortingLayerName = "Loading"
+    * 记录 fsm.Owner.LoadingView
+    * 初始化 PhotoArea 的 UICoverFlow 轮播内容（img0~img6）
+    * 完成后 ChangeState<LauncherBootstrap>(fsm)
+- 初始进度: stepDeltaProgress = 5
+
+2) LauncherBootstrap
+- 进入方法: OnEnter(IFsm<LauncherFsm> fsm)（async）
+- 主要工作:
+  - 并行执行:
+    * InitSdkAsync(): 初始化配置与平台SDK
+    * InitYooAssetAsync(): 初始化资源包、播放模式、清单、下载器
+  - 串行执行:
+    * LoadConfigAsync(): 读取配置（优先Web，失败回退Resources/Config/gameconfigs）
+  - 下载策略:
+    * 非离线且未超时: DownloadMissingBundlesWithDeadline()
+      - 在剩余加载时限内尝试下载缺失bundle
+      - 超时则后台预热下载（下次启动受益）
+    * 离线/超时: StartWarmupDownloadIfPossible()
+  - 结束前将进度拉到至少85%，并切换到 LauncherGame
+- 关键辅助方法:
+  - ShouldUseOfflineResource()
+  - CreateInitializeOperation(...)
+  - UpdateManifestWithFallback(...)
+  - UpdateLocalManifest(...)
+  - CollectMustDownloadTags()
+  - CreateDownloader(...)
+  - OnDownloadProgress(...)
+  - CheckWebConfig()/LoadConfigFromWeb()/ProbeRemoteManifestHost()
+- 初始进度: stepDeltaProgress = 8
+
+3) LauncherGame
+- 进入方法: OnEnter(IFsm<LauncherFsm> fsm)
+- 主要工作:
+  - InitGameFsm():
+    * EnterGameDeal():
+      - 首装/会话统计上报
+      - 初始化默认设置项（music/audio/shake/autosize）
+      - 初始化道具货币初始值
+      - 处理本地化语言选择
+      - 处理VIP过期状态与通知
+      - 应用音频开关到 AudioModule
+    * ItemUtility.Instance.OnInit()
+    * TileManager.Instance.InitData()
+    * GameFsm.Instance.OnInit()
+    * PushNotification.Instance.AddNotifications()
+    * FirebaseNotification.Instance.OnInit()
+    * GameFsm.Instance.ToState<GameStateLobby>()
+  - 进入后设置 fsm.Owner.accumulateProgress = 80
+
+
+非State但与流程强相关：LauncherFsm 本体
+
+A) Initialize()
+- 构建FSM管理器与状态实例（LauncherSetUpView / LauncherBootstrap / LauncherGame）
+- InitRoot(): 绑定 Mgr/UIRoot 并 DontDestroyOnLoad
+- 订阅 Event: GameUIFinished
+
+B) Start()
+- MarkLaunchBegin()
+- 从 LauncherSetUpView 启动FSM
+
+C) Update()
+- 平滑推进显示进度（displayProgress <- accumulateProgress）
+- accumulateProgress<95时自动缓慢推进，避免卡视觉
+- 刷新UI: ShowInitializeText()/ShowDebugInfo()
+- 当 displayProgress 与 accumulateProgress 都到100:
+  - LoadingView 淡出并销毁
+  - 统计开局事件
+  - FirstPlay=false
+  - ScheduleProcess.LoadingFinished=true
+
+D) OnGameUIFinished(GameUIFinished)
+- 延迟0.25秒后将 accumulateProgress 设为100，触发收尾淡出
