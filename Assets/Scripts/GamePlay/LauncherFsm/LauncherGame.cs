@@ -18,11 +18,11 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.Networking;
 using XGame.Scripts.IAP;
 
-namespace GamePlay.LauncherFsm
+namespace GamePlay.LauncherFsmTest
 {
-    public class LauncherGame : LauncherBase
+    public class LauncherGameTest : LauncherBaseTest
     {
-        protected internal override async void OnEnter(IFsm<LauncherFsm> fsm)
+        protected internal override async void OnEnter(IFsm<LauncherFsmTest> fsm)
         {
             base.OnEnter(fsm);   
             InitGameFsm(); 

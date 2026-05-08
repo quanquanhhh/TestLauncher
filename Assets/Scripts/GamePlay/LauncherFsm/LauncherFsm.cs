@@ -11,13 +11,13 @@ using UnityEngine;
 using UnityEngine.UI;
 using Event = Foundation.Event;
 
-namespace GamePlay.LauncherFsm
+namespace GamePlay.LauncherFsmTest
 {
-    public class LauncherFsm
+    public class LauncherFsmTest
     {
         
         private IFsmManager _fsmManager;
-        private IFsm<LauncherFsm> _fsm;
+        private IFsm<LauncherFsmTest> _fsm;
 
         
         // public TextMeshProUGUI debugText;
@@ -40,9 +40,9 @@ namespace GamePlay.LauncherFsm
 
         public Type[] fsmStateTypes =
         {
-            typeof(LauncherSetUpView),
-            typeof(LauncherBootstrap),
-            typeof(LauncherGame),
+            typeof(LauncherSetUpViewTest),
+            typeof(LauncherBootstrapTest),
+            typeof(LauncherGameTest),
         };
 
         private DOTween _doTween;
@@ -119,11 +119,11 @@ namespace GamePlay.LauncherFsm
         {
             _fsmManager = new FsmManager();
 
-            var fsmStates = new FsmState<LauncherFsm>[fsmStateTypes.Length];
+            var fsmStates = new FsmState<LauncherFsmTest>[fsmStateTypes.Length];
 
             for (var i = 0; i < fsmStateTypes.Length; i++)
             {
-                fsmStates[i] = (FsmState<LauncherFsm>) Activator.CreateInstance(fsmStateTypes[i]);
+                fsmStates[i] = (FsmState<LauncherFsmTest>) Activator.CreateInstance(fsmStateTypes[i]);
             }
 
             InitRoot();
@@ -145,7 +145,7 @@ namespace GamePlay.LauncherFsm
             }
             
             MarkLaunchBegin();
-            _fsm.Start<LauncherSetUpView>();
+            _fsm.Start<LauncherSetUpViewTest>();
         }
 
         public void MarkLaunchBegin()

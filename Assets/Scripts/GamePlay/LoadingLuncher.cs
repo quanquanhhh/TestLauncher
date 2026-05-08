@@ -24,7 +24,7 @@ namespace GamePlay
         
         public static EPlayMode RunPlayMode = EPlayMode.EditorSimulateMode;
         
-        private LauncherFsm.LauncherFsm launcherFsm;
+        private LauncherFsmTest.LauncherFsmTest launcherFsm;
         private void Start()
         {
             
@@ -41,7 +41,7 @@ namespace GamePlay
         private void StartLauncher()
         {
             
-            launcherFsm = new LauncherFsm.LauncherFsm();
+            launcherFsm = new LauncherFsmTest.LauncherFsmTest();
             launcherFsm.Initialize();
             launcherFsm.Start();
             

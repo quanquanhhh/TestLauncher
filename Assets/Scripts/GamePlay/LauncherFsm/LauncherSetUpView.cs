@@ -7,17 +7,17 @@ using GamePlay.Component;
 using GamePlay.Storage;
 using UnityEngine;
 
-namespace GamePlay.LauncherFsm
+namespace GamePlay.LauncherFsmTest
 {
-    public class LauncherSetUpView : LauncherBase
+    public class LauncherSetUpViewTest : LauncherBaseTest
     {
-        protected internal override void OnInit(IFsm<LauncherFsm> fsm)
+        protected internal override void OnInit(IFsm<LauncherFsmTest> fsm)
         {
             stepDeltaProgress = 5f;
             base.OnInit(fsm);
         }
 
-        protected internal override void OnEnter(IFsm<LauncherFsm> fsm)
+        protected internal override void OnEnter(IFsm<LauncherFsmTest> fsm)
         {
             base.OnEnter(fsm);
             CheckStorage();
@@ -37,7 +37,7 @@ namespace GamePlay.LauncherFsm
             storagebase.Add(new StatisticsInfo());
             StorageManager.Instance.Init(storagebase);
         }
-        private void ShowLoading(IFsm<LauncherFsm> fsm)
+        private void ShowLoading(IFsm<LauncherFsmTest> fsm)
         {
             var load = Resources.Load<GameObject>("Loading/Loading");
             var uiCanvas = GameObject.Find("Root/UIRoot/UICanvas");
@@ -66,7 +66,7 @@ namespace GamePlay.LauncherFsm
                 PhotoArea.gameObject.SetActive(true);
             }
 
-            ChangeState<LauncherBootstrap>(fsm);
+            ChangeState<LauncherBootstrapTest>(fsm);
         }
     }
 }
