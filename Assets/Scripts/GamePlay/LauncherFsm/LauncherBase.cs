@@ -1,11 +1,11 @@
 ﻿using Foundation.FSM;
 
-namespace GamePlay.LauncherFsm
+namespace GamePlay.LauncherFsmTest
 {
-    public class LauncherBase : FsmState<LauncherFsm>
+    public class LauncherBaseTest : FsmState<LauncherFsmTest>
     {
         public  float stepDeltaProgress = 0f;
-        protected internal override void OnEnter(IFsm<LauncherFsm> fsm)
+        protected internal override void OnEnter(IFsm<LauncherFsmTest> fsm)
         { 
             base.OnEnter(fsm);
 

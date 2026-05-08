@@ -11,22 +11,22 @@ using UnityEngine;
 using UnityEngine.Networking;
 using YooAsset;
 
-namespace GamePlay.LauncherFsm
+namespace GamePlay.LauncherFsmTest
 {
-    public class LauncherBootstrap : LauncherBase
+    public class LauncherBootstrapTest : LauncherBaseTest
     {
-        private IFsm<LauncherFsm> _fsm;
+        private IFsm<LauncherFsmTest> _fsm;
         private ResourceDownloaderOperation _downloader;
         private readonly List<string> _mustTags = new();
         private bool _useOfflineResource;
 
-        protected internal override void OnInit(IFsm<LauncherFsm> fsm)
+        protected internal override void OnInit(IFsm<LauncherFsmTest> fsm)
         {
             stepDeltaProgress = 8f;
             base.OnInit(fsm);
         }
 
-        protected internal override async void OnEnter(IFsm<LauncherFsm> fsm)
+        protected internal override async void OnEnter(IFsm<LauncherFsmTest> fsm)
         {
             base.OnEnter(fsm);
             _fsm = fsm;
@@ -50,7 +50,7 @@ namespace GamePlay.LauncherFsm
             }
 
             fsm.Owner.accumulateProgress = Mathf.Max(fsm.Owner.accumulateProgress, 85f);
-            ChangeState<LauncherGame>(fsm);
+            ChangeState<LauncherGameTest>(fsm);
         }
 
         private async UniTask InitSdkAsync()
@@ -78,7 +78,7 @@ namespace GamePlay.LauncherFsm
 
             if (_useOfflineResource || _fsm.Owner.IsLoadingTimeout())
             {
-                Debug.Log("[LauncherBootstrap] Use local/offline YooAsset pipeline.");
+                Debug.Log("[LauncherBootstrapTest] Use local/offline YooAsset pipeline.");
                 return;
             }
 
@@ -163,7 +163,7 @@ namespace GamePlay.LauncherFsm
             bool canWebManifest = await ProbeRemoteManifestHost();
             if (!canWebManifest || _fsm.Owner.IsLoadingTimeout())
             {
-                Debug.Log("[LauncherBootstrap] Manifest probe failed or timeout, fallback local manifest.");
+                Debug.Log("[LauncherBootstrapTest] Manifest probe failed or timeout, fallback local manifest.");
                 await UpdateLocalManifest(package);
                 return;
             }
@@ -184,7 +184,7 @@ namespace GamePlay.LauncherFsm
                 return;
             }
 
-            Debug.LogWarning("[LauncherBootstrap] Remote manifest failed, use local manifest fallback.");
+            Debug.LogWarning("[LauncherBootstrapTest] Remote manifest failed, use local manifest fallback.");
             await UpdateLocalManifest(package);
         }
 
@@ -195,7 +195,7 @@ namespace GamePlay.LauncherFsm
             await localManifest.Task;
             if (localManifest.Status == EOperationStatus.Failed)
             {
-                Debug.LogWarning("[LauncherBootstrap] Local manifest update failed:" + localManifest.Error);
+                Debug.LogWarning("[LauncherBootstrapTest] Local manifest update failed:" + localManifest.Error);
             }
         }
 
@@ -250,7 +250,7 @@ namespace GamePlay.LauncherFsm
             }
 
             _downloader.DownloadUpdateCallback = OnDownloadProgress;
-            _downloader.DownloadErrorCallback = (error) => Debug.LogError("[LauncherBootstrap] Download error:" + error.ErrorInfo);
+            _downloader.DownloadErrorCallback = (error) => Debug.LogError("[LauncherBootstrapTest] Download error:" + error.ErrorInfo);
             _downloader.BeginDownload();
 
             int remainMs = _fsm.Owner.GetRemainLoadingMs();
@@ -269,7 +269,7 @@ namespace GamePlay.LauncherFsm
                 return;
             }
 
-            Debug.LogWarning("[LauncherBootstrap] Download deadline reached, continue in background for next launch.");
+            Debug.LogWarning("[LauncherBootstrapTest] Must-tag download exceeded LoadingDownloadTime, switch to local for this launch and keep downloading in background.");
             StartWarmupDownloadIfPossible();
         }
 
@@ -287,10 +287,16 @@ namespace GamePlay.LauncherFsm
 
             if (!_downloader.IsDone)
             {
+                // timed out path: downloader is already running, let it continue for next launch.
                 return;
             }
 
-            _downloader.DownloadErrorCallback = (error) => Debug.LogWarning("[LauncherBootstrap] Warmup download error:" + error.ErrorInfo);
+            if (_downloader.Status == EOperationStatus.Succeed)
+            {
+                return;
+            }
+
+            _downloader.DownloadErrorCallback = (error) => Debug.LogWarning("[LauncherBootstrapTest] Warmup download error:" + error.ErrorInfo);
             _downloader.BeginDownload();
         }
 
@@ -371,7 +377,7 @@ namespace GamePlay.LauncherFsm
             }
             catch (Exception ex)
             {
-                Debug.LogWarning("[LauncherBootstrap] LoadConfigFromWeb failed:" + ex.Message);
+                Debug.LogWarning("[LauncherBootstrapTest] LoadConfigFromWeb failed:" + ex.Message);
             }
             finally
             {
@@ -416,7 +422,7 @@ namespace GamePlay.LauncherFsm
             }
             catch (Exception e)
             {
-                Debug.LogWarning("[LauncherBootstrap] Parse local version failed:" + e.Message);
+                Debug.LogWarning("[LauncherBootstrapTest] Parse local version failed:" + e.Message);
             }
         }
     }
