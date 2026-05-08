@@ -72,6 +72,13 @@ namespace GamePlay.LauncherFsmTest
             _useOfflineResource = ShouldUseOfflineResource();
             var initOperation = CreateInitializeOperation(package, _useOfflineResource);
             await initOperation.Task;
+            if (initOperation.Status != EOperationStatus.Succeed)
+            {
+                Debug.LogError("[LauncherBootstrapTest] YooAsset initialize failed:" + initOperation.Error);
+                return;
+            }
+
+            await EnsureActivePackageManifest(package, _useOfflineResource || _fsm.Owner.IsLoadingTimeout());
 
             ResourceModule.Instance.Initialize(GlobalSetting.PackageName);
             _fsm.Owner.accumulateProgress = Mathf.Max(_fsm.Owner.accumulateProgress, 40f);
@@ -82,10 +89,32 @@ namespace GamePlay.LauncherFsmTest
                 return;
             }
 
-            await UpdateManifestWithFallback(package);
             CollectMustDownloadTags();
             _downloader = CreateDownloader(package);
             _fsm.Owner.accumulateProgress = Mathf.Max(_fsm.Owner.accumulateProgress, 55f);
+        }
+
+
+        private async UniTask EnsureActivePackageManifest(ResourcePackage package, bool offlineMode)
+        {
+            if (offlineMode)
+            {
+                await UpdateLocalManifest(package);
+                return;
+            }
+
+            int versionTimeout = Mathf.Max(1, Mathf.CeilToInt(_fsm.Owner.GetRemainLoadingMs() / 1000f));
+            var versionOperation = package.RequestPackageVersionAsync(versionTimeout);
+            await versionOperation.Task;
+            if (versionOperation.Status != EOperationStatus.Succeed)
+            {
+                Debug.LogWarning("[LauncherBootstrapTest] Request package version failed:" + versionOperation.Error);
+                await UpdateLocalManifest(package);
+                return;
+            }
+
+            GlobalSetting.ResourceVersion = versionOperation.PackageVersion;
+            await UpdateManifestWithFallback(package);
         }
 
         private bool ShouldUseOfflineResource()
