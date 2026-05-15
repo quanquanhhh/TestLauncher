@@ -26,10 +26,9 @@ namespace GamePlay.LauncherFsm
     {
         protected internal override async void OnEnter(IFsm<LauncherFsm> fsm)
         {
-            base.OnEnter(fsm);
-            fsm.Owner.BeginEnterGameProgress();
-            InitGameFsm();
-            fsm.Owner.accumulateProgress = Mathf.Max(fsm.Owner.accumulateProgress, 80f);
+            base.OnEnter(fsm);   
+            InitGameFsm(); 
+            fsm.Owner.accumulateProgress  = 80f ;
 
         }
 

@@ -1,5 +1,4 @@
 ﻿using Foundation.FSM;
-using UnityEngine;
 
 namespace GamePlay.LauncherFsm
 {
@@ -10,7 +9,7 @@ namespace GamePlay.LauncherFsm
         { 
             base.OnEnter(fsm);
 
-            fsm.Owner.accumulateProgress = Mathf.Max(fsm.Owner.accumulateProgress, stepDeltaProgress);
+            fsm.Owner.accumulateProgress = stepDeltaProgress;
         }
  
 

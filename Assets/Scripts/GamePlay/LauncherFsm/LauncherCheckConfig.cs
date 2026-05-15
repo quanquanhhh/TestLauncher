@@ -31,13 +31,11 @@ namespace GamePlay.LauncherFsm
         {
             base.OnEnter(fsm);
             _fsm = fsm;
-            fsm.Owner.BeginCheckConfigProgress();
             PushNotification.Instance.CheckRequestAndroidPush();
             var task2 = CheckManifest(); //yooasset更新
             var task1 = CheckGameConfig(); // config && config 相关的 sys设置
             
             await UniTask.WhenAll(task1, task2);
-            fsm.Owner.EndCheckConfigProgress();
             GameCommon.InitIAP();
             
             await UniTaskMgr.Instance.WaitForFrame(3);
