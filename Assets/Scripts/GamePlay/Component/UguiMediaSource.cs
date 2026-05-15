@@ -32,6 +32,7 @@ namespace GamePlay.Component
         private int currentShow = 0;//1-small 2-pic 3-video
 
         private bool resLoading = false;
+        private bool _allowVideoAutoPlay = true;
         public void Init()
         {
             if (init)
@@ -105,6 +106,26 @@ namespace GamePlay.Component
             Init();
         }
  
+
+        public void SetVideoActiveState(bool isActive)
+        {
+            _allowVideoAutoPlay = isActive;
+            if (_videoPlayer == null || !_isVideo)
+                return;
+
+            if (!isActive)
+            {
+                if (_videoPlayer.isPlaying)
+                    _videoPlayer.Stop();
+                return;
+            }
+
+            if (_videoPlayer.isPrepared && !_videoPlayer.isPlaying)
+            {
+                _videoPlayer.Play();
+            }
+        }
+
         private void OnDestroy()
         {
             if (_videoPlayer.isPlaying)
@@ -262,7 +283,8 @@ namespace GamePlay.Component
 
             _rawImage.texture = _renderTexture;  
             ApplyAspect( ); 
-            source.Play();
+            if (_allowVideoAutoPlay)
+                source.Play();
             
             small.DOKill();
             small.DOFade(0, 0.25f).OnComplete(() =>
