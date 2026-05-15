@@ -19,6 +19,17 @@ namespace GamePlay.UIMain
         UICoverFlow2 flow;
         List<string> names = new List<string>();
         Dictionary<int, UguiMediaSource> medias = new ();
+
+        private void UpdateActiveMedia(int activeIndex)
+        {
+            foreach (var pair in medias)
+            {
+                if (pair.Value == null)
+                    continue;
+                pair.Value.SetVideoActiveState(pair.Key == activeIndex);
+            }
+        }
+
         private void CreateCell()
         {
             flow.OnBindItem = (item, data, index) =>
@@ -40,7 +51,8 @@ namespace GamePlay.UIMain
                 if (!medias.ContainsKey(index))
                 {
                     medias.Add(index, media);
-                } 
+                }
+                media.SetVideoActiveState(index == flow.GetCenterIndex());
             };
             flow.OnMoveUpdate = (data, index) =>
             {
@@ -53,14 +65,16 @@ namespace GamePlay.UIMain
                 bool isVideo = name.ToLower().Contains(".mp4");
                 string sourceName = GUtility.GetPhotoName(name);
                 medias[index].SetSource(sourceName, isVideo).Forget();
-                
+                UpdateActiveMedia(index);
+
             };
             flow.SideScale = 1.0f;
             flow.SideYOffset = 0f;
             flow.SideAlpha = 1.0f;
             flow.SetContain(1, 2);
             flow.SetLoop(true); 
-            flow.SetData(names, PhotoModel, index:startIndex); 
+            flow.SetData(names, PhotoModel, index:startIndex);
+            UpdateActiveMedia(flow.GetCenterIndex());
             // flow.JumpTo(startIndex, true);   
         }
 

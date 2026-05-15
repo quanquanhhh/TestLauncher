@@ -49,6 +49,16 @@ namespace GamePlay.LauncherFsm
 
         private DOTween _doTween;
 
+        private bool _checkConfigProgressActive = false;
+        private float _checkConfigVisualCap = 28f;
+        private bool _enterGameProgressActive = false;
+        private float _enterGameVisualCap = 95f;
+        private bool _loadingClosing = false;
+
+        public void BeginCheckConfigProgress() => _checkConfigProgressActive = true;
+        public void EndCheckConfigProgress() => _checkConfigProgressActive = false;
+        public void BeginEnterGameProgress() => _enterGameProgressActive = true;
+
         public void ShowInitializeText(float progress)
         {
             if (LoadingView != null)
@@ -105,6 +115,7 @@ namespace GamePlay.LauncherFsm
 
         private void OnGameUIFinished(GameUIFinished obj)
         {
+            _enterGameProgressActive = false;
             accumulateProgress = 100;
         }
 
@@ -137,11 +148,12 @@ namespace GamePlay.LauncherFsm
                 return;
             }
             
-            if (displayProgress > accumulateProgress )
-            {
-                return;
-            }
+            UpdateVisualProgressHints();
             accumulateProgress = Mathf.Clamp(accumulateProgress, 0f, 100f);
+            if (displayProgress > accumulateProgress)
+            {
+                displayProgress = accumulateProgress;
+            }
             displayProgress = Mathf.SmoothDamp(
                 displayProgress, 
                 accumulateProgress, 
@@ -163,8 +175,9 @@ namespace GamePlay.LauncherFsm
                 ShowDebugInfo(debugInfo);
             }
 
-            if (Mathf.Approximately(displayProgress, 100) && Mathf.Approximately(accumulateProgress, 100) )
+            if (!_loadingClosing && Mathf.Approximately(displayProgress, 100) && Mathf.Approximately(accumulateProgress, 100) )
             {
+                _loadingClosing = true;
                 //准备关闭loading
                 LoadingView.GetComponent<CanvasGroup>().DOFade(0, 0.35f).SetEase(Ease.OutSine).OnComplete((() =>
                 {
@@ -180,6 +193,21 @@ namespace GamePlay.LauncherFsm
                 }));
             }
             
+        }
+
+
+
+        private void UpdateVisualProgressHints()
+        {
+            if (_checkConfigProgressActive && accumulateProgress < _checkConfigVisualCap)
+            {
+                accumulateProgress = Mathf.Min(_checkConfigVisualCap, accumulateProgress + 7f * Time.unscaledDeltaTime);
+            }
+
+            if (_enterGameProgressActive && accumulateProgress < _enterGameVisualCap)
+            {
+                accumulateProgress = Mathf.Min(_enterGameVisualCap, accumulateProgress + 10f * Time.unscaledDeltaTime);
+            }
         }
 
     }
