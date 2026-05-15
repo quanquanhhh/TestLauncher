@@ -87,7 +87,7 @@ namespace Foundation
 
                     if (item.Value.FieldType == typeof(GameObject))
                     {
-                        item.Value.SetValue(binder, v.gameObject);
+                        item.Value.SetValue(binder, v?.gameObject);
                     }
                     else
                     {

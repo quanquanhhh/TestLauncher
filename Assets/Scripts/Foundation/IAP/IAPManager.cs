@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Purchasing;
 using UnityEngine.Networking;
 using System.Collections;
+using System.Globalization;
 using Foundation;
 using Foundation.Statistics.Facebook;
 using Foundation.Statistics.FirebaseMgr;
@@ -92,7 +93,7 @@ namespace XGame.Scripts.IAP
                             var productId = configProductIds[i];
                             var type = (ProductType)configProductTypeAndPrices[productId].Item1;
                             builder.AddProduct(productId, type);
-                            Debug.Log($"Added product: {productId} as {type}");
+                            // Debug.Log($"Added product: {productId} as {type}");
                         }
                         catch (Exception e)
                         {
@@ -220,15 +221,15 @@ namespace XGame.Scripts.IAP
                                     localizedPrice = localizedPrice
                                 });
 
-                                Debug.Log(
-                                    "[IAP] Product Loaded\n" +
-                                    $"id = {product.definition.id}\n" +
-                                    $"storeSpecificId = {product.definition.storeSpecificId}\n" +
-                                    $"availableToPurchase = {product.availableToPurchase}\n" +
-                                    $"hasReceipt = {product.hasReceipt}\n" +
-                                    $"localizedPrice = {localizedPrice}\n" +
-                                    $"isoCurrencyCode = {currency}"
-                                );
+                                // Debug.Log(
+                                //     "[IAP] Product Loaded\n" +
+                                //     $"id = {product.definition.id}\n" +
+                                //     $"storeSpecificId = {product.definition.storeSpecificId}\n" +
+                                //     $"availableToPurchase = {product.availableToPurchase}\n" +
+                                //     $"hasReceipt = {product.hasReceipt}\n" +
+                                //     $"localizedPrice = {localizedPrice}\n" +
+                                //     $"isoCurrencyCode = {currency}"
+                                // );
                             }
                             else
                             {
@@ -270,6 +271,73 @@ namespace XGame.Scripts.IAP
             return "--";
         }
 
+        public string GetLocalPrice(string productId, float mul = 1f)
+        {
+            var a = GetLocalizedPrice(productId);
+            if (a != "--")
+            {
+                var price = productPrices[productId];
+                TrySplitPrice(a, out string prefix, out float number, out string suffix);
+                number = price* mul;
+                return prefix + number.ToString("0.00") + suffix;
+            } 
+            return "--";
+        }
+
+        public static bool TrySplitPrice(
+            string text,
+            out string prefix,
+            out float number,
+            out string suffix)
+        {
+            prefix = "";
+            suffix = "";
+            number = 0f;
+
+            if (string.IsNullOrEmpty(text))
+                return false;
+
+            int start = -1;
+            int end = -1;
+ 
+            for (int i = 0; i < text.Length; i++)
+            {
+                if (char.IsDigit(text[i]))
+                {
+                    start = i;
+                    break;
+                }
+            }
+
+            if (start < 0)
+                return false;
+ 
+            end = start;
+            while (end < text.Length)
+            {
+                char c = text[end];
+
+                if (char.IsDigit(c) || c == '.' || c == ',')
+                    end++;
+                else
+                    break;
+            }
+
+            prefix = text.Substring(0, start);
+            string numberText = text.Substring(start, end - start);
+            suffix = text.Substring(end);
+ 
+            numberText = numberText.Replace(",", ".");
+
+            return float.TryParse(
+                numberText,
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture,
+                out number
+            );
+        }
+        
+        
         private void ClearCurrentPurchaseCallbacks()
         {
             currentPurchaseSuccessCallback = null;
@@ -647,7 +715,7 @@ namespace XGame.Scripts.IAP
             Event.Instance.SendEvent(new ShowTips("OnRestorePurchasesFailed", true));
         }
 
-        public void Purchase(string sProduct, Action claimAction, Action<Product> productDeal, string adjustkey, int price, string name, string from)
+        public void Purchase(string sProduct, Action claimAction, Action<Product> successFun, Action<Product, PurchaseFailureReason, string>  failFun, string adjustkey, int price, string name, string from)
         {
 #if UNITY_EDITOR
             claimAction?.Invoke();
@@ -661,7 +729,7 @@ namespace XGame.Scripts.IAP
             Action<Product> logAction = (product) =>
             {
                 FacebookMgr.Instance.TrackPurchaseEvent(sPrice);
-                AdjustManager.Instance.LogAdjustRevenue("ynhmvm",sPrice, product.metadata.isoCurrencyCode);
+                AdjustManager.Instance.LogAdjustRevenue("ynhmvm",sPrice );
                 TBAMgr.Instance.SendLogPurchase(sPrice, sProductId,from, product.metadata.isoCurrencyCode);
                 FirebaseMgr.Instance.ReportRevenue(sProductId, sProductName, sPrice, product.metadata.isoCurrencyCode, Guid.NewGuid().ToString());
             };
@@ -670,8 +738,8 @@ namespace XGame.Scripts.IAP
             {
                 claimAction?.Invoke();
                 logAction?.Invoke(product);
-                productDeal?.Invoke(product);
-            });
+                successFun?.Invoke(product);
+            }, failFun);
         }
     }
 }

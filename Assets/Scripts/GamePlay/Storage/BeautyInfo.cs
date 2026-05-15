@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Foundation.Storage;
 using Newtonsoft.Json;
 
 namespace GamePlay.Storage
@@ -14,13 +15,13 @@ namespace GamePlay.Storage
             get => BeautyItemPhoto;
         }
 
-        [JsonProperty] private List<string> showOrder = new();
-        [JsonIgnore]
-        public List<string> ShowOrder
-        {
-            get => showOrder;
-            set => showOrder = value;
-        }
+        // [JsonProperty] private List<string> showOrder = new();
+        // [JsonIgnore]
+        // public List<string> ShowOrder
+        // {
+        //     get => showOrder;
+        //     set => showOrder = value;
+        // }
             
         [JsonProperty] private int noShowHintPopTimes = 0;
         [JsonIgnore]
@@ -36,16 +37,7 @@ namespace GamePlay.Storage
         {
             get => continueNoClickJump;
             set => continueNoClickJump = value;
-        }
-        [JsonProperty] private bool finishedGuide = false;
-
-        [JsonIgnore]
-        public bool FinishedGuide
-        {
-            get => finishedGuide;
-            set{
-                finishedGuide = value;}
-        }
+        } 
 
         [JsonProperty] private bool isInit = false;
 
@@ -60,7 +52,11 @@ namespace GamePlay.Storage
         public bool GuideFinished
         {
             get { return guideFinished; }
-            set { guideFinished = value; }
+            set
+            {
+                guideFinished = value;
+                StorageManager.Instance.ChangeTimes++;
+            }
         }
     }
 

@@ -6,6 +6,7 @@ using Foundation;
 using Foundation.AudioModule;
 using Foundation.FSM;
 using Foundation.Notification;
+using Foundation.Statistics.FirebaseMgr;
 using Foundation.Storage;
 using GameConfig;
 using GamePlay.Component;
@@ -17,12 +18,13 @@ using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Networking;
 using XGame.Scripts.IAP;
+using YooAsset;
 
-namespace GamePlay.LauncherFsmTest
+namespace GamePlay.LauncherFsm
 {
-    public class LauncherGameTest : LauncherBaseTest
+    public class LauncherGame : LauncherBase
     {
-        protected internal override async void OnEnter(IFsm<LauncherFsmTest> fsm)
+        protected internal override async void OnEnter(IFsm<LauncherFsm> fsm)
         {
             base.OnEnter(fsm);   
             InitGameFsm(); 
@@ -62,6 +64,7 @@ namespace GamePlay.LauncherFsmTest
                 baseInfo.Setting.Add("autosize", false);
             }
 
+            GameConfigSys.CheckAdSaveInfo();
             if (!baseInfo.Currency.ContainsKey((int)ItemType.RemoveProp))
             {
                 var count = GameConfigSys.item.Find(x => x.id == (int)ItemType.RemoveProp).initCount;
@@ -87,32 +90,24 @@ namespace GamePlay.LauncherFsmTest
                 LocalizationSettings.SelectedLocale = locale;
             }
 
-            if (baseInfo.Buff.VipExpire > 0)
+            if (baseInfo.Buff.VipExpire > 0 && !baseInfo.Buff.IsLifeVip)
             {
                 //monthly vip
                 long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                // 还没到期
+                
                 if (baseInfo.Buff.VipExpire <= now)
                 {
-                    // monthly vip still valid
+                    // monthly vip expired
                     baseInfo.Buff.VipExpire = 0;
-                    baseInfo.Buff.IsVip = false;
-                    if (!baseInfo.Buff.PermanentRemoveAds)
-                    {
-                        baseInfo.Buff.RemoveAds = false;
-                    }
+                    baseInfo.Buff.IsMonthlyVip = false; 
                 }
                 else
-                {
+                {// 还没到期
                     var left = baseInfo.Buff.VipExpire - now;
                     UniTaskMgr.Instance.WaitForSecond(left, () =>
                     {
                         baseInfo.Buff.VipExpire = 0;
-                        baseInfo.Buff.IsVip = false;
-                        if (!baseInfo.Buff.PermanentRemoveAds)
-                        {
-                            baseInfo.Buff.RemoveAds = false;
-                        }
+                        baseInfo.Buff.IsMonthlyVip = false; 
                         Foundation.Event.Instance.SendEvent(new VIPStateChange());
                     }).Forget();
                 }
@@ -132,8 +127,46 @@ namespace GamePlay.LauncherFsmTest
             TileManager.Instance.InitData();
             GameFsm.Instance.OnInit();
             PushNotification.Instance.AddNotifications();
-            FirebaseNotification.Instance.OnInit();
+            FirebaseMgr.Instance.OnInit();
+            // FirebaseNotification.Instance.OnInit();
             GameFsm.Instance.ToState<GameStateLobby>();
-        } 
+            
+            ClearUnusedCacheLater().Forget();
+            
+        }
+
+
+
+
+        private async UniTaskVoid ClearUnusedCacheLater()
+        {  
+
+            try
+            {
+                var package = ResourceModule.Instance.GetPackage();
+                if (package == null)
+                    return;
+                var clearBundleOp = package.ClearCacheFilesAsync(EFileClearMode.ClearUnusedBundleFiles);
+                await clearBundleOp.Task;
+
+                if (clearBundleOp.Status != EOperationStatus.Succeed)
+                {
+                    Debug.LogWarning("ClearUnusedBundleFiles failed: " + clearBundleOp.Error);
+                }
+                var clearManifestOp = package.ClearCacheFilesAsync(EFileClearMode.ClearUnusedManifestFiles);
+                await clearManifestOp.Task;
+
+                if (clearManifestOp.Status != EOperationStatus.Succeed)
+                {
+                    Debug.LogWarning("ClearUnusedManifestFiles failed: " + clearManifestOp.Error);
+                }
+
+                Debug.Log("Clear unused YooAsset cache finished.");
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("Clear unused YooAsset cache exception: " + e);
+            } 
+        }
     }
 }

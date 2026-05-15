@@ -20,6 +20,15 @@ namespace Foundation
             sk.skeletonDataAsset = a;
             sk.Initialize(true);
         }
+        public static void ChangeSkin(this SkeletonGraphic sk, string skinName)
+        {  
+            if (sk==null)
+            {
+                return;
+            }
+            sk.initialSkinName = skinName;
+            sk.Initialize(true);
+        }
         public static UniTask PlayAsync(this SkeletonGraphic sk, string animationName, bool loop = false, Action action = null)
         {
             var tcs = new UniTaskCompletionSource();

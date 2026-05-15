@@ -30,6 +30,8 @@ namespace GamePlay.UIMain
         [UIBinder("SpinBtn")] private GameObject spinTrans;
         [UIBinder("timer")] private TextMeshProUGUI timer;
 
+        [UIBinder("des", "SpinBtn")] private TextMeshProUGUI leftDes;
+        [UIBinder("des", "BuyBtn")] private TextMeshProUGUI  rightDes;
         [UIBinder("Text", "Progress")] private TextMeshProUGUI bigwinprogress;
         [UIBinder("fill", "Mask")] private Image bigwinprogressFill;
         private LuckyWheelInfo info;
@@ -52,6 +54,8 @@ namespace GamePlay.UIMain
             buyBtn.onClick.AddListener(BuyDraw);
             vipBtn.onClick.AddListener(FreeDraw);
 
+            leftDes.text = GUtility.GetLocalizedString("DrawTime", info.LeftTimes);
+            rightDes.text = GUtility.GetLocalizedString("DrawTime", 5);
             ChangeBtnState();
 
         }
@@ -59,7 +63,7 @@ namespace GamePlay.UIMain
         public void ChangeBtnState()
         {
             
-            bool vip = StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsPermanent;
+            bool vip = StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsLifeVip;
             bool isToday =
                 DateTimeOffset.FromUnixTimeSeconds(info.VipLastTime).LocalDateTime.Date
                 == DateTime.Now.Date;
@@ -114,6 +118,8 @@ namespace GamePlay.UIMain
                 info.LeftTimes = GameConfigSys.Wheel.MaxCount; 
             }
             spintimes.text = info.LeftTimes + "/" + maxTimes;
+
+            leftDes.text = GUtility.GetLocalizedString("DrawTime", info.LeftTimes);
             SetAdIcon();
             UpdateBigwin();
 

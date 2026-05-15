@@ -4,15 +4,15 @@
     "PackageVersion": "v1",
     "Wrappers": [
         {
-            "BundleGUID": "16814f7a0d9b9650ca94ebd8b0485d8e",
+            "BundleGUID": "43f02992e190d987b61308ee1de3a556",
             "FileName": "tile_assets_inapp_ui_activity.bundle"
         },
         {
-            "BundleGUID": "336452da8c95d89c73f5960c6a0fdf47",
+            "BundleGUID": "e7290c83fce9e5cf30f9948cf30e76d5",
             "FileName": "tile_assets_inapp_ui_activity_secret.bundle"
         },
         {
-            "BundleGUID": "307950b9228d4d6167b5eb2a76f1a202",
+            "BundleGUID": "7a930485cc413b17207e13d646d6b8a0",
             "FileName": "tile_assets_inapp_ui_common.bundle"
         },
         {
@@ -20,11 +20,11 @@
             "FileName": "tile_assets_inapp_ui_debug.bundle"
         },
         {
-            "BundleGUID": "bdf4a865f4efc31871528b818296db91",
+            "BundleGUID": "e02ea1018dbba049004b23ccc48b0c94",
             "FileName": "tile_assets_inapp_ui_game.bundle"
         },
         {
-            "BundleGUID": "c866aee09ee6bab3fcd8a6f3439d1fb7",
+            "BundleGUID": "ca5b2aa4c0f7980f12409209c1a8e920",
             "FileName": "tile_assets_inapp_ui_main.bundle"
         },
         {
@@ -36,11 +36,11 @@
             "FileName": "tile_config.bundle"
         },
         {
-            "BundleGUID": "e1afddbf4a7627fc34c659d9083c30e0",
+            "BundleGUID": "cd5545edd4b471a805632b6748d07b1c",
             "FileName": "tile_gameui.bundle"
         },
         {
-            "BundleGUID": "283489132bc7d2535e2370a9e7352f3b",
+            "BundleGUID": "dede113cefd346e01d240c5f30019c0e",
             "FileName": "tile_share_assets_inapp_localize.bundle"
         },
         {
@@ -58,14 +58,6 @@
         {
             "BundleGUID": "bf5f759c6f499a5c6c110e8896ab1f4b",
             "FileName": "tile_share_assets_thirdparty_spine_runtime_spine-unity_skeletondatamodifierassets_blendmodematerials.bundle"
-        },
-        {
-            "BundleGUID": "408e817164c959b8b5a1011f175f7078",
-            "FileName": "tile_share_assets_thirdparty_textmesh_pro_fonts.bundle"
-        },
-        {
-            "BundleGUID": "d54931cf6b16402befa7b95ba41de0c1",
-            "FileName": "tile_share_assets_thirdparty_textmesh_pro_resources_fonts_&_materials.bundle"
         },
         {
             "BundleGUID": "c8c8e155f02e0c9406e5821d1f49ffaf",

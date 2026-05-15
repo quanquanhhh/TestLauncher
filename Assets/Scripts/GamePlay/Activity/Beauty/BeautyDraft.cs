@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using Foundation;
 using Foundation.AudioModule;
 using Foundation.GridViewLoop;
@@ -25,28 +26,34 @@ namespace GamePlay.Activity
         [UIBinder("Coin")] private GameObject coin;
         [UIBinder("Diamond")] private GameObject Diamond;
         [UIBinder("Content")] private RectTransform _content;
-        [UIBinder("Scroll View")] private GameObject scrollView;
+        [UIBinder("Scroll View")] private GameObject scrollView; 
         [UIBinder("Item")] private GameObject model;
         // private TableView _tableView;
         public int mTotalDataCount = 100;//total item count in the GridView  
         int mCurrentSelectIndex = -1;
 
-        Dictionary<string, BeautyItemPhotos> datas = StorageManager.Instance.GetStorage<ActivityInfo>().BeautyInfo.BeautyItemPhotos;
+        Dictionary<string, BeautyItemPhotos> datas => StorageManager.Instance.GetStorage<ActivityInfo>().BeautyInfo.BeautyItemPhotos;
         private Dictionary<string, Beauty> configs = new();
 
-        private List<string> order = StorageManager.Instance.GetStorage<ActivityInfo>().BeautyInfo.ShowOrder;
+        private List<string> order;// StorageManager.Instance.GetStorage<ActivityInfo>().BeautyInfo.ShowOrder;
         public override void OnCreate()
         {
             base.OnCreate();
-
             _content.offsetMax -= new Vector2(0, ViewUtility.AdjustTopHeight);
             closeBtn.onClick.AddListener(CloseFun);
             var config = GameConfigSys.GetBeautyInfo();
             for (int i = 0; i < config.Count; i++)
             {
-                configs[config[i].id.ToString()] = config[i];
+                configs[config[i].id.ToString()] = config[i]; 
+                
             }
+            
 
+            order = new();
+            UpdateOrder();
+
+          
+            
             var d = GameConfigSys.GetNoShowPhotos(PhotoType.BeautyDraft);
             _gridView.InitGridView(mTotalDataCount, OnGetItemByRowColumn);
             SetCount(datas.Count);
@@ -55,7 +62,46 @@ namespace GamePlay.Activity
             AddWidget<CoinWidget>(coin);
             AddWidget<DiamondWidget>(Diamond); 
         }
-         
+
+        private void UpdateOrder()
+        {
+            var config = GameConfigSys.GetBeautyInfo();
+            order.Clear();
+            order.AddRange(
+                config
+                    .Select(x => new
+                    {
+                        data = x,
+                        unlocked = CheckUnlock(x),
+                        finished = CheckFinished(x)
+                    })
+                    
+                    .OrderByDescending(x => x.finished)
+                    // 1. 已解锁的排上面
+                    .ThenByDescending(x => x.unlocked)
+
+                    // 2. 已解锁：按 id
+                    //    未解锁：按 order
+                    .ThenBy(x => x.unlocked ? x.data.id : x.data.order)
+
+                    // 3. 未解锁 order 相同，按 id
+                    .ThenBy(x => x.data.id)
+
+                    .Select(x => x.data.id.ToString())
+            );
+        }
+
+        private bool CheckFinished(Beauty beauty)
+        {
+            return datas.ContainsKey(beauty.id.ToString()) && datas[beauty.id.ToString()].unlock &&
+                   datas[beauty.id.ToString()].finishedCount == 4;
+        }
+
+        private bool CheckUnlock(Beauty beauty)
+        {
+            return datas.ContainsKey(beauty.id.ToString()) && datas[beauty.id.ToString()].unlock;
+        }
+
         private void CloseFun()
         {
             LobbySequence.Instance.FinishTask("BeautyEncountersGuide");
@@ -65,8 +111,12 @@ namespace GamePlay.Activity
 
         private void OnUpdateBeautyDraftOrder(UpdateBeautyDraftOrder obj)
         {
+            UpdateOrder();
             _gridView.RefreshAllShownItem();
-            // _gridView.MovePanelToItemByIndex(0);
+
+            // _content.DOLocalMoveY(0, 0.2f).SetEase(Ease.OutBack);
+            // _gridView.GetShownItemByItemIndex(0);
+            _gridView.MovePanelToItemByIndex(0);
         }
 
         public void SetCount(int count)
@@ -203,14 +253,11 @@ namespace GamePlay.Activity
 
         private void Claim()
         {
-            _data.unlock = true;
-
-            StorageManager.Instance.GetStorage<ActivityInfo>().BeautyInfo.ShowOrder.Remove(_config.id.ToString());
-            StorageManager.Instance.GetStorage<ActivityInfo>().BeautyInfo.ShowOrder.Insert(0, _config.id.ToString());
+            _data.unlock = true; 
             UpdateContent(_index,_data,_config);
             
-            GUtility.CheckPhotoState(_data.photoNames[0], (int)PhotoType.BeautyDraft, false, PhotoState.Lock);
-            
+            GUtility.CheckPhotoState(_data.photoNames[0], (int)PhotoType.BeautyDraft, false, PhotoState.Lock); 
+            StorageManager.Instance.GetStorage<PhotoInfo>().AlbumRed = true;
             Event.Instance.SendEvent(new UpdateBeautyDraftOrder());
         }
 
@@ -261,7 +308,6 @@ namespace GamePlay.Activity
             {
                 if (i < showCount)
                 {
-                    
                     string name = _data.photoNames[i];
                     name = GUtility.GetPhotoName(name); 
                     string atlas =  GameConfigSys.GetPhotoAtlasName(name);

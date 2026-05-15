@@ -1,4 +1,5 @@
-﻿using Foundation;
+﻿using Cysharp.Threading.Tasks;
+using Foundation;
 using GameConfig;
 using UnityEngine.UI;
 
@@ -22,12 +23,21 @@ namespace GamePlay.Game.Popup
                 config.sourceFrom == (int)PhotoType.Level2 ||
                 config.sourceFrom == (int)PhotoType.Level3)
             {
+                
+                UniTaskCompletionSource ivTask = new UniTaskCompletionSource();
+                GUtility.PlayIv("BackToLobby", () =>
+                {
+                    ivTask.TrySetResult();
+                } );
                 await UIModule.Instance.ShowAsync<ChoosePhoto>();
+                    
+                await ivTask.Task;
             }
             else
             {
                 GameFsm.Instance.ToState<GameStateLobby>();
             }
+            
             Close();
         }
     }

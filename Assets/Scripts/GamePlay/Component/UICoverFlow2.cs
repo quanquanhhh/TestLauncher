@@ -31,6 +31,11 @@ namespace GamePlay.Component
         [SerializeField] private float centerAlpha = 1.0f;
         [SerializeField] private float sideAlpha = 0.45f;
 
+        [Header("Drag Page")]
+        [SerializeField, Range(0.01f, 0.99f)] private float normalPageThreshold = 0.5f; // 普通拖拽：超过 50% 翻页
+        [SerializeField] private float fastSwipeMaxDuration = 0.5f;                    // 快速滑动最大耗时
+        [SerializeField, Range(0.01f, 0.99f)] private float fastPageThreshold = 0.2f;   // 快速滑动：超过 20% 翻页
+
         [Header("Auto Scroll")]
         [SerializeField] private bool autoScroll = false;
         [SerializeField] private float autoScrollInterval = 2.5f;
@@ -57,6 +62,10 @@ namespace GamePlay.Component
 
         private float currentIndex = 0f;
         private float targetIndex = 0f;
+
+        // 拖拽开始时的页码和时间，用于判断快滑
+        private float dragStartIndex = 0f;
+        private float dragStartTime = 0f;
 
         // 当前窗口中心（整数）
         private int bindingCenterIndex = 0;
@@ -110,12 +119,12 @@ namespace GamePlay.Component
         public void SetLoop(bool isLoop)
         {
             loop = isLoop;
-            ClampIndices();
+            // ClampIndices();
 
-            if (datas.Count > 1)
-                RebuildWindow(NormalizeDataIndex(Mathf.RoundToInt(currentIndex)), true);
-            else
-                RefreshVisual(true);
+            // if (datas.Count > 1)
+            //     RebuildWindow(NormalizeDataIndex(Mathf.RoundToInt(currentIndex)), true);
+            // else
+            //     RefreshVisual(true);
         }
 
         public void SetData<T>(IList<T> data, RectTransform model, float offsetX = 0f, bool keepIndex = false, int index = 0)
@@ -150,7 +159,7 @@ namespace GamePlay.Component
                     datas.Add(data[i]);
             }
 
-            EnsureRuntimeItemCount(datas.Count <=  1 ? datas.Count : TotalSlotCount);
+            EnsureRuntimeItemCount(datas.Count <= 1 ? datas.Count : TotalSlotCount);
 
             if (itemModel != null)
             {
@@ -299,6 +308,13 @@ namespace GamePlay.Component
             autoTimer = 0f;
         }
 
+        public void SetDragPageConfig(float normalThreshold = 0.5f, float fastDuration = 0.5f, float fastThreshold = 0.2f)
+        {
+            normalPageThreshold = Mathf.Clamp(normalThreshold, 0.01f, 0.99f);
+            fastSwipeMaxDuration = Mathf.Max(0.01f, fastDuration);
+            fastPageThreshold = Mathf.Clamp(fastThreshold, 0.01f, normalPageThreshold);
+        }
+
         public void OnBeginDrag(PointerEventData eventData)
         {
             if (datas.Count <= 1)
@@ -306,6 +322,14 @@ namespace GamePlay.Component
 
             dragging = true;
             autoTimer = 0f;
+            noMove = false;
+
+            // 记录这次拖拽开始时所在的页
+            dragStartIndex = Mathf.Round(currentIndex);
+            dragStartTime = Time.unscaledTime;
+
+            // 防止拖拽开始时还在吸附，导致开始点不稳定
+            targetIndex = currentIndex;
         }
 
         public void OnDrag(PointerEventData eventData)
@@ -331,11 +355,52 @@ namespace GamePlay.Component
 
             dragging = false;
             autoTimer = 0f;
+            noMove = false;
+
+            targetIndex = GetDragEndTargetIndex();
+        }
+
+        private float GetDragEndTargetIndex()
+        {
+            float offset = currentIndex - dragStartIndex;
+            float absOffset = Mathf.Abs(offset);
+
+            if (absOffset <= 0.0001f)
+                return loop ? dragStartIndex : Mathf.Clamp(dragStartIndex, 0, datas.Count - 1);
+
+            float dragDuration = Time.unscaledTime - dragStartTime;
+
+            float normalThreshold = Mathf.Clamp(normalPageThreshold, 0.01f, 0.99f);
+            float fastDuration = Mathf.Max(0.01f, fastSwipeMaxDuration);
+            float fastThreshold = Mathf.Clamp(fastPageThreshold, 0.01f, normalThreshold);
+
+            bool isFastSwipe = dragDuration <= fastDuration;
+
+            // 慢滑：50%
+            // 快滑：20%
+            float threshold = isFastSwipe ? fastThreshold : normalThreshold;
+
+            float result;
+
+            if (absOffset >= threshold)
+            {
+                // 如果已经超过普通 50%，保持原来的 Round 逻辑
+                // 这样拖得很远时，仍然可以按原规则跳到更接近的页
+                if (absOffset >= normalThreshold)
+                    result = Mathf.Round(currentIndex);
+                else
+                    result = dragStartIndex + Mathf.Sign(offset);
+            }
+            else
+            {
+                // 没超过阈值，回到拖拽开始页
+                result = dragStartIndex;
+            }
 
             if (loop)
-                targetIndex = Mathf.Round(currentIndex);
-            else
-                targetIndex = Mathf.Clamp(Mathf.Round(currentIndex), 0, datas.Count - 1);
+                return result;
+
+            return Mathf.Clamp(result, 0, datas.Count - 1);
         }
 
         public int GetBindVersion(RectTransform item)

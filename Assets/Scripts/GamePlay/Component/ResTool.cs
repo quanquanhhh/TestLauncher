@@ -172,7 +172,7 @@ namespace GamePlay.Utility
             return false;
         }
 
-        public static async UniTask<Texture2D> GetTexture(string name)
+        public static async UniTask<Texture2D> GetTexture(string name,Action<float> progress = null)
         {
             if (textureCache.TryGetValue(name, out var cachedTexture) && cachedTexture != null)
             {
@@ -189,7 +189,7 @@ namespace GamePlay.Utility
                     return localTexture;
             }
 
-            var res = await XResDownloadQueue.TryGetXRes(name);
+            var res = await XResDownloadQueue.TryGetXRes(name,progress);
             if (res != null)
             {
                 if (textureCache.TryGetValue(name, out var tex) && tex != null)
@@ -322,7 +322,7 @@ namespace GamePlay.Utility
             }
         }
        static  List<string> checkingList = new List<string>();
-        public static async UniTask<string> GetVideo(string name)
+        public static async UniTask<string> GetVideo(string name,Action<float> progress = null)
         { 
             if (videoCache.ContainsKey(name))
             {
@@ -338,7 +338,7 @@ namespace GamePlay.Utility
                     videoCache.Add(name, temp);
                     return temp;
                 }
-                var res = await XResDownloadQueue.TryGetXRes(name);
+                var res = await XResDownloadQueue.TryGetXRes(name, progress);
                 if (res != null)
                 {
                     if (videoCache.ContainsKey(name))

@@ -41,6 +41,7 @@ namespace GamePlay.DebugPanel
             CreateObj<ClearDailyChallengeInfo>();
             CreateObj<Activity_LuckyWheel>();
             CreateObj<ChangeUserTypeFun>();
+            CreateObj<ClearAll>();
                 
             
         }

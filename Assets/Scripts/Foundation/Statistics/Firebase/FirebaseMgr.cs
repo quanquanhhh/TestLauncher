@@ -1,24 +1,43 @@
 ﻿using System;
 using System.Threading.Tasks;
-using Firebase;
-using Firebase.Analytics;
-using Firebase.Extensions;
-using Firebase.Messaging;
-using Unity.Notifications.Android;
 using UnityEngine;
-
+using Firebase;
+using Firebase.Messaging;
+using Firebase.Extensions;
+#if UNITY_ANDROID
+using Firebase.Analytics;
+using Unity.Notifications.Android;
+#endif
 namespace Foundation.Statistics.FirebaseMgr
 {
     public class FirebaseMgr : SingletonComponent<FirebaseMgr>
     {
-        
+        private bool init = false;
+        public int hasNotificationOpened = 0;
+        private bool mIsGoogleServiceOk = false;
 
-        public static int hasNotificationOpened = 0;
-        private static bool mIsGoogleServiceOk = false;
+        public bool IsGoogleService
+        {
+            get
+            {
+                return mIsGoogleServiceOk;
+            }
+            set
+            {
+                mIsGoogleServiceOk = value;
+                Debug.Log(" [Change Firebase] MGR googleserviceOK" + value);
+            }
+        }
         DependencyStatus dependencyStatus = DependencyStatus.UnavailableOther;
         
         public override void OnInit()
         {
+            if (init)
+            {
+                return;
+            }
+
+            init = true;
             base.OnInit();
             SetNotificationStatus();
             FBInstance();
@@ -57,7 +76,7 @@ namespace Foundation.Statistics.FirebaseMgr
                 if (dependencyStatus == DependencyStatus.Available)
                 {
                     FLog("start init");
-                    mIsGoogleServiceOk = true;
+                    IsGoogleService = true;
                     FirebaseApp app = FirebaseApp.DefaultInstance;
                     FLog("Firebase initialized successfully");
                     InitializeFCM();
@@ -66,6 +85,7 @@ namespace Foundation.Statistics.FirebaseMgr
                 {
                     FLog($"Could not resolve all Firebase dependencies: {task.Result}");
                 }
+                Debug.Log( " IsGoogleService = " + IsGoogleService);
             });
         }
         void InitializeFCM()
@@ -158,8 +178,9 @@ namespace Foundation.Statistics.FirebaseMgr
     /// <param name="transactionId">交易 ID</param>
     public void ReportRevenue(string productId, string productName, double price, string currency, string transactionId)
     {
+        Debug.Log(" Firebase  mIsGoogleServiceOk: " + IsGoogleService);
     #if UNITY_ANDROID && !UNITY_EDITOR
-        if (mIsGoogleServiceOk)
+        if (IsGoogleService)
         {
             try
             {
@@ -171,6 +192,8 @@ namespace Foundation.Statistics.FirebaseMgr
                     new Parameter(FirebaseAnalytics.ParameterCurrency, currency),
                     new Parameter(FirebaseAnalytics.ParameterTransactionID, transactionId)
                 };
+
+                Debug.Log(" Firebase   : " + productId + "  " + productName + " " + price + " " + currency + " " + transactionId);
                 FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventPurchase, parameters);
                 FLog($"Revenue reported: {productName} - {price} ({currency})");
             }
@@ -189,9 +212,10 @@ namespace Foundation.Statistics.FirebaseMgr
     /// <param name="adUnitId">广告单元 ID</param>
     /// <param name="revenue">广告收入</param>
     /// <param name="currency">货币代码 (例如:"USD")</param>
-    public static void ReportAdRevenue(MaxSdkBase.AdInfo adInfo)
+    public void ReportAdRevenue(MaxSdkBase.AdInfo adInfo)
     {
         //string adSource, string adFormat, string adUnitId, double revenue, string currency
+        Debug.Log(" Firebase  mIsGoogleServiceOk: " + mIsGoogleServiceOk);
 #if UNITY_ANDROID && !UNITY_EDITOR
         if (mIsGoogleServiceOk)
         {
@@ -202,14 +226,14 @@ namespace Foundation.Statistics.FirebaseMgr
                 string adFormat = adInfo.AdFormat.ToString();
                 string adUnitId = adInfo.AdUnitIdentifier;
                 double revenue = adInfo.Revenue;
-                string currency = "USD";
-                
+                string currency = "USD"; 
+
                 Parameter[] parameters = new Firebase.Analytics.Parameter[]
                 {
                     new Parameter("ad_source", adSource),
                     new Parameter("ad_format", adFormat),
                     new Parameter("ad_unit_id", adUnitId),
-                    new Parameter("value", (long)(revenue)),
+                    new Parameter("value", (double)(revenue)),
                     new Parameter("currency", currency)
                 };
                 FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventAdImpression, parameters);

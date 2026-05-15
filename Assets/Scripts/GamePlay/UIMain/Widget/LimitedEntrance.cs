@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Foundation;
@@ -10,12 +11,14 @@ using GamePlay.Storage;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace GamePlay.UIMain.Widget
 {
     
     public class LimitedEntrance : UIWidget
     {
+        public static string currentTag;
         [UIBinder("Btn")] private Button openBtn;
         [UIBinder("iconA")] private GameObject iconA;
         [UIBinder("iconB")] private GameObject iconB;
@@ -23,15 +26,23 @@ namespace GamePlay.UIMain.Widget
         [UIBinder("timer")] private TextMeshProUGUI _timer;
         
         
+        private EntranceCommon _entrance; 
         private CancellationTokenSource cts; 
         private bool hasPhotos = true;
-        private bool isShow = false;
+        private static bool isShow = false;
         private int showTimer = 0;
+        private static bool noPic = false;
+
+        public static bool IsShow
+        {
+            get => isShow; 
+        }
+
         private LimitPackInfo storage = StorageManager.Instance.GetStorage<ActivityInfo>().LimitPackInfo;
         public override void OnCreate()
         {
             base.OnCreate();
-            CheckDataInfo();
+              
             
             showTimer = GameConfigSys.LimitGiftTimer();
             openBtn.onClick.AddListener(() =>
@@ -43,17 +54,45 @@ namespace GamePlay.UIMain.Widget
                 TBAMgr.Instance.SendLogEvent("guide", dic);        
                 UIModule.Instance.Close<UIGuide>();
             });
+            _entrance = AddWidget<EntranceCommon>(rectTransform.gameObject, true, PhotoType.LimitedGift);
+            
             SubScribeEvent<BuyLimitedTimeGift>(OnBuyLimitedTime);
             
             SubScribeEvent<UpdateActivityIcon>(OnUpdateActivityIcon);
             
-            SubScribeEvent<ChangeUserType>(OnChangeUserType);
         }
-
-        private void CheckDataInfo()
+        
+        public static void RemoveCurrentTag()
         {
-            var info = GameConfigSys.GetNoShowPhotos(PhotoType.LimitedGift);
-            storage.LeftPhotos = info.Count;
+            GameConfigSys.limitedGroup.Remove(currentTag);
+            CheckNextCurrentTag();
+            
+        }
+        public static void CheckNextCurrentTag()
+        {
+            if (noPic)
+            {
+                return;
+            }
+            if (GameConfigSys.limitedGroup.Count == 0)
+            {
+                currentTag = "";
+                CheckDataInfo();// 无图tba上报
+                return ;
+            }
+            var keys = GameConfigSys.limitedGroup.Keys.ToList();
+            int index = Random.Range(0, keys.Count);
+            currentTag = keys[index];
+            var photo = GameConfigSys.limitedGroup[currentTag][0];
+            var bundle = GameConfigSys.GetPhotoBundleTag(photo);
+            DownloadUtility.Instance.DownloadTagsAsync(new List<string>() {bundle}, PhotoType.LimitedGift).Forget();
+            
+        }
+        
+        private static void CheckDataInfo()
+        {
+            var info = GameConfigSys.GetNoShowPhotos(PhotoType.LimitedGift); 
+            
             if (info.Count == 0 && UserUtility.UserType == "B")
             {
                 var dic = new Dictionary<string, object>();
@@ -62,38 +101,36 @@ namespace GamePlay.UIMain.Widget
             }
         }
 
-        private void OnChangeUserType(ChangeUserType obj)
-        {
-            iconA.SetActive(UserUtility.UserType == "A");
-            iconB.SetActive(UserUtility.UserType == "B");
-        }
-
         public override void ChangeActive()
         {
             base.ChangeActive();
-            if (cts != null)
-            {
-                return;
-            }
-            if (!DownloadUtility.Instance.activityTags.ContainsKey(PhotoType.LimitedGift) ||
-                DownloadUtility.Instance.activityTags[PhotoType.LimitedGift].Count == 0 ||
-                storage.LeftPhotos == 0)
+            ControlShow();
+        }
+
+        private void ControlShow()
+        { 
+            if (cts != null || GameConfigSys.limitedGroup.Count == 0 || string.IsNullOrEmpty(currentTag))
             {
                 gameObject.SetActive(false);
+                isShow = false;
                 return;
             }
-
-            int level = StorageManager.Instance.GetStorage<BaseInfo>().Level;
-            if (level >= GameConfigSys.activityOpenLevel[PhotoType.LimitedGift])
+            var photo = GameConfigSys.limitedGroup[currentTag][0];
+            var bundle = GameConfigSys.GetPhotoBundleTag(photo); 
+            bool isshow = _entrance.DealActive(bundle);
+            if (isshow)
             {
-                CheckOpenActivity(); 
+                gameObject.SetActive(true);
+                isShow = true;
+                CheckTimer();
+                EnableUpdate();
             }
             else
             {
+                isShow = false;
                 gameObject.SetActive(false);
             }
         }
-
         
         private void OnUpdateActivityIcon(UpdateActivityIcon obj)
         {
@@ -104,46 +141,14 @@ namespace GamePlay.UIMain.Widget
         {
             isShow = false; 
             gameObject.SetActive(false);
+            RemoveCurrentTag();
             DisableUpdate();
             if (cts != null)
             {
                 cts.Cancel();
             }
         }
-
-        public void CheckOpenActivity()
-        {
-            if (!hasPhotos || isShow)
-            {
-                return;
-            }
-            var isopen = StorageManager.Instance.GetStorage<BaseInfo>().Level >= GameConfigSys.LimitGiftOpenLevel();
-           if (!isopen)
-           {
-               gameObject.SetActive(false);
-               return;
-           }
-           bool empty = storage.LeftPhotos <= 0; 
-           if (empty)
-           {
-               gameObject.SetActive(false);
-               return;
-           }
-
-           var ps = GameConfigSys.GetNoShowPhotos(PhotoType.LimitedGift);
-           if (ps.Count == 0)
-           {
-               gameObject.SetActive(false);
-               hasPhotos = false;
-               return;
-           }
-
-           gameObject.SetActive(true);
-           CheckTimer();
-           isShow = true;
-           EnableUpdate();
-        }
-
+ 
         private void CheckTimer()
         {
             long timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -164,8 +169,10 @@ namespace GamePlay.UIMain.Widget
                 {
                     isShow = false;
                     cts = new CancellationTokenSource();
-                    UniTaskMgr.Instance.WaitForSecond(GameConfigSys.LimitGiftInterval(), CheckOpenActivity,cts).Forget();
+                    UniTaskMgr.Instance.WaitForSecond(GameConfigSys.LimitGiftInterval(), ControlShow,cts).Forget();
                     gameObject.SetActive(false);
+                    isShow = false;
+                    CheckNextCurrentTag();
                     DisableUpdate();
                 }
             }

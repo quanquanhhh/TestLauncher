@@ -5,6 +5,7 @@ using Foundation.Storage;
 using GameConfig;
 using GamePlay.Component;
 using GamePlay.Storage;
+using GamePlay.UIMain.Widget;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,15 +39,14 @@ namespace GamePlay.UIMain
         private UguiMediaSource photoImg;
 
         private DailyInfo storage => StorageManager.Instance.GetStorage<DailyInfo>();
-        
+ 
         public override void OnCreate()
         {
             base.OnCreate();
             content.offsetMax -= new Vector2(0, ViewUtility.AdjustTopHeight);
             DayOfWeek first;
             int weekcount;
-            int daycount;
-            
+            int daycount; 
             closeBtn.onClick.AddListener(CloseFun);
             GetCurrentMonthCalendarInfo(out first, out weekcount, out daycount);
 
@@ -60,12 +60,15 @@ namespace GamePlay.UIMain
 
             photo.sizeDelta = new Vector2(rectTransform.rect.width, rectTransform.rect.height);
             photoImg = photo.TryGetOrAddComponent<UguiMediaSource>(); 
+            photoImg.Init();
+            
             UpdatePhoto();
             CreateReward();
-            
+            photo.gameObject.SetActive(true);
             showTip.onClick.AddListener(ShowTip);
         }
 
+ 
         private void ShowTip()
         {
 
@@ -103,18 +106,17 @@ namespace GamePlay.UIMain
         private bool UpdatePhoto()
         {
             if (!storage.DailyImg.ContainsKey(currentData))
-            { 
-                var name = GameConfigSys.GetOnePhoto(PhotoType.DailyChallenge);
-                if (string.IsNullOrEmpty(name))
+            {  
+                if (DailyChallengeEntrance.useableImg.Count == 0)
                 {
                     return false;
                 }
+                string name = DailyChallengeEntrance.GetOnePhoto();
                 storage.DailyImg.Add(currentData, name);
             }
             var check = storage.DailyImg[currentData];
             bool isvideo = check.ToLower().Contains(".mp4");
             string pname = GUtility.GetPhotoName(check);
-            // photo.sizeDelta = new Vector2(rectTransform.rect.width, rectTransform.rect.height);
             photoImg.SetSource(pname, isvideo, forceShowSmallImg: false);
             return true;
         }

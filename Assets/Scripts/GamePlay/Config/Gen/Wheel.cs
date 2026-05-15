@@ -74,5 +74,10 @@ namespace GameConfig
         /// 购买key
         /// </summary>
         public string BuyKey { get; set; }
+
+        /// <summary>
+        /// ShowLevel
+        /// </summary>
+        public int ShowLevel { get; set; }
     }
 }

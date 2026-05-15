@@ -31,17 +31,28 @@ namespace GamePlay.Game
 
 
         [UIBinder("AdPlay")] private Button adPlay;
+        [UIBinder("vipTimes")] private TextMeshProUGUI vipTimes;
+        [UIBinder("text","AdPlay")] private TextMeshProUGUI adCnt;
         [UIBinder("CoinPlay")] private Button CoinPlay;
         [UIBinder("Play")] private Button Play;
         [UIBinder("Vip")] private Button vipPlay;
         [UIBinder("vipspine")] private SkeletonGraphic vipSpine;
         [UIBinder("text","Vip")] private TextMeshProUGUI vipText;
         
+        
+        CommonLoad normalLoad;
+        CommonLoad secondLoad;
+        CommonLoad thirdLoad;
+        
         private string normalName = "";
         private string secondeName = "";
         private string thirdName = "";
         private string currentName;
         private int cost;
+        private int finishedAd = 0;
+        private int needAd = 0;
+
+        private int vipLeftTime = 0;
         public override void OnCreate()
         {
             base.OnCreate();
@@ -51,7 +62,23 @@ namespace GamePlay.Game
             TBAMgr.Instance.SendLogEvent("guide", dic);       
             UIModule.Instance.Close<UIGuide>();
             closeBtn.onClick.AddListener(CloseFun);
-
+            
+            normalLoad = AddWidget<CommonLoad>(normal.Find("Download/Loading").gameObject,false);
+            secondLoad = AddWidget<CommonLoad>(ad.Find("Download/Loading").gameObject,false);
+            thirdLoad = AddWidget<CommonLoad>(high.Find("Download/Loading").gameObject,false);
+            
+            long stamp =  StorageManager.Instance.GetStorage<BaseInfo>().VipPhotoStamp;
+            bool isToday = DateTimeOffset
+                .FromUnixTimeSeconds(stamp)
+                .LocalDateTime
+                .Date == DateTime.Now.Date;
+            if (!isToday)
+            {
+                StorageManager.Instance.GetStorage<BaseInfo>().VipPhotoStamp = DateTimeOffset.Now.ToUnixTimeSeconds();
+                StorageManager.Instance.GetStorage<BaseInfo>().VipPhotoTimes = 0;
+            }
+            vipLeftTime = GameConfigSys.levelPhoto[0].vipLimit - StorageManager.Instance.GetStorage<BaseInfo>().VipPhotoTimes; 
+            
             SetFirstPic();
             SetSecondPic();
             SetThirdPic();
@@ -92,7 +119,18 @@ namespace GamePlay.Game
              vipPlay.onClick.AddListener(OnVipPlay);
              Select(normalName);
              ChangeVipSpine();
+             
+             CheckBoardShow();
              SubScribeEvent<VIPStateChange>(OnChangeVip);
+
+        }
+
+        private void CheckBoardShow()
+        {
+            normal.Find("CheckBoard").gameObject.SetActive(currentName == normalName);
+            ad.Find("CheckBoard").gameObject.SetActive(currentName == secondeName);
+            high.Find("CheckBoard").gameObject.SetActive(currentName == thirdName);
+            
         }
         
         private void CloseFun()
@@ -107,7 +145,8 @@ namespace GamePlay.Game
         private void OnVipPlay()
         {
             AudioModule.Instance.ClickAudio();
-            if (StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsPermanent)
+            
+            if (UserUtility.IsLifeVip)
             {
                 PlayGame(currentName);
             }
@@ -125,17 +164,19 @@ namespace GamePlay.Game
 
         public void ChangeVipSpine()
         {
-            if (StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsPermanent)
-            {
-                // vipSpine.initialSkinName =
-                //     "vip" + (StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsPermanent ? 1 : 2);
-                // vipSpine.Initialize(true);
+            
+            if (UserUtility.IsLifeVip)
+            { 
                 vipText.text = "Play";
             }
             else
             {
-                vipText.text = "Get";
+                vipText.text = "Only";
             }
+            
+             
+            vipTimes.text =  GUtility.GetLocalizedString("LeftTimes", vipLeftTime);
+            
         }
         private void OnCostPlayGame()
         {
@@ -157,6 +198,19 @@ namespace GamePlay.Game
             AudioModule.Instance.ClickAudio();
             AdMgr.Instance.PlayRV(() =>
             {
+                if (currentName == thirdName)
+                {
+                    finishedAd++;
+                    if (finishedAd < needAd)
+                    {
+                        adCnt.text = finishedAd + " / " + needAd;
+                        return;
+                    }
+                    else
+                    {
+                        StorageManager.Instance.GetStorage<BaseInfo>().VipPhotoTimes++;
+                    }
+                }
                 PlayGame(currentName);
             },"levelchoose");
         }
@@ -168,8 +222,8 @@ namespace GamePlay.Game
             normal.Find("select").gameObject.SetActive(name == normalName);
             ad.Find("select").gameObject.SetActive(name == secondeName);
             high.Find("select").gameObject.SetActive(name == thirdName);
-            
             ShowButton(name);
+            CheckBoardShow();
         }
         private void PlayGame(string pic)
         {
@@ -184,9 +238,9 @@ namespace GamePlay.Game
             dic["choosePhoto"] = pic;
             TBAMgr.Instance.SendLogEvent("stage", dic);
             
+            TileManager.Instance.RefreshLevelPic();
             Close();
             
-            TileManager.Instance.RefreshLevelPic();
         }
 
         private void RefreshPhoto(string photoType)
@@ -216,31 +270,52 @@ namespace GamePlay.Game
             StorageManager.Instance.GetStorage<BaseInfo>().CurrentLevel.LevelRefreshShowPic[index] = "";
         }
 
+        private int GetAdCnt()
+        {
+            if (needAd > 0)
+            {
+                return needAd;
+            }
+            int level = StorageManager.Instance.GetStorage<BaseInfo>().Level + 1;
+            needAd = GameConfigSys.GetVIPPhotoNeedCount(level);
+            return needAd;
+        }
         private void ShowButton(string name)
         {
             Play.gameObject.SetActive(name == normalName);
-            adPlay.gameObject.SetActive(name != normalName);
+            int getadCnt = GetAdCnt();
+            if (getadCnt == 1 || name == secondeName)
+            {
+                adCnt.text = "Free";
+            }
+            else
+            { 
+                adCnt.text = finishedAd + " / "+ needAd;
+            }
+
+            if (name == secondeName)
+            {
+                adPlay.gameObject.SetActive(true);
+            }
+            else if(name == thirdName)
+            {
+                bool show = vipLeftTime > 0 && !UserUtility.IsLifeVip;
+                adPlay.gameObject.SetActive(show);
+            }
+            else
+            {
+                adPlay.gameObject.SetActive(false);
+            }
             CoinPlay.gameObject.SetActive(name == secondeName);
             vipPlay.gameObject.SetActive(name == thirdName);
             
-            if (name == thirdName)
-            {
-                cost = GameConfigSys.baseGame.LevelChooseHighCost;
-                CoinPlay.transform.Find("text").GetComponent<TextMeshProUGUI>().text = cost.ToString();
-            }
-            else if (name == secondeName)
+              if (name == secondeName)
             {
                 cost = GameConfigSys.baseGame.LevelChooseCost;
                 CoinPlay.transform.Find("text").GetComponent<TextMeshProUGUI>().text = cost.ToString();
             }
         }
-
-        private void ShowSelectIcon(string name)
-        {
-            normal.Find("select").gameObject.SetActive(name == "normal");
-            ad.Find("select").gameObject.SetActive(name == "ad");
-            high.Find("select").gameObject.SetActive(name == "high");
-        }
+ 
 
         private async void SetFirstPic(bool isRefresh = false)
         {
@@ -259,34 +334,33 @@ namespace GamePlay.Game
                 return;
             }
             normalName = photo;
-            var str = GUtility.GetPhotoName(normalName);
-            // str = "Free150";
-            string tagName = GameConfigSys.GetPhotoAtlasName(str);
-           
-            var texture =  AssetLoad.Instance.LoadSprite(str,tagName);
-            if (normal.Find("msk/image") == null)
+            
+            bool has = ChangePhoto(photo, normal);
+            
+            if(!has)
             {
-                Debug.LogError(" image is null");
+                var bundle = GameConfigSys.GetPhotoBundleTag(normalName);
+                normalLoad.Bind(bundle, () => { ChangePhoto(photo, normal); });
             }
-            else
-            {
-                Debug.Log(" image has!!");
-            }
-
-            if (texture == null)
-            {
-                Debug.LogError(" texture is null"+str);
-            }
-            else
-            {
-                
-                Debug.Log(" texture has!!");
-            }
-            normal.Find("msk/image").GetComponent<Image>().sprite = texture;
-            ApplyAspect(texture, normal.Find("msk/image").GetComponent<RectTransform>());
             AddStoragePhoto(photo, PhotoType.Level1);
+        }
+
+        private bool ChangePhoto(string name, Transform trans)
+        {
             
-            
+            var str = GUtility.GetPhotoName(name); 
+            string tagName = GameConfigSys.GetPhotoAtlasName(str);
+            bool ismp4 = name.ToLower().Contains(".mp4");
+            var texture =  AssetLoad.Instance.LoadSprite(str,tagName);
+            trans.Find("VideoTag").gameObject.SetActive(ismp4);
+            trans.Find("Download").gameObject.SetActive(texture == null);
+            if (texture != null)
+            {
+                trans.Find("msk/image").GetComponent<Image>().sprite = texture;
+                ApplyAspect(texture, trans.Find("msk/image").GetComponent<RectTransform>());
+                return true;
+            }
+            return false;
         }
         private async void SetSecondPic(bool isRefresh = false)
         {
@@ -306,12 +380,16 @@ namespace GamePlay.Game
             }
 
             secondeName = photo;
-            var str = GUtility.GetPhotoName(secondeName); 
-            string tagName = GameConfigSys.GetPhotoAtlasName(str); 
-            var texture =  AssetLoad.Instance.LoadSprite(str,tagName);
-            ad.Find("msk/image").GetComponent<Image>().sprite = texture; 
             
-            ApplyAspect(texture, ad.Find("msk/image").GetComponent<RectTransform>());
+            
+            bool has = ChangePhoto(photo, ad);
+            
+            if(!has)
+            {
+                var bundle = GameConfigSys.GetPhotoBundleTag(photo);
+                secondLoad.Bind(bundle, () => { ChangePhoto(photo, ad); });
+            }
+
             AddStoragePhoto(photo, PhotoType.Level2);
             
             
@@ -334,14 +412,16 @@ namespace GamePlay.Game
                 return;
             }
             thirdName = photo;
-            var str = GUtility.GetPhotoName(thirdName);  
             
             
-            string tagName = GameConfigSys.GetPhotoAtlasName(str); 
-            var texture =  AssetLoad.Instance.LoadSprite(str,tagName);
-            high.Find("msk/image").GetComponent<Image>().sprite = texture; 
-             
-            ApplyAspect(texture, high.Find("msk/image").GetComponent<RectTransform>());
+            bool has = ChangePhoto(photo, high);
+            
+            if(!has)
+            {
+                var bundle = GameConfigSys.GetPhotoBundleTag(photo);
+                thirdLoad.Bind(bundle, () => { ChangePhoto(photo, high); });
+            }
+  
             AddStoragePhoto(photo, PhotoType.Level1, true);
             
             

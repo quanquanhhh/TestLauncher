@@ -21,6 +21,11 @@ namespace GameConfig
         public string name { get; set; }
 
         /// <summary>
+        /// 购买方式 0 iap 1  金币 2 钻石 3 广告
+        /// </summary>
+        public int buyType { get; set; }
+
+        /// <summary>
         /// 支付key
         /// </summary>
         public string BuyKey { get; set; }
@@ -41,6 +46,11 @@ namespace GameConfig
         public int lockLevel { get; set; }
 
         /// <summary>
+        /// 顺序
+        /// </summary>
+        public int order { get; set; }
+
+        /// <summary>
         /// HasGuide
         /// </summary>
         public bool HasGuide { get; set; }
@@ -54,5 +64,10 @@ namespace GameConfig
         /// ShowDiscountTimes
         /// </summary>
         public int ShowDiscountTimes { get; set; }
+
+        /// <summary>
+        /// ShowLevel
+        /// </summary>
+        public int ShowLevel { get; set; }
     }
 }

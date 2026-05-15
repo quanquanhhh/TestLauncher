@@ -1,5 +1,6 @@
 ﻿using System;
-using System.Diagnostics.Tracing; 
+using System.Diagnostics.Tracing;
+using GamePlay;
 using UnityEngine;
 
 namespace Foundation
@@ -11,8 +12,9 @@ namespace Foundation
         public bool isPlayAd = false;
         private readonly float CHECKMAXTIME = 3f;
         private bool needIV = false;
+        
         public void OnInitMaxSDK()
-        {
+        { 
             _adMaxOp =  new AdMaxOp();
             _adMaxOp.OnInitMaxSDK();
         }
@@ -61,34 +63,32 @@ namespace Foundation
 
         public void PlayIV(Action success,  string pos)
         {
-            if (isPlayAd || GameCommon.IsCoin)
+            if (isPlayAd)
             {
                 success?.Invoke();
                 return;
             }
- 
             isPlayAd = true;
-            Action ABCD = () =>
+            Action ivSuccess = () =>
             { 
                 isPlayAd = false;
-                success?.Invoke();
-                // Event.Instance.SendEvent(new EventTask((int)TaskType.WatchingVideos));
+                success?.Invoke(); 
                 Event.Instance.SendEvent(new IVPlayFinished());
                 
             };
        
 #if UNITY_EDITOR
             Event.Instance.SendEvent(new ShowSystemTips("Play IV - Mock"));
-            ABCD?.Invoke();
+            ivSuccess?.Invoke();
             return;
 #endif     
             if (!GameCommon.AdSwitch)
             {
                 Event.Instance.SendEvent(new ShowSystemTips("Play IV - Mock"));
-                ABCD?.Invoke();
+                ivSuccess?.Invoke();
                 return;
             }
-            TryPlayIv(ABCD, pos + "_IV");
+            TryPlayIv(ivSuccess, pos + "_IV");
         }
 
         public void PlayIVFromAppComeBack(Action callback)

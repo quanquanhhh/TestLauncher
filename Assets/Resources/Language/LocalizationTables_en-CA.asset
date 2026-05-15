@@ -158,22 +158,6 @@ MonoBehaviour:
     m_Localized: Album
     m_Metadata:
       m_Items: []
-  - m_Id: 14537607273078784
-    m_Localized: Arabic (Saudi Arabia) (ar-SA)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537611861647360
-    m_Localized: Arabic (United Arab Emirates) (ar-AE)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537615590383616
-    m_Localized: Burmese (my)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537602755813376
-    m_Localized: Chinese (Traditional) (zh-TW)
-    m_Metadata:
-      m_Items: []
   - m_Id: 14537356764078080
     m_Localized: Connect Us
     m_Metadata:
@@ -452,6 +436,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 14838664515641344
     m_Localized: Click here to modify game settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22509795607404544
+    m_Localized: Today,Left {0} Times.
     m_Metadata:
       m_Items: []
   references:

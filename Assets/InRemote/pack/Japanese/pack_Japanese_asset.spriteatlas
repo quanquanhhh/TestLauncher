@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pack_Japanese_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 5cbc38c15d340864d972b069ebd1fb99, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 81f92c92e2ddb6f4dbe33a41d60faa9a: 21300000
+    - 5ef4d578301c92c48ae231170624b340: 21300000
+    - 42f22c98b2c39304d906fea9c13f6293: 21300000
+    - 504936abfb769b24eaeb1c97fd734468: 21300000
+    - 62bccdfb7ee69c941a93f8065f38fb2c: 21300000
+    - 3da6fbdd80d51654a9422c2d363cfcda: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 81f92c92e2ddb6f4dbe33a41d60faa9a, type: 3}
+  - {fileID: 21300000, guid: 5ef4d578301c92c48ae231170624b340, type: 3}
+  - {fileID: 21300000, guid: 42f22c98b2c39304d906fea9c13f6293, type: 3}
+  - {fileID: 21300000, guid: 504936abfb769b24eaeb1c97fd734468, type: 3}
+  - {fileID: 21300000, guid: 62bccdfb7ee69c941a93f8065f38fb2c, type: 3}
+  - {fileID: 21300000, guid: 3da6fbdd80d51654a9422c2d363cfcda, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - pack50003
+  - pack50005
+  - pack50004
+  - pack50001
+  - pack50002
+  - pack50006
+  m_RenderDataMap: {}
+  m_Tag: pack_Japanese_asset
+  m_IsVariant: 0

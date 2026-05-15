@@ -12,6 +12,7 @@ using UnityEngine.UI;
 using XGame.Scripts.IAP;
 using Event = Foundation.Event;
 using Random = UnityEngine.Random;
+using SecretGift = GameConfig.SecretGift;
 
 namespace GamePlay.Activity
 {
@@ -21,8 +22,7 @@ namespace GamePlay.Activity
         private Button refreshBtn;
         private Button buyBtn;
         private GameObject bundle;
-        private List<SecretPack> _packs;
-        // private Dictionary<string, List<string>> photos = new();
+        private List<SecretPack> _packs; 
         List<Dictionary<string, List<string>>> packPhotos = new (); // pack - names
         List<string> storageKey = new();
         private string key; 
@@ -57,7 +57,7 @@ namespace GamePlay.Activity
             packPhotos.Clear();
             storageKey.Clear();
             var temp = new List<SecretPack>(_packs);
- 
+            var dic = GameConfigSys.GetSecretGiftPhotos();
             foreach (var packInfo in temp)
             {
                 bool buy = StorageManager.Instance.GetStorage<ActivityInfo>().SecretGiftInfo.Buys
@@ -72,7 +72,8 @@ namespace GamePlay.Activity
                 {
                     string groupName = packInfo.Group[i];
                     string titleName = packInfo.showNames[i];
-                    var names =GameConfigSys.GetSecretGiftPhotos(groupName); 
+                    var names = dic[groupName];
+                    // var names = GameConfigSys.GetSecretGiftPhotos(groupName); 
                     nitem[titleName] = names;
                 } 
                 packPhotos.Add(nitem);
@@ -116,32 +117,50 @@ namespace GamePlay.Activity
         {
             if (packPhotos.Count == 0)
             {
-                UIModule.Instance.Get<SecretView2>().UpdateLoopcell();
+                UIModule.Instance.Get<SecretView>().UpdateLoopcell();
                 return;
             } 
             currentShowIndex = Math.Max(0, currentShowIndex);
-            // leftName = GameConfigSys.CheckSecretBuy();
             refreshBtn.gameObject.SetActive(packPhotos.Count > 1);
 
             var refreshInfo = packPhotos[currentShowIndex];
             int packIndex = 1;
             foreach (var pack in refreshInfo)
             {
-                
                 var trans = bundle.transform.Find(packIndex.ToString() +"/showPhoto");
+                var download = bundle.transform.Find(packIndex.ToString() +"/download");
                 var cnt = bundle.transform.Find(packIndex.ToString() +"/cnt/count").GetComponent<TextMeshProUGUI>();
                 var photo = trans.Find("photo");
                 
                 string name = GUtility.GetPhotoName(pack.Value[0]);
-                var img = GameConfigSys.GetPhotoAtlasName(name);
                 
-                var sp = AssetLoad.Instance.LoadSprite(name, img);
-                photo.GetComponent<Image>().sprite = sp;
+                string bundleName = GUtility.GetPhotoTag(name);
+                bool downloaded = CheckDownloadFinish(bundleName);
+                if (!downloaded)
+                {
+                    download.gameObject.SetActive(true);
+                    if (!DownloadUtility.Instance.downloadState.ContainsKey(bundleName))
+                    {
+                        DownloadUtility.Instance.NeedDownLoad(bundleName, PhotoType.SecretGift);
+                    }
+                }
+                else
+                {
+                    download.gameObject.SetActive(false);
+                    var img = GameConfigSys.GetPhotoAtlasName(name);
+                    var sp = AssetLoad.Instance.LoadSprite(name, img);
+                    photo.GetComponent<Image>().sprite = sp;
+                    GUtility.ApplyAspect(sp, trans.GetComponent<RectTransform>(), photo.GetComponent<RectTransform>());
+                }
                 cnt.text = "x"+ pack.Value.Count;
-                GUtility.ApplyAspect(sp, trans.GetComponent<RectTransform>(), photo.GetComponent<RectTransform>());
                 packIndex++;
             }
         }
+        private bool CheckDownloadFinish(string bundle)
+        {
+            return DownloadUtility.Instance.CheckDownLoadState(bundle);
+        }
+
     }
     public class SecretGiftCell
     {
@@ -149,13 +168,20 @@ namespace GamePlay.Activity
         private GameObject left;
         private GameObject right;
         private GameObject title;
-        private int level;
+        private GameObject download1 ;
+        private GameObject download2 ;
         private SecretGift config1;
         private SecretGift config2;
         private List<string> names1;
         private List<string> names2;
-        
-        
+        private int level;
+
+        private string[] currentBundleName = new []{"",""};
+        private string[] currentName = new []{"",""};
+
+        private EventDelegate _eventDelegate;
+
+        private bool[] rvGroup = new []{false,false};
         
         public SecretGiftCell(GameObject cell)
         {
@@ -163,26 +189,83 @@ namespace GamePlay.Activity
             left = cell.transform.Find("left").gameObject;
             right = cell.transform.Find("right").gameObject;
             title = cell.transform.Find("title").gameObject;
+            download1 = left.transform.Find("download").gameObject;
+            download2 = right.transform.Find("download").gameObject;
             level = StorageManager.Instance.GetStorage<BaseInfo>().Level;
-            
             left.transform.Find("buy").GetComponent<Button>().onClick.AddListener(BuyFirst);
             right.transform.Find("buy").GetComponent<Button>().onClick.AddListener(BuySecond);
             
-            left.transform.Find("info").GetComponent<Button>().onClick.AddListener(() => { OpenView(names1, config1);});
-            right.transform.Find("info").GetComponent<Button>().onClick.AddListener(() => { OpenView(names2, config2);});
+            left.transform.Find("info").GetComponent<Button>().onClick.AddListener(() => { OpenView(names1, config1,0);});
+            right.transform.Find("info").GetComponent<Button>().onClick.AddListener(() => { OpenView(names2, config2,1);});
+            
+            left.transform.Find("rv").GetComponent<Button>().onClick.AddListener(() => { OpenView(names1, config1,0);});
+            right.transform.Find("rv").GetComponent<Button>().onClick.AddListener(() => { OpenView(names2, config2,1);});
+            
+            _eventDelegate = Event.Instance.Subscribe<DownloadBundleFinish>(OnDownloadBundleFinish);
         }
 
-        private void OpenView(List<string> p0, SecretGift secretGift)
+        public void CellDispose()
         {
-            UIModule.Instance.ShowAsync<SecretViewPhotos>(p0, secretGift, this);
+            if (_eventDelegate != null)
+            {
+                Event.Instance.UnSubscribe(_eventDelegate);
+            }
         }
+        private void OnDownloadBundleFinish(DownloadBundleFinish obj)
+        {
+            
+            if (currentBundleName[0] == obj.bundle)
+            {
+                download1.SetActive(false);
+                var img = GameConfigSys.GetPhotoAtlasName(currentName[0]);
+                var photo = left.transform.Find("img").Find("photo").GetComponent<Image>();
+                var mask = left.transform.Find("img");
+                var sp = AssetLoad.Instance.LoadSprite(currentName[0], img);
+                photo.sprite = sp;
+                GUtility.ApplyAspect(sp, mask.GetComponent<RectTransform>(), photo.GetComponent<RectTransform>());
+            }
+            else if (currentBundleName[1] == obj.bundle)
+            {
+                download2.SetActive(false);
+                var img = GameConfigSys.GetPhotoAtlasName(currentName[1]);
+                var photo = right.transform.Find("img").Find("photo").GetComponent<Image>();
+                var mask = right.transform.Find("img");
+                var sp = AssetLoad.Instance.LoadSprite(currentName[1], img);
+                photo.sprite = sp;
+                GUtility.ApplyAspect(sp, mask.GetComponent<RectTransform>(), photo.GetComponent<RectTransform>());
+            }
+        }
+
+        private bool CheckDownloadFinish(string bundle)
+        {
+            return DownloadUtility.Instance.CheckDownLoadState(bundle);
+        }
+
+        private void OpenView(List<string> p0, SecretGift secretGift, int index)
+        {
+            
+            UIModule.Instance.ShowAsync<SecretViewPhotos>(p0, secretGift,rvGroup[index], this);
+        }
+ 
+        private bool CheckShowFreeBtn(int index)
+        { 
+            List<string> names = index == 0 ? names1 : names2;
+            var ps = StorageManager.Instance.GetStorage<PhotoInfo>().PhotoState;
+            foreach (var name in names)
+            {
+                if (!ps.ContainsKey(name) || ps[name].State == (int) PhotoState.None)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+        
 
         private void BuySecond()
         {
-            
             GameIAP.Purchase(config2.BuyKey, () =>
-            {
-                
+            { 
                 var dic = new Dictionary<string, object>();
                 dic["name"] = config2.name;
                 dic["type"] = "iap";
@@ -217,7 +300,7 @@ namespace GamePlay.Activity
             }
             var mask = trans.transform.Find("img");
             var photo = mask.Find("photo").GetComponent<Image>();
-            var names =GameConfigSys.GetSecretGiftPhotos(info.Group);
+            var names = GameConfigSys.GetSecretGiftPhotos(info.Group);
             trans.transform.Find("cnt/count").GetComponent<TextMeshProUGUI>().text = "x" + names.Count;
             if (index == 1)
             {
@@ -230,18 +313,43 @@ namespace GamePlay.Activity
                 config2 = info;
             }
             string name = GUtility.GetPhotoName(names[0]);
-            var img = GameConfigSys.GetPhotoAtlasName(name);
-            var sp = AssetLoad.Instance.LoadSprite(name, img);
-            photo.GetComponent<Image>().sprite = sp;
-            GUtility.ApplyAspect(sp, mask.GetComponent<RectTransform>(), photo.GetComponent<RectTransform>());
+            string bundle = GUtility.GetPhotoTag(name);
+            currentBundleName[index-1] = bundle;
+            currentName[index-1] = name;
+            bool downloaded = CheckDownloadFinish(bundle);
+            if (!downloaded)
+            {
+                trans.transform.Find("download").gameObject.SetActive(true);
+                if (!DownloadUtility.Instance.downloadState.ContainsKey(bundle))
+                {
+                    DownloadUtility.Instance.NeedDownLoad(bundle, PhotoType.SecretGift);
+                }
+            }
+            else
+            {
+                trans.transform.Find("download").gameObject.SetActive(false);
+                var img = GameConfigSys.GetPhotoAtlasName(name);
+            
+                var sp = AssetLoad.Instance.LoadSprite(name, img);
+                photo.GetComponent<Image>().sprite = sp;
+                GUtility.ApplyAspect(sp, mask.GetComponent<RectTransform>(), photo.GetComponent<RectTransform>());
+            }
             
             bool open = level >= info.lockLevel;
             bool buy = StorageManager.Instance.GetStorage<ActivityInfo>().SecretGiftInfo.Buys.ContainsKey(info.name) &&
                        StorageManager.Instance.GetStorage<ActivityInfo>().SecretGiftInfo.Buys[info.name];
+            bool rv = info.buyType == 3;
+            rvGroup[index - 1] = rv;
             trans.transform.Find("lock").gameObject.SetActive(!open);
-            trans.transform.Find("buy").gameObject.SetActive(open && !buy);
-            trans.transform.Find("buy/price").GetComponent<TextMeshProUGUI>().text = 
-                IAPManager.Instance.GetLocalizedPrice(info.BuyKey);
+            buy = open && !buy && !rv;
+            trans.transform.Find("buy").gameObject.SetActive(buy && downloaded);
+            bool needRvBtn = CheckShowFreeBtn(index - 1);
+            trans.transform.Find("rv").gameObject.SetActive(open && rv && needRvBtn && downloaded);
+            if (buy)
+            {
+                trans.transform.Find("buy/price").GetComponent<TextMeshProUGUI>().text = 
+                    IAPManager.Instance.GetLocalizedPrice(info.BuyKey);
+            }
             trans.transform.Find("lock/level").GetComponent<TextMeshProUGUI>().text =
                 "Lv. " + info.lockLevel;
 

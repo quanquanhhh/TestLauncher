@@ -83,10 +83,11 @@ namespace GamePlay
             imgNum.SetActive(count > 0);
             imgAdd.SetActive(count == 0);
             leftCount = count;
-            if (storage.Buff.IsVip && vipLeftTimes > 0)
+            
+            if (UserUtility.IsVip && vipLeftTimes > 0)
             {
-                monthVIP.SetActive(!storage.Buff.IsPermanent);
-                lifeVIP.SetActive(storage.Buff.IsPermanent);
+                monthVIP.SetActive(!storage.Buff.IsLifeVip);
+                lifeVIP.SetActive(storage.Buff.IsLifeVip);
             }
             else
             {

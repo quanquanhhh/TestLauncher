@@ -15,11 +15,12 @@ namespace GameConfig
         public static Dictionary<string, Photo> level1Photos = new Dictionary<string, Photo>();
         public static Dictionary<string, Photo> level2Photos = new Dictionary<string, Photo>();
         public static Dictionary<string, Photo> level3Photos = new Dictionary<string, Photo>();
-        public static Dictionary<string, Photo> shopPhotos = new Dictionary<string, Photo>();
 
         public static Dictionary<PhotoType, List<string>> activityPhotos = new(); 
         
+        public static Dictionary<PhotoType, int> activityShowLevel = new();
         public static Dictionary<PhotoType, int> activityOpenLevel = new();
+        public static Dictionary<string, List<string>> limitedGroup = new  ();
 
         private static Dictionary<string, PhotoItem> photoStorage => StorageManager.Instance.GetStorage<PhotoInfo>().PhotoState;
         
@@ -40,6 +41,12 @@ namespace GameConfig
         {
             return StorageManager.Instance.GetStorage<PhotoInfo>().PhotoState.ContainsKey(name) && 
                    StorageManager.Instance.GetStorage<PhotoInfo>().PhotoState[name].State != (int)PhotoState.None;
+        }
+
+        public static bool InPhotos(string name)
+        {
+            name = GUtility.GetPhotoName(name);
+            return photos.ContainsKey(name);
         }
         public static void PreDealPhoto()
         {
@@ -88,10 +95,20 @@ namespace GameConfig
                 { 
                     SetPhotoTypeCount((PhotoType)photo.sourceFrom, 1);
                 }
-
             }
         }
 
+        public static void GetActivityIconShowLevel()
+        {
+            activityShowLevel.Add(PhotoType.LimitedGift,_config.LimitPack.ShowLevel);
+            activityShowLevel.Add(PhotoType.Sign,_config.Sign.ShowLevel);
+            activityShowLevel.Add(PhotoType.Pass,_config.Pass[0].ShowLevel);
+            activityShowLevel.Add(PhotoType.LuckyWheel,_config.Wheel.ShowLevel);
+            activityShowLevel.Add(PhotoType.BeautyDraft,_config.Beauty[0].ShowLevel);
+            activityShowLevel.Add(PhotoType.SecretGift,_config.SecretGift[0].ShowLevel);
+            activityShowLevel.Add(PhotoType.DailyChallenge,_config.Daily[0].ShowLevel);
+            
+        }
         public static void PreLoadActivittyOpenLevel()
         { 
             activityOpenLevel[PhotoType.LimitedGift] = _config.LimitPack.OpenLevel;
@@ -163,7 +180,6 @@ namespace GameConfig
 
         public static List<string> GetActivityBundleTag(PhotoType name)
         {
-            
             activityPhotos[name].RemoveAll(x=>string.IsNullOrEmpty(x));
             if (!activityPhotos.ContainsKey(name))
             {
@@ -186,7 +202,26 @@ namespace GameConfig
             return photos[name];
         }
 
-        public static string GetOnePhoto(PhotoType from)
+        public static int LeftPhotoCount(PhotoType from)
+        {
+            activityPhotos[from].RemoveAll(x=>string.IsNullOrEmpty(x));
+            int count = 0;
+            for (int i = 0; i <  activityPhotos[from].Count; i++)
+            {
+                var one = activityPhotos[from][i];
+                if (StorageManager.Instance.GetStorage<PhotoInfo>().PhotoState.ContainsKey(one) ||
+                    StorageManager.Instance.GetStorage<DailyInfo>().DailyImg.ContainsValue(one))
+                {
+                    continue;
+                }
+                else
+                {
+                    count++;
+                }
+            } 
+            return count;
+        }
+        public static string GetOnePhoto(PhotoType from, string other = "")
         {
             activityPhotos[from].RemoveAll(x=>string.IsNullOrEmpty(x));
             bool has = false;
@@ -201,6 +236,15 @@ namespace GameConfig
                     StorageManager.Instance.GetStorage<DailyInfo>().DailyImg.ContainsValue(one))
                 {
                     continue;
+                }
+                else if (!string.IsNullOrEmpty(other))
+                {
+                    var p = GetPhotoByName(one);
+                    if (p.other == other)
+                    {
+                        has = true;
+                        result = one;
+                    }
                 }
                 else
                 {

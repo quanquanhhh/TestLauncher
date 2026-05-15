@@ -160,18 +160,6 @@ MonoBehaviour:
     m_Localized: Album
     m_Metadata:
       m_Items: []
-  - m_Id: 14537607273078784
-    m_Localized: Arabe (Arabie saoudite)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537611861647360
-    m_Localized: "Arabe (\xC9mirats arabes unis)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537615590383616
-    m_Localized: Birman (my)
-    m_Metadata:
-      m_Items: []
   - m_Id: 14537602755813376
     m_Localized: Chinois traditionnel (zh-TW)
     m_Metadata:
@@ -456,6 +444,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 14838664515641344
     m_Localized: "Cliquez ici pour modifier les param\xE8tres du jeu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537607273078784
+    m_Localized: Arabe (Arabie saoudite)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537611861647360
+    m_Localized: "Arabe (\xC9mirats arabes unis)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537615590383616
+    m_Localized: Birman (my)
     m_Metadata:
       m_Items: []
   references:

@@ -18,8 +18,8 @@ namespace Foundation
             {
                 return;
             }
-            MaxSdk.SetHasUserConsent(true); 
-
+            MaxSdk.SetHasUserConsent(true);
+            RegisterCallbacksOnce();
             MaxSdkCallbacks.OnSdkInitializedEvent += (MaxSdkBase.SdkConfiguration sdkConfiguration) =>
             {
 
@@ -32,9 +32,18 @@ namespace Foundation
             MaxSdk.InitializeSdk();
             isInit = true;
         }
-        public void LoadInterstitial()
+        
+        
+        private bool _callbacksRegistered = false;
+
+        private void RegisterCallbacksOnce()
         {
-            
+            if (_callbacksRegistered)
+                return;
+
+            _callbacksRegistered = true;
+
+            // IV
             MaxSdkCallbacks.Interstitial.OnAdClickedEvent += OnInterstitialClickedEvent;
             MaxSdkCallbacks.Interstitial.OnAdLoadedEvent += OnInterstitialLoadedEvent;
             MaxSdkCallbacks.Interstitial.OnAdLoadFailedEvent += InterstitialFailedEvent;
@@ -42,13 +51,8 @@ namespace Foundation
             MaxSdkCallbacks.Interstitial.OnAdHiddenEvent += OnInterstitialDismissedEvent;
             MaxSdkCallbacks.Interstitial.OnAdDisplayedEvent += OnInterstitialDisplayedEvent;
             MaxSdkCallbacks.Interstitial.OnAdRevenuePaidEvent += OnAdRevenuePaidEvent;
-            
-            MaxSdk.LoadInterstitial(GetIvId());
-            TBAMgr.Instance.SendLogEvent("ad_request");
-        }
 
-        public void LoadRewardAd()
-        {
+            // RV
             MaxSdkCallbacks.Rewarded.OnAdLoadedEvent += OnRewardedAdLoadedEvent;
             MaxSdkCallbacks.Rewarded.OnAdLoadFailedEvent += OnRewardedAdFailedEvent;
             MaxSdkCallbacks.Rewarded.OnAdDisplayFailedEvent += OnRewardedAdFailedToDisplayEvent;
@@ -57,24 +61,34 @@ namespace Foundation
             MaxSdkCallbacks.Rewarded.OnAdHiddenEvent += OnRewardedAdDismissedEvent;
             MaxSdkCallbacks.Rewarded.OnAdReceivedRewardEvent += OnRewardedAdReceivedRewardEvent;
             MaxSdkCallbacks.Rewarded.OnAdRevenuePaidEvent += OnAdRevenuePaidEvent;
-            
+
+            // Banner
+            var adViewConfiguration = new MaxSdk.AdViewConfiguration(MaxSdk.AdViewPosition.BottomCenter);
+            MaxSdk.CreateBanner(GetBannerId(), adViewConfiguration);
+            MaxSdkCallbacks.Banner.OnAdLoadedEvent += OnBannerAdLoadedEvent;
+            MaxSdkCallbacks.Banner.OnAdLoadFailedEvent += OnBannerAdLoadFailedEvent;
+            MaxSdkCallbacks.Banner.OnAdClickedEvent += OnBannerAdClickedEvent;
+            MaxSdkCallbacks.Banner.OnAdRevenuePaidEvent += OnAdRevenuePaidEvent;
+            MaxSdkCallbacks.Banner.OnAdExpandedEvent += OnBannerAdExpandedEvent;
+            MaxSdkCallbacks.Banner.OnAdCollapsedEvent += OnBannerAdCollapsedEvent;
+        }
+        
+        public void LoadInterstitial()
+        {
+             
+            MaxSdk.LoadInterstitial(GetIvId());
+            TBAMgr.Instance.SendLogEvent("ad_request");
+        }
+        
+        public void LoadRewardAd()
+        { 
             MaxSdk.LoadRewardedAd(GetRvId());
             TBAMgr.Instance.SendLogEvent("ad_request");
         }
         public void LoadBanner()
-        {
-            var adViewConfiguration = new MaxSdk.AdViewConfiguration(MaxSdk.AdViewPosition.BottomCenter);
-            MaxSdk.CreateBanner(GetBannerId(), adViewConfiguration);
-            
-            MaxSdkCallbacks.Banner.OnAdLoadedEvent      += OnBannerAdLoadedEvent;
-            MaxSdkCallbacks.Banner.OnAdLoadFailedEvent  += OnBannerAdLoadFailedEvent;
-            MaxSdkCallbacks.Banner.OnAdClickedEvent     += OnBannerAdClickedEvent;
-            MaxSdkCallbacks.Banner.OnAdRevenuePaidEvent += OnAdRevenuePaidEvent;
-            MaxSdkCallbacks.Banner.OnAdExpandedEvent    += OnBannerAdExpandedEvent;
-            MaxSdkCallbacks.Banner.OnAdCollapsedEvent   += OnBannerAdCollapsedEvent;
-            
-            // MaxSdk.LoadBanner(GetRvId());
-            // StatisticsManager.Instance.SendLogEvent("ad_request");
+        {  
+            MaxSdk.LoadBanner(GetRvId());
+            TBAMgr.Instance.SendLogEvent("ad_request");
         }
 
         private void OnBannerAdCollapsedEvent(string arg1, MaxSdkBase.AdInfo arg2)
@@ -84,11 +98,7 @@ namespace Foundation
 
         private void OnBannerAdExpandedEvent(string arg1, MaxSdkBase.AdInfo arg2)
         { 
-        }
-
-        private void OnBannerAdRevenuePaidEvent(string arg1, MaxSdkBase.AdInfo arg2)
-        { 
-        }
+        } 
 
         private void OnBannerAdClickedEvent(string arg1, MaxSdkBase.AdInfo arg2)
         { 
@@ -217,6 +227,7 @@ namespace Foundation
         }
         private void OnAdRevenuePaidEvent(string adUnitId, MaxSdkBase.AdInfo adInfo)
         {
+            Debug.Log("11111111111111111111111111111111111111111111");
             StatisticsMgr.Instance.StatisticsAdRevenue(adInfo);
         }
         /// <summary>

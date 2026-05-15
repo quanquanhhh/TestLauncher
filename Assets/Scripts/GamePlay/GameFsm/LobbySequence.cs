@@ -7,6 +7,7 @@ using Foundation.Storage;
 using GameConfig;
 using GamePlay.Storage;
 using GamePlay.UIMain;
+using GamePlay.UIMain.Widget;
 using UnityEngine;
 
 namespace GamePlay
@@ -83,7 +84,7 @@ namespace GamePlay
 
         private void LimitGiftPackGuide(UniTaskCompletionSource source)
         {
-            if (!_activityInfo.LimitPackInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.LimitedGift] &&
+            if (LimitedEntrance.IsShow && !_activityInfo.LimitPackInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.LimitedGift] &&
                 _mainUI.limitgift.activeInHierarchy)
             {
                 _activityInfo.LimitPackInfo.GuideFinished = true;
@@ -96,7 +97,7 @@ namespace GamePlay
         
         private void BeautyEncountersGuide(UniTaskCompletionSource source)
         {
-            if (!_activityInfo.BeautyInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.BeautyDraft] &&
+            if (BeautyEntrance.IsShow && !_activityInfo.BeautyInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.BeautyDraft] &&
                 _mainUI.Beauty.activeInHierarchy)
             {
                 _activityInfo.BeautyInfo.GuideFinished = true;
@@ -108,7 +109,7 @@ namespace GamePlay
 
         private void PassGuide(UniTaskCompletionSource source)
         {
-            if (!_activityInfo.PassInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.Pass] && _mainUI.Pass.activeInHierarchy)
+            if ( PassEntrance.IsShow && !_activityInfo.PassInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.Pass] && _mainUI.Pass.activeInHierarchy)
             {
                 _activityInfo.PassInfo.GuideFinished = true;
                 UIModule.Instance.ShowAsync<UIGuide>(_mainUI.Pass.transform);
@@ -119,7 +120,7 @@ namespace GamePlay
 
         private void DailyChanllengeGuide(UniTaskCompletionSource source)
         {
-            if (!_dailyInfo.GuideFinished && _mainUI.daily.activeInHierarchy)
+            if (DailyChallengeEntrance.IsShow && !_dailyInfo.GuideFinished && _mainUI.daily.activeInHierarchy)
             {
                 
                 _dailyInfo.GuideFinished = true;
@@ -132,7 +133,7 @@ namespace GamePlay
 
         private void SecretGiftGuide(UniTaskCompletionSource source)
         {
-            if (!_activityInfo.SecretGiftInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.SecretGift] && _mainUI.SecretGift.activeInHierarchy)
+            if (SecretGiftEntrance.IsShow && !_activityInfo.SecretGiftInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.SecretGift] && _mainUI.SecretGift.activeInHierarchy)
             {
                 _activityInfo.SecretGiftInfo.GuideFinished = true;
                 UIModule.Instance.ShowAsync<UIGuide>(_mainUI.SecretGift.transform);
@@ -142,7 +143,7 @@ namespace GamePlay
         }
         private void LuckyWheelGuide(UniTaskCompletionSource source)
         {
-            if (!_activityInfo.LuckyWheelInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.LuckyWheel] && _mainUI.luckywheel.activeInHierarchy)
+            if (LuckyWheelEntrance.IsShow && !_activityInfo.LuckyWheelInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.LuckyWheel] && _mainUI.luckywheel.activeInHierarchy)
             {
                 _activityInfo.LuckyWheelInfo.GuideFinished = true;
                 UIModule.Instance.ShowAsync<UIGuide>(_mainUI.luckywheel.transform);
@@ -154,7 +155,7 @@ namespace GamePlay
         
         private void DailyGiftGuide(UniTaskCompletionSource source)
         {
-            if (!_activityInfo.SignInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.Sign] && _mainUI.Sign.activeInHierarchy)
+            if (SignEntrance.IsShow && !_activityInfo.SignInfo.GuideFinished && GameConfigSys._activityGuides[PhotoType.Sign] && _mainUI.Sign.activeInHierarchy)
             {
                 _activityInfo.SignInfo.GuideFinished = true;
                 UIModule.Instance.ShowAsync<UIGuide>(_mainUI.Sign.transform);

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pack_Facial_Sexy_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 8da85cfbd8f15c94988199da19bce66d, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 3a130023eec810f4c97f4ee3855510d8: 21300000
+    - 782986b3914332a41b2b5bf37e36a65a: 21300000
+    - d64e15d63505c194288510159a49ab3f: 21300000
+    - 44bfb72735146484e8dccf6c1532f7e9: 21300000
+    - 016e7588fa4d9ee4b8d6f876b2426c9e: 21300000
+    - 64c64ade86ad37a4dbabc0fdff906d96: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 3a130023eec810f4c97f4ee3855510d8, type: 3}
+  - {fileID: 21300000, guid: 782986b3914332a41b2b5bf37e36a65a, type: 3}
+  - {fileID: 21300000, guid: d64e15d63505c194288510159a49ab3f, type: 3}
+  - {fileID: 21300000, guid: 44bfb72735146484e8dccf6c1532f7e9, type: 3}
+  - {fileID: 21300000, guid: 016e7588fa4d9ee4b8d6f876b2426c9e, type: 3}
+  - {fileID: 21300000, guid: 64c64ade86ad37a4dbabc0fdff906d96, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - pack20006
+  - pack20003
+  - pack20002
+  - pack20005
+  - pack20001
+  - pack20004
+  m_RenderDataMap: {}
+  m_Tag: pack_Facial_Sexy_asset
+  m_IsVariant: 0

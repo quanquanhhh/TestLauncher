@@ -24,5 +24,10 @@ namespace GameConfig
         /// 奖励数量
         /// </summary>
         public int itemAmount { get; set; }
+
+        /// <summary>
+        /// ShowLevel
+        /// </summary>
+        public int ShowLevel { get; set; }
     }
 }

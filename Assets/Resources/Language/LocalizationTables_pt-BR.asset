@@ -159,18 +159,6 @@ MonoBehaviour:
     m_Localized: "\xC1lbum"
     m_Metadata:
       m_Items: []
-  - m_Id: 14537607273078784
-    m_Localized: "\xC1rabe (Ar\xE1bia Saudita)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537611861647360
-    m_Localized: "\xC1rabe (Emirados \xC1rabes)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537615590383616
-    m_Localized: "Birman\xEAs (my)"
-    m_Metadata:
-      m_Items: []
   - m_Id: 14537602755813376
     m_Localized: "Chin\xEAs Tradicional (zh-TW)"
     m_Metadata:
@@ -453,6 +441,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 14838664515641344
     m_Localized: "Clique aqui para modificar as configura\xE7\xF5es do jogo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537607273078784
+    m_Localized: "\xC1rabe (Ar\xE1bia Saudita)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537611861647360
+    m_Localized: "\xC1rabe (Emirados \xC1rabes)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537615590383616
+    m_Localized: "Birman\xEAs (my)"
     m_Metadata:
       m_Items: []
   references:

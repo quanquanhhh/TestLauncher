@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Foundation;
 using Foundation.FSM;
 using Foundation.ScreenSecurity;
@@ -7,23 +9,28 @@ using GamePlay.Component;
 using GamePlay.Storage;
 using UnityEngine;
 
-namespace GamePlay.LauncherFsmTest
+namespace GamePlay.LauncherFsm
 {
-    public class LauncherSetUpViewTest : LauncherBaseTest
+    public class LauncherSetUpView : LauncherBase
     {
-        protected internal override void OnInit(IFsm<LauncherFsmTest> fsm)
+        protected internal override void OnInit(IFsm<LauncherFsm> fsm)
         {
-            stepDeltaProgress = 5f;
+            stepDeltaProgress = 2f;
             base.OnInit(fsm);
         }
 
-        protected internal override void OnEnter(IFsm<LauncherFsmTest> fsm)
+        protected internal async override void OnEnter(IFsm<LauncherFsm> fsm)
         {
             base.OnEnter(fsm);
             CheckStorage();
+            InitAPPConfigAndSDK();
             ViewUtility.SetUpViewSize();
             ScreenSecurity.EnableAndroidSecureFlag();
             ShowLoading(fsm); 
+            
+            await UniTaskMgr.Instance.WaitForFrame(1);
+            
+            ChangeState<LauncherGetResourceVersion>(fsm);
         }
 
  
@@ -37,7 +44,14 @@ namespace GamePlay.LauncherFsmTest
             storagebase.Add(new StatisticsInfo());
             StorageManager.Instance.Init(storagebase);
         }
-        private void ShowLoading(IFsm<LauncherFsmTest> fsm)
+        private void InitAPPConfigAndSDK()
+        {
+            ConfigManager.GetUseConfig();
+            
+            GameCommon.InitSDKsByPlatform();  
+        }
+
+        private void ShowLoading(IFsm<LauncherFsm> fsm)
         {
             var load = Resources.Load<GameObject>("Loading/Loading");
             var uiCanvas = GameObject.Find("Root/UIRoot/UICanvas");
@@ -66,7 +80,6 @@ namespace GamePlay.LauncherFsmTest
                 PhotoArea.gameObject.SetActive(true);
             }
 
-            ChangeState<LauncherBootstrapTest>(fsm);
         }
     }
 }

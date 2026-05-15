@@ -188,6 +188,8 @@ namespace AdjustSdk
 #if UNITY_IOS
             AdjustiOS.TrackEvent(adjustEvent);
 #elif UNITY_ANDROID
+            
+            Debug.Log("[Adjust]: AdjustEvent" + adjustEvent.Revenue + adjustEvent.Currency);
             AdjustAndroid.TrackEvent(adjustEvent);
 #else
             Debug.Log(errorMsgPlatform);

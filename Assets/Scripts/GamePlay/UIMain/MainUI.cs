@@ -31,8 +31,7 @@ namespace GamePlay.UIMain
         [UIBinder("Setting")] private GameObject setting;
         
         [UIBinder("Btn","Play")] private Button playBtn;
-        [UIBinder("Btn","Shop")] private Button shopBtn;
-        [UIBinder("Btn","Select")] private Button DebugBtn;
+        [UIBinder("Btn","Shop")] private Button shopBtn; 
         [UIBinder("Btn","Collect")] private Button CollectBtn;
 
         [UIBinder("Vip")] public GameObject vip;
@@ -65,7 +64,7 @@ namespace GamePlay.UIMain
         UguiMediaSource  background;
  
         private BaseInfo baseinfo = StorageManager.Instance.GetStorage<BaseInfo>();
-        public override void OnCreate()
+        public async override void OnCreate()
         {
             base.OnCreate();
             vipEntrance.onClick.AddListener(OpenBuyVipPop);
@@ -75,24 +74,23 @@ namespace GamePlay.UIMain
             leftTrans.anchoredPosition -= new Vector2(0, ViewUtility.AdjustTopHeight);
             rightTrans.anchoredPosition -= new Vector2(0, ViewUtility.AdjustTopHeight);
             
-            
-            
+            GameConfigSys.CheckActivityPreLoad(StorageManager.Instance.GetStorage<BaseInfo>().Level);
             
             AddWidget<CoinWidget>(Coin.gameObject, true,order);
             AddWidget<DiamondWidget>(Diamond.gameObject, true ,order);
             AddWidget<SettingWidget>(setting.gameObject, true ,order);
-            AddWidget<LuckyWheelWidget>(luckywheel);
-            AddWidget<DailyChallenge>(daily);
-            AddWidget<BeautyEncounters>(Beauty);
-            AddWidget<PassMainWidget>(Pass);
+            AddWidget<LuckyWheelEntrance>(luckywheel);
+            AddWidget<DailyChallengeEntrance>(daily);
+            AddWidget<BeautyEntrance>(Beauty);
+            AddWidget<PassEntrance>(Pass);
             AddWidget<SignEntrance>(Sign);
 
-            AddWidget<SecretGiftWidget>(SecretGift);
+            AddWidget<SecretGiftEntrance>(SecretGift);
             
             
             AddWidget<LimitedEntrance>(limitgift); 
              
-            var isLiftVip = baseinfo.Buff.IsPermanent;
+            var isLiftVip = baseinfo.Buff.IsLifeVip;
             AddWidget<Vip>(vip,!isLiftVip);
             AddWidget<Vip>(PermanentVIP,!isLiftVip); 
             var isAds = baseinfo.Buff.RemoveAds;
@@ -103,8 +101,7 @@ namespace GamePlay.UIMain
             
             FlyUtilty.FlyRoot = flyRoot;
             playBtn.onClick.AddListener(ToPlay);
-            shopBtn.onClick.AddListener(ToShop);
-            DebugBtn.onClick.AddListener(TestFunction);
+            shopBtn.onClick.AddListener(ToShop); 
             CollectBtn.onClick.AddListener(OpenAlbums);
             permanentVipEntrance.onClick.AddListener(() => { UIModule.Instance.ShowAsync<PermanentVIP>();});
             var current = baseinfo.Level; 
@@ -122,21 +119,31 @@ namespace GamePlay.UIMain
             SubScribeEvent<UIMainIconMoveHide>(OnUIMainIconMoveHide);
             SubScribeEvent<UIMainIconMoveShow>(OnUIMainIconMoveShow);
             SubScribeEvent<ChangeUserType>(OnChangeUserType);
-            SubScribeEvent<LanguageChange>(OnLanguageChange);
-            
+            SubScribeEvent<LanguageChange>(OnLanguageChange); 
             Event.Instance.SendEvent(new ChangeUserType());
             
-            Event.Instance.SendEvent(new GameUIFinished());
             AudioModule.Instance.PlayBgm("Bgm");
+            ChangeLevelText(current);
+            CloseLoading();
             
-            level.text = GUtility.GetLocalizedString("MainUI_Level") + (current + 1);
             
+
+        }
+
+        private void ChangeLevelText(int current)
+        {
+            level.text = GUtility.GetLocalizedString("MainUI_Level")+ " "+ (current + 1);
+        }
+        private void CloseLoading()
+        { 
+            
+            Event.Instance.SendEvent(new GameUIFinished());
         }
 
         private void OnLanguageChange(LanguageChange obj)
         {
             
-            level.text = GUtility.GetLocalizedString("MainUI_Level") + (baseinfo.Level + 1);
+            ChangeLevelText(baseinfo.Level); 
         }
 
         private void OnChangeUserType(ChangeUserType obj)
@@ -192,16 +199,17 @@ namespace GamePlay.UIMain
             AudioModule.Instance.ClickAudio();
             UIModule.Instance.ShowAsync<UIShop>();
         }
-
+        
         private void OnLevelFinished(LevelFinished obj)
         {
             if (!obj.isWin)
             {
                 return;
             }
+
+            GameConfigSys.CheckActivityPreLoad(StorageManager.Instance.GetStorage<BaseInfo>().Level);
             
-            
-            level.text = GUtility.GetLocalizedString("MainUI_Level") + (baseinfo.Level + 1);
+            ChangeLevelText(baseinfo.Level);  
             if (!string.IsNullOrEmpty(baseinfo.CurrentLevel.OtherInfo))
             {
                 DealLevelInfo(baseinfo.CurrentLevel.OtherInfo);
@@ -244,11 +252,10 @@ namespace GamePlay.UIMain
                 background.gameObject.SetActive(false);
                 return;
             }
-            defaultImgA.SetActive(false);
-            defaultImgB.SetActive(false);
+            // defaultImgA.SetActive(false);
+            // defaultImgB.SetActive(false);
             bool isvideo = photo.ToLower().Contains("mp4");
             photo = GUtility.GetPhotoName(photo);
-            MyBackground.sizeDelta = new Vector2(ViewUtility.UISize.x, ViewUtility.UISize.y);
             background.SetSource(photo, isvideo);
             background.gameObject.SetActive(true);
             
@@ -269,14 +276,42 @@ namespace GamePlay.UIMain
 
         private void ToPlay()
         { 
-            
             AudioModule.Instance.ClickAudio();
-            if (baseinfo.CurrentLevel.Level > baseinfo.Level)
+            
+            if (!string.IsNullOrEmpty(baseinfo.CurrentLevel.PhotoName))
+            {
+                if (!GameConfigSys.InPhotos(baseinfo.CurrentLevel.PhotoName))
+                {
+                    baseinfo.CurrentLevel.PhotoName = "";
+                    for (int index = 0; index < baseinfo.CurrentLevel.LevelShowSelectPic.Count; index++)
+                    {
+                        if (!GameConfigSys.InPhotos(baseinfo.CurrentLevel.LevelShowSelectPic[index]))
+                        {
+                            baseinfo.CurrentLevel.LevelShowSelectPic.Clear();
+                            break;
+                        }
+                    } 
+                    for (int index = 0; index < baseinfo.CurrentLevel.LevelRefreshShowPic.Count; index++)
+                    {
+                        if (!GameConfigSys.InPhotos(baseinfo.CurrentLevel.LevelRefreshShowPic[index]))
+                        {
+                            baseinfo.CurrentLevel.LevelRefreshShowPic.Clear();
+                            break;
+                        }
+                    } 
+                }
+            }
+            
+            if (baseinfo.CurrentLevel.Level > baseinfo.Level && !string.IsNullOrEmpty(baseinfo.CurrentLevel.PhotoName))
             { 
                 GameFsm.Instance.ToState<GameStatePlay>(); 
             }
             else
             {
+                if (baseinfo.CurrentLevel.LevelShowSelectPic.Count < 3)
+                {
+                    TileManager.Instance.CheckSelectPic();
+                }
                 UIModule.Instance.ShowAsync<ChoosePhoto>();
             }
         }

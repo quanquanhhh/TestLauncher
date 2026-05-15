@@ -1367,10 +1367,11 @@ namespace Foundation.GridViewLoop
 
         Vector2 GetContainerVaildPos(float curX, float curY)
         {
-            float maxCanMoveX = Mathf.Max(ContainerTrans.rect.width - ViewPortWidth, 0);
+            float maxCanMoveX = Mathf.Max(ContainerTrans.rect.width - ViewPortWidth , 0);
             float maxCanMoveY = Mathf.Max(ContainerTrans.rect.height - ViewPortHeight, 0);
             if (mArrangeType == GridItemArrangeType.TopLeftToBottomRight)
             {
+                
                 curX = Mathf.Clamp(curX, -maxCanMoveX, 0);
                 curY = Mathf.Clamp(curY, 0, maxCanMoveY);
             }

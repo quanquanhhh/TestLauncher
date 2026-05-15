@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Foundation.Storage;
 using Newtonsoft.Json;
 
@@ -15,13 +16,25 @@ namespace GamePlay.Storage
             set { lastOpenTime = value; }
         }
 
-        [JsonProperty] private int leftPhotos;
+        // [JsonProperty] private int leftPhotos;
+        // [JsonIgnore]
+        // public int LeftPhotos
+        // {
+        //     get { return leftPhotos; }
+        //     set { leftPhotos = value; }
+        // }
+
+        [JsonProperty] private List<string> bought = new();
 
         [JsonIgnore]
-        public int LeftPhotos
+        public List<string> Bought
         {
-            get { return leftPhotos; }
-            set { leftPhotos = value; }
+            get { return bought; }
+            set
+            {
+                bought = value;
+                StorageManager.Instance.ChangeTimes++;
+            }
         }
         [JsonProperty] private bool guideFinished;
         [JsonIgnore]

@@ -19,6 +19,15 @@ namespace GamePlay.Storage
         {
             get { return dailyImg; } 
         }
+
+        [JsonProperty] private int currentTag;
+
+        [JsonIgnore]
+        public int CurrentTag
+        {
+            get { return currentTag; }
+            set { currentTag = value; }
+        }
         [JsonProperty] private bool guideFinished;
         [JsonIgnore]
         public bool GuideFinished

@@ -22,27 +22,18 @@ namespace GamePlay
         {
             if (obj.productid == "monthly_vip")
             {
-                StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsVip = true;
-                StorageManager.Instance.GetStorage<BaseInfo>().Buff.RemoveAds = true;
+                StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsMonthlyVip = true; 
                 StorageManager.Instance.GetStorage<BaseInfo>().Buff.VipExpire = obj.expire;
             }
-            else if (obj.productid == "permanentvip" || obj.productid == "permanentVip")
+            else if (obj.productid == "permanentvip" || obj.productid == "life_time_vip")
             {
-                StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsVip = true;
-                StorageManager.Instance.GetStorage<BaseInfo>().Buff.RemoveAds = true;
-                StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsPermanent = true;
+                StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsLifeVip = true; 
             }
             else if (obj.productid == "remove_ads" || obj.productid == "remove_ads_pack")
             {
-                StorageManager.Instance.GetStorage<BaseInfo>().Buff.RemoveAds = true;
-                StorageManager.Instance.GetStorage<BaseInfo>().Buff.PermanentRemoveAds = true;
+                StorageManager.Instance.GetStorage<BaseInfo>().Buff.RemoveAds = true; 
             }
         }
-
-        // public bool HasEnoughPhotoInShop(int count, PhotoType from)
-        // {
-        //     return GameConfigSys.CheckEnoughShopPhoto(count,from); 
-        // }
         private void AddPhoto(string name, int from, int state)
         {
             var info = StorageManager.Instance.GetStorage<PhotoInfo>();
@@ -60,6 +51,13 @@ namespace GamePlay
                 info.PhotoState[name].index = info.AlbumsCount;
                 info.PhotoState[name].State = state;
             }
+
+            if (state == (int)PhotoState.Lock || state == (int)PhotoState.Unlock)
+            {
+                StorageManager.Instance.GetStorage<PhotoInfo>().AlbumRed = true;
+            }
+
+            info.AlbumsCount++;
             info.PhotoState[name].time = DateTime.Now.Year+"." + DateTime.Now.Month + "."+ DateTime.Now.Day ;
         }
         private void OnAddPhoto(AddPhoto obj)
@@ -144,8 +142,7 @@ namespace GamePlay
                     info.Currency[obj.itemType] += amount;
                     break;
                 case ItemType.RemoveAds:
-                    StorageManager.Instance.GetStorage<BaseInfo>().Buff.RemoveAds = true;
-                    StorageManager.Instance.GetStorage<BaseInfo>().Buff.PermanentRemoveAds = true;
+                    StorageManager.Instance.GetStorage<BaseInfo>().Buff.RemoveAds = true; 
                     break;
             }
             Event.Instance.SendEvent(new ItemCountChangeShow((int)obj.itemType, true, obj.startPos ));
@@ -155,10 +152,10 @@ namespace GamePlay
         public void AddVipPropLeftCount()
         {
             BaseInfo storage = StorageManager.Instance.GetStorage<BaseInfo>();
-            var vipLeftTimes = !storage.Buff.IsVip ? 0 :
-                storage.Buff.IsPermanent
+            var vipLeftTimes = storage.Buff.IsMonthlyVip ? GameConfigSys.vips[0].VipFreePropCount :
+                storage.Buff.IsLifeVip
                     ? GameConfigSys.vips[1].VipFreePropCount
-                    : GameConfigSys.vips[0].VipFreePropCount;
+                    : 0;
             
             StorageManager.Instance.GetStorage<BaseInfo>().CurrentLevel.LeftVipPropCount[(int)ItemType.RemoveProp] =
                 vipLeftTimes;

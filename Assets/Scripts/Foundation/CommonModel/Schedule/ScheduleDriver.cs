@@ -30,9 +30,5 @@ namespace Foundation
             }
         }
 
-        private void OnApplicationQuit()
-        {
-            StorageManager.Instance.SaveDataAppExit();
-        }
     }
 }

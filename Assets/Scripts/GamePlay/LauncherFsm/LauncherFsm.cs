@@ -1,5 +1,5 @@
 ﻿using System;
-using Cysharp.Threading.Tasks;
+using System.Collections.Generic;
 using DG.Tweening;
 using Foundation;
 using Foundation.FSM;
@@ -11,13 +11,13 @@ using UnityEngine;
 using UnityEngine.UI;
 using Event = Foundation.Event;
 
-namespace GamePlay.LauncherFsmTest
+namespace GamePlay.LauncherFsm
 {
-    public class LauncherFsmTest
+    public class LauncherFsm
     {
         
         private IFsmManager _fsmManager;
-        private IFsm<LauncherFsmTest> _fsm;
+        private IFsm<LauncherFsm> _fsm;
 
         
         // public TextMeshProUGUI debugText;
@@ -27,34 +27,38 @@ namespace GamePlay.LauncherFsmTest
 
         public string debugInfo;
         public GameObject LoadingView;
-        private Slider _progressSlider;
-        private TextMeshProUGUI _progressText;
-        private TextMeshProUGUI _debugText;
         
         private float _progressVelocity = 0f;
-        private const float SmoothTime = 0.45f;   // 越小越快，越大越柔和
+        private const float SmoothTime = 1f;   // 越小越快，越大越柔和
         private const float MaxSpeed = 100f;
-        private const float MaxLoadingSeconds = 5f;
-        private bool _isClosingLoading = false;
-        private float _launchBeginTime;
+
+        private bool isDebug = false;
+
+        private Dictionary<string,List<string>> checkTags = new();  
 
         public Type[] fsmStateTypes =
         {
-            typeof(LauncherSetUpViewTest),
-            typeof(LauncherBootstrapTest),
-            typeof(LauncherGameTest),
+            typeof(LauncherSetUpView),
+            typeof(LauncherGetResourceVersion),
+            typeof(LauncherInitializeAsset),
+            typeof(LauncherCheckConfig),
+            typeof(LauncherDownload),
+            typeof(LauncherUpdateOver),
+            typeof(LauncherGame),
         };
 
         private DOTween _doTween;
 
         public void ShowInitializeText(float progress)
         {
-            EnsureLoadingRefs();
-            if (_progressSlider != null && _progressText != null)
+            if (LoadingView != null)
             {
+                var slider = LoadingView.transform.Find("ProgressSlider").GetComponent<Slider>();
+                var textMeshProugui = LoadingView.transform.Find("ProgressSlider/ProgressText")
+                    .GetComponent<TextMeshProUGUI>();
                 float clampedProgress = Mathf.Clamp(progress, 0f, 100f);
-                _progressSlider.value = clampedProgress / 100;
-                _progressText.text = $"Loading... {Mathf.FloorToInt(clampedProgress)}%";
+                slider.value = clampedProgress / 100;
+                textMeshProugui.text = $"Loading... {Mathf.FloorToInt(clampedProgress)}%";
             }
         }
 
@@ -64,42 +68,11 @@ namespace GamePlay.LauncherFsmTest
             return;
 #endif
             
-            EnsureLoadingRefs();
-            if (_debugText != null)
+            if (LoadingView != null)
             { 
-                _debugText.text = info;
-            }
-        }
-
-        private void EnsureLoadingRefs()
-        {
-            if (LoadingView == null)
-            {
-                return;
-            }
-            if (_progressSlider == null)
-            {
-                var sliderTransform = LoadingView.transform.Find("ProgressSlider");
-                if (sliderTransform != null)
-                {
-                    _progressSlider = sliderTransform.GetComponent<Slider>();
-                }
-            }
-            if (_progressText == null)
-            {
-                var progressTextTransform = LoadingView.transform.Find("ProgressSlider/ProgressText");
-                if (progressTextTransform != null)
-                {
-                    _progressText = progressTextTransform.GetComponent<TextMeshProUGUI>();
-                }
-            }
-            if (_debugText == null)
-            {
-                var debugTextTransform = LoadingView.transform.Find("ProgressSlider/DebugInfo");
-                if (debugTextTransform != null)
-                {
-                    _debugText = debugTextTransform.GetComponent<TextMeshProUGUI>();
-                }
+                var textMeshProugui = LoadingView.transform.Find("ProgressSlider/DebugInfo")
+                    .GetComponent<TextMeshProUGUI>();
+                textMeshProugui.text = info;
             }
         }
         private void InitRoot()
@@ -110,8 +83,7 @@ namespace GamePlay.LauncherFsmTest
             GameObject.DontDestroyOnLoad(RootManager.MgrRoot);
             GameObject.DontDestroyOnLoad(RootManager.UIRoot);
             RootManager.UIRoot = GameObject.Find("Root/UIRoot/UICanvas").transform;
-
-            GameViewComponent._loadingLuncher = mgr.GetComponent<LoadingLuncher>(); 
+            GameViewComponent._loadingLuncher = mgr.transform.Find("Launcher").GetComponent<LoadingLuncher>(); 
 
         }
 
@@ -119,11 +91,11 @@ namespace GamePlay.LauncherFsmTest
         {
             _fsmManager = new FsmManager();
 
-            var fsmStates = new FsmState<LauncherFsmTest>[fsmStateTypes.Length];
+            var fsmStates = new FsmState<LauncherFsm>[fsmStateTypes.Length];
 
             for (var i = 0; i < fsmStateTypes.Length; i++)
             {
-                fsmStates[i] = (FsmState<LauncherFsmTest>) Activator.CreateInstance(fsmStateTypes[i]);
+                fsmStates[i] = (FsmState<LauncherFsm>) Activator.CreateInstance(fsmStateTypes[i]);
             }
 
             InitRoot();
@@ -131,9 +103,8 @@ namespace GamePlay.LauncherFsmTest
             Event.Instance.Subscribe<GameUIFinished>(OnGameUIFinished);
         }
 
-        private async void OnGameUIFinished(GameUIFinished obj)
+        private void OnGameUIFinished(GameUIFinished obj)
         {
-            await UniTask.Delay(TimeSpan.FromSeconds(0.25f));
             accumulateProgress = 100;
         }
 
@@ -144,37 +115,21 @@ namespace GamePlay.LauncherFsmTest
                 throw new UnityException("You must initialize procedure first.");
             }
             
-            MarkLaunchBegin();
-            _fsm.Start<LauncherSetUpViewTest>();
+            _fsm.Start<LauncherSetUpView>();
         }
 
-        public void MarkLaunchBegin()
+        public void AddCheckTag(string name, List<string> tag)
         {
-            if (_launchBeginTime <= 0f)
+            if (!checkTags.ContainsKey(name))
             {
-                _launchBeginTime = Time.realtimeSinceStartup;
+                checkTags.Add(name, new List<string>());
             }
+            checkTags[name].AddRange(tag);
         }
-
-        public bool IsLoadingTimeout()
+        public Dictionary<string, List<string>> GetCheckTags()
         {
-            if (_launchBeginTime <= 0f)
-            {
-                return false;
-            }
-            return (Time.realtimeSinceStartup - _launchBeginTime) >= MaxLoadingSeconds;
+            return checkTags;
         }
-
-        public int GetRemainLoadingMs()
-        {
-            if (_launchBeginTime <= 0f)
-            {
-                return (int)(MaxLoadingSeconds * 1000f);
-            }
-            float remain = Mathf.Max(0f, MaxLoadingSeconds - (Time.realtimeSinceStartup - _launchBeginTime));
-            return Mathf.CeilToInt(remain * 1000f);
-        }
-
         public void Update()
         {
             if (_fsm == null || LoadingView == null)
@@ -182,19 +137,18 @@ namespace GamePlay.LauncherFsmTest
                 return;
             }
             
-            accumulateProgress = Mathf.Clamp(accumulateProgress, 0f, 100f);
-            if (accumulateProgress < 95f && !Mathf.Approximately(accumulateProgress, 100f))
+            if (displayProgress > accumulateProgress )
             {
-                float autoTarget = Mathf.Min(95f, displayProgress + Time.unscaledDeltaTime * 18f);
-                accumulateProgress = Mathf.Max(accumulateProgress, autoTarget);
+                return;
             }
+            accumulateProgress = Mathf.Clamp(accumulateProgress, 0f, 100f);
             displayProgress = Mathf.SmoothDamp(
                 displayProgress, 
                 accumulateProgress, 
                 ref _progressVelocity,
                 SmoothTime,
                 MaxSpeed,
-                Mathf.Max(Time.unscaledDeltaTime, 0.001f));
+                Time.unscaledDeltaTime);
                     
             if (Mathf.Abs(displayProgress - accumulateProgress) < 0.5f)
             {
@@ -209,9 +163,8 @@ namespace GamePlay.LauncherFsmTest
                 ShowDebugInfo(debugInfo);
             }
 
-            if (!_isClosingLoading && Mathf.Approximately(displayProgress, 100) && Mathf.Approximately(accumulateProgress, 100) )
+            if (Mathf.Approximately(displayProgress, 100) && Mathf.Approximately(accumulateProgress, 100) )
             {
-                _isClosingLoading = true;
                 //准备关闭loading
                 LoadingView.GetComponent<CanvasGroup>().DOFade(0, 0.35f).SetEase(Ease.OutSine).OnComplete((() =>
                 {
@@ -220,9 +173,7 @@ namespace GamePlay.LauncherFsmTest
                         bool first = StorageManager.Instance.GetStorage<StatisticsInfo>().FirstPlay;
                         StatisticsMgr.Instance.StatisticsGameOpen(first);
                         GameObject.Destroy(LoadingView);
-                        _progressSlider = null;
-                        _progressText = null;
-                        _debugText = null;
+                        RootManager.MgrRoot.transform.Find("Launcher").GetComponent<LoadingLuncher>().Finish();
                         StorageManager.Instance.GetStorage<StatisticsInfo>().FirstPlay = false;
                         ScheduleProcess.LoadingFinished = true;
                     }

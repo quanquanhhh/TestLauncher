@@ -14,7 +14,7 @@ namespace Foundation.Statistics.Facebook
             if (string.IsNullOrEmpty(sFBID) || string.IsNullOrEmpty(sFBToken)) return;
             if (!FB.IsInitialized)
             {
-                Debug.Log("Facebook SDK Init Start"); 
+                // Debug.Log("Facebook SDK Init Start"); 
                 FB.Init(sFBID, sFBToken, true, true, true, false, true, null, "en_US", GameQuite, InitCallback);
             }
             else

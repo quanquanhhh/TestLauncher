@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: beautydraft_type5_Subway_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 87e5ca53ddd03a7458557cc4c2e25e8a, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 8ff2d40974b6c8c438f52d2603710051: 21300000
+    - a0648c8a32ce1774db12d5873eaf77fe: 21300000
+    - 6d00bcfa1888bfe46949137892ddbc4d: 21300000
+    - 9c5c9b6dfc3a25240be95493c990991d: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 8ff2d40974b6c8c438f52d2603710051, type: 3}
+  - {fileID: 21300000, guid: a0648c8a32ce1774db12d5873eaf77fe, type: 3}
+  - {fileID: 21300000, guid: 6d00bcfa1888bfe46949137892ddbc4d, type: 3}
+  - {fileID: 21300000, guid: 9c5c9b6dfc3a25240be95493c990991d, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - 5_Subway10002
+  - 5_Subway10003
+  - 5_Subway10001
+  - 5_Subway10004
+  m_RenderDataMap: {}
+  m_Tag: beautydraft_type5_Subway_asset
+  m_IsVariant: 0

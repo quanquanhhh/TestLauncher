@@ -1,4 +1,6 @@
 ﻿using Foundation;
+using Foundation.Storage;
+using GamePlay.Storage;
 using GamePlay.UIMain.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,6 +26,10 @@ namespace GamePlay.UIMain
         [UIBinder("Levels")] private Transform levelTop;
         [UIBinder("Albums")] private Transform albumTop;
         [UIBinder("Likes")] private Transform likesTop;
+        
+        [UIBinder("RedPoint","Albums")] private GameObject albumsRedPoint;
+        // [UIBinder("RedPoint","Levels")] private GameObject levelRedPoint;
+        
         [UIBinder("LevelsPanel")] private GameObject levelPanel;
         [UIBinder("AlbumsPanel")] private GameObject albumPanel;
         [UIBinder("LikePanel")]   private GameObject likePanel;
@@ -49,6 +55,10 @@ namespace GamePlay.UIMain
             levelpanel =  AddWidget<AlbumsPanel>(levelPanel.gameObject, true, AlbumType.Level);
             albumspanel = AddWidget<AlbumsPanel>(albumPanel.gameObject, true, AlbumType.Albums);
             likepanel = AddWidget<AlbumsPanel>(likePanel.gameObject, true, AlbumType.Like);
+            
+            // levelRedPoint.SetActive(StorageManager.Instance.GetStorage<PhotoInfo>().LevelRed);
+            albumsRedPoint.SetActive(StorageManager.Instance.GetStorage<PhotoInfo>().AlbumRed);
+            
             ShowPanel(AlbumType.Level);
 
             AddWidget<CoinWidget>(coin);
@@ -100,10 +110,14 @@ namespace GamePlay.UIMain
         }
         private void ShowAlbumsPanel()
         {
+            albumsRedPoint.SetActive(false);
+            StorageManager.Instance.GetStorage<PhotoInfo>().AlbumRed = false;
             ShowPanel(AlbumType.Albums);  
         }
         private void ShowLevelPanel()
         {
+            // levelRedPoint.SetActive(false);
+            // StorageManager.Instance.GetStorage<PhotoInfo>().LevelRed = false;
             ShowPanel(AlbumType.Level);
         }
         

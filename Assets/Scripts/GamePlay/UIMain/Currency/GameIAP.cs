@@ -11,17 +11,17 @@ namespace GamePlay.UIMain.Widget
         public static void Purchase(string key, Action act, string from, Action<Product> productAct = null)
         {
             var info = GameConfigSys.iap.Find(x => x.productId == key);
-            if (info == null)
+            Action<Product> finished = product =>
             {
-                Event.Instance.SendEvent(new ShowTips("Purchase Failed"));
-                return;
-            }
-            else
-            {
+                productAct?.Invoke(product);
+
                 Event.Instance.SendEvent(new ShowTips("Purchase Sucess"));
-                
-            }
-            IAPManager.Instance.Purchase(key, act, productAct, info.AdjustKey, info.price, info.name, from);
+            };
+            Action<Product, PurchaseFailureReason, string> failed = (product, failureReason, finalMessage) =>
+            {
+                Event.Instance.SendEvent(new ShowTips("Purchase Failed \n " + finalMessage));
+            };
+            IAPManager.Instance.Purchase(key, act, finished,failed, info.AdjustKey, info.price, info.name, from);
         }
     }
 }

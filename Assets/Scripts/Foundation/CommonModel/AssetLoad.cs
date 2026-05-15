@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.U2D;
 using YooAsset;
+using Object = UnityEngine.Object;
 
 namespace Foundation
 {
@@ -17,13 +19,20 @@ namespace Foundation
                 return null;
             }
 
-            AssetHandle handle = ResourceModule.Instance.LoadSync<T>(location);
-            if (handle == null)
+            try
+            {
+                AssetHandle handle = ResourceModule.Instance.LoadSync<T>(location);
+                if (handle == null)
+                {
+                    return null;
+                }
+                return handle.AssetObject as T;
+            }
+            catch (Exception e)
             {
                 return null;
             }
 
-            return handle.AssetObject as T;
         }
 
         public GameObject LoadGameObjectSync(string name, Transform parent = null)
@@ -85,14 +94,14 @@ namespace Foundation
             _atlasMap.Add(atlasName, atlas);
         }
 
-        public UniTask<long> GetDownloadSizeByTagAsync(string tag)
-        {
-            return ResourceModule.Instance.GetDownloadSizeByTagAsync(tag);
-        }
-
-        public UniTask<bool> DownloadByTagAsync(string tag, int downloadingMaxNum = 6, int failedTryAgain = 2)
-        {
-            return ResourceModule.Instance.DownloadByTagAsync(tag, downloadingMaxNum, failedTryAgain);
-        }
+        // public UniTask<long> GetDownloadSizeByTagAsync(string tag)
+        // {
+        //     return ResourceModule.Instance.GetDownloadSizeByTagAsync(tag);
+        // }
+        //
+        // public UniTask<bool> DownloadByTagAsync(string tag, int downloadingMaxNum = 6, int failedTryAgain = 2)
+        // {
+        //     return ResourceModule.Instance.DownloadByTagAsync(tag, downloadingMaxNum, failedTryAgain);
+        // }
     }
 }

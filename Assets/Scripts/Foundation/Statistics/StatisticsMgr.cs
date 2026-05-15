@@ -1,4 +1,5 @@
 ﻿using Foundation.Statistics.Facebook;
+using UnityEngine;
 
 namespace Foundation.Statistics
 {
@@ -15,9 +16,9 @@ namespace Foundation.Statistics
 
         public void StatisticsAdRevenue(  MaxSdkBase.AdInfo adInfo)
         {
-            
+            Debug.Log("[AD Send]");
             TBAMgr.Instance.SendAdGetReward(adInfo);
-            FirebaseMgr.FirebaseMgr.ReportAdRevenue(adInfo);
+            FirebaseMgr.FirebaseMgr.Instance.ReportAdRevenue(adInfo);
             AdjustManager.Instance.LogAdjustRevenue(adInfo,"USD"); 
         }
         

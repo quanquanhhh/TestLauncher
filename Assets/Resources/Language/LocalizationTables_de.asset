@@ -159,18 +159,6 @@ MonoBehaviour:
     m_Localized: Album
     m_Metadata:
       m_Items: []
-  - m_Id: 14537607273078784
-    m_Localized: Arabisch (Saudi-Arabien)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537611861647360
-    m_Localized: Arabisch (VAE)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 14537615590383616
-    m_Localized: Burmesisch (my)
-    m_Metadata:
-      m_Items: []
   - m_Id: 14537602755813376
     m_Localized: Traditionelles Chinesisch (zh-TW)
     m_Metadata:
@@ -453,6 +441,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 14838664515641344
     m_Localized: "Klicken Sie hier um die Spieleinstellungen zu \xE4ndern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537607273078784
+    m_Localized: Arabisch (Saudi-Arabien)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537611861647360
+    m_Localized: Arabisch (VAE)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14537615590383616
+    m_Localized: Burmesisch (my)
     m_Metadata:
       m_Items: []
   references:

@@ -32,6 +32,9 @@ namespace GamePlay.UIMain
 
         [UIBinder("price1")] private TextMeshProUGUI price1;
         [UIBinder("price2")] private TextMeshProUGUI price2;
+        [UIBinder("price2fake")] private TextMeshProUGUI price2fake;
+        [UIBinder("buyBtnText")] private TextMeshProUGUI buyBtnText;
+        [UIBinder("text","Title")] private TextMeshProUGUI tittleText;
         
         
         [UIBinder("Item")] private Transform item;
@@ -67,10 +70,12 @@ namespace GamePlay.UIMain
             ChangeVip(initShow);
             CreateItem();
             price1.text = IAPManager.Instance.GetLocalizedPrice(monthVIP);
-            price2.text = IAPManager.Instance.GetLocalizedPrice(lifeVIP);
+            price2.text = IAPManager.Instance.GetLocalizedPrice(lifeVIP); 
+            price2fake.text = IAPManager.Instance.GetLocalPrice(lifeVIP, 1.25f);
             PrivacyBtn.onClick.AddListener(OpenPrivacy);
             var x = ViewUtility.GetEnoughXScale();
             selectObj.localScale = Vector3.one * x;
+            ChangeBuyBtnText();
         }
 
         private void OpenPrivacy()
@@ -121,12 +126,30 @@ namespace GamePlay.UIMain
             AudioModule.Instance.ClickAudio();
             selectMonth = select;
             ChangeItem();
-            
             ChangeVip(selectMonth ? 2:1);
             float scl = select ? 1.17f : 1f;
             float scl2 = !select ? 1.17f : 1f;
             select1.transform.localScale = Vector3.one * scl;
             select2.transform.localScale = Vector3.one * scl2;
+            ChangeBuyBtnText();
+        }
+
+        private void ChangeBuyBtnText()
+        {
+            string str = "";
+            if (selectMonth)
+            {
+                str = IAPManager.Instance.GetLocalPrice(monthVIP,1/30f) + " Pre day";
+                tittleText.text = "VIP";
+
+            }
+            else
+            {
+                str = IAPManager.Instance.GetLocalizedPrice(lifeVIP); 
+                tittleText.text = "SVIP";
+            }
+
+            buyBtnText.text = str;
         }
         
         private void BuyVip()
@@ -135,26 +158,26 @@ namespace GamePlay.UIMain
             
             string key = selectMonth ? monthVIP : lifeVIP;
             string str = selectMonth ? "month" : "life";
-            GameIAP.Purchase(key, BuySuccess,"buyvip" + str,CheckExpire);
-            // ItemUtility.Instance.OpenPurcher(key,BuySuccess);
+            GameIAP.Purchase(key, BuySuccess,"buyvip" + str,CheckExpire); 
             
         }
 
         private void CheckExpire(Product obj)
         {
             var getexpire = IAPManager.GetSubscriptionExpire(obj);
-            
             StorageManager.Instance.GetStorage<BaseInfo>().Buff.VipExpire = getexpire;
         }
 
         private void BuySuccess()
         {
-            StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsVip = true;
-            StorageManager.Instance.GetStorage<BaseInfo>().Buff.RemoveAds = true;
             if (!selectMonth)
             {
-                StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsPermanent = true;
-            } 
+                StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsLifeVip = true;
+            }
+            else
+            {
+                StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsMonthlyVip = true; 
+            }
             Close();
             
             Event.Instance.SendEvent(new VIPStateChange());

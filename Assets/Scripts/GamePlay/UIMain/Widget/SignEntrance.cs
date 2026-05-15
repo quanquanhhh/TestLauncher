@@ -11,10 +11,13 @@ namespace GamePlay.UIMain.Widget
     public class SignEntrance : UIWidget
     {
         [UIBinder("Btn")] private Button btn;
+        private EntranceCommon _entrance; 
+        public static bool IsShow = false;
         public override void OnCreate()
         {
             base.OnCreate();
             
+            _entrance = AddWidget<EntranceCommon>(rectTransform.gameObject, true, PhotoType.Sign);
             btn.onClick.AddListener(() =>
             {
                 UIModule.Instance.ShowAsync<SignView>();
@@ -28,22 +31,7 @@ namespace GamePlay.UIMain.Widget
         public override void ChangeActive()
         {
             base.ChangeActive();
-            
-            if (!DownloadUtility.Instance.activityTags.ContainsKey(PhotoType.Sign) ||
-                DownloadUtility.Instance.activityTags[PhotoType.Sign].Count == 0)
-            {
-                gameObject.SetActive(false);
-                return;
-            }
-            int level = StorageManager.Instance.GetStorage<BaseInfo>().Level;
-            if (level >= GameConfigSys.activityOpenLevel[PhotoType.Sign])
-            { 
-                gameObject.SetActive(true);
-            }
-            else
-            {
-                gameObject.SetActive(false);
-            }
+            IsShow = _entrance.DealActive(); 
         }
 
         

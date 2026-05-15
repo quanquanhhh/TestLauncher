@@ -1,0 +1,208 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: levelR_7_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 15cfc5e1531f5d54384cd35a7c59fd72, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 03d22710fa329bc48a6e6e97785c63a8: 21300000
+    - 1695c9509ebe5c246ad046715261315f: 21300000
+    - 0e3b3ab09223ca949b40a901670c89ee: 21300000
+    - 52a799e0dbc4a3642bf7438ba3947eb7: 21300000
+    - b83d4de0ed535e042a6316577befea08: 21300000
+    - b8e1a7c1ca0f22b459e0eeec75859833: 21300000
+    - 55b200f1545617e4b9322f15654e6f6e: 21300000
+    - c1d57332d97d8f74d9fa22f6951c6738: 21300000
+    - 0d61cba251fbe064ea9bd24ceac134e2: 21300000
+    - 1a0ae5b238f396f4ebe144a7eb44044b: 21300000
+    - 367358532165bd04ba45f386823fbdce: 21300000
+    - 69b230f3692597743bb62c26e7517d20: 21300000
+    - 5ab205b469cf6084fab39f91160b7eda: 21300000
+    - f7f4cab4192b3134494871c5a428e754: 21300000
+    - bf2380450c58d7a4caabda78819dbe11: 21300000
+    - 5b1f29b522c18474c83c80b17d6f6b9c: 21300000
+    - 5da52bb5dd824104b93128165b5dfe52: 21300000
+    - d7221fd5a58d08d4c973cbc08585fc96: 21300000
+    - 79298f269ac1d2c4889421064cd7ea4b: 21300000
+    - 21aa32d664f621044b198084799a957a: 21300000
+    - 5733804728d1e0142abc9605795d00b1: 21300000
+    - dc768818642971b489b0a0b334551d3c: 21300000
+    - 7821adb83880b654cb832f07fbb28fc3: 21300000
+    - e2c393f8fe32e924db199685502a6e59: 21300000
+    - d442a479caf320942a4dd62c1caaef29: 21300000
+    - 9d026c99affe9d1429a87f3785b8360b: 21300000
+    - 42ca17b9e9962844eb8948e0143816a2: 21300000
+    - 12f930e9e41d1ff4bae5d0d2eafea0ad: 21300000
+    - 58d256e966b0ed54895bbb13048c5014: 21300000
+    - 8111cee9b44ee64489f8e269f703c87c: 21300000
+    - 331d7cf9f581d4943a5e566935f70ba0: 21300000
+    - 651de95a98ca1cb4188226c21ad44ed3: 21300000
+    - 57fdb76a928b7be41a7033a32a27cd21: 21300000
+    - 0603cd8abfca71c458ef2d989e4e950a: 21300000
+    - 09aa2d6c9cf55c74d8c57803faae1c85: 21300000
+    - 56bfb42d7b1acbc41b71500909d7c077: 21300000
+    - cf34235d91b88e94292586b8292e54ea: 21300000
+    - c345e48da99e6de409890acd7baeb798: 21300000
+    - be74f1ed0d5f91845a706963526ab333: 21300000
+    - edc5a8ed857b75e42b8e39444e6e8bce: 21300000
+    - 8769b09e846ee3a46ab8c46c979018df: 21300000
+    - 01938dae45ac27f4290a9f9d3ccaee5f: 21300000
+    - b3bbf7bea99047c43ad43c2bbf3a61c5: 21300000
+    - 83995dcea64fe99468b22d50829e75ce: 21300000
+    - 959b845f1ea39cc4dad4f206da401b12: 21300000
+    - 818ab78f6104c154abcfb52d4fd94efb: 21300000
+    - 883a00af122319f4b81182b5f1346b7e: 21300000
+    - 138e3ddf2564ba34fa32a143a2f55664: 21300000
+    - 9b84d2ef427104d439df9109d2152a5f: 21300000
+    - 45ee84ff77cb38442b53176ca009b132: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 03d22710fa329bc48a6e6e97785c63a8, type: 3}
+  - {fileID: 21300000, guid: 1695c9509ebe5c246ad046715261315f, type: 3}
+  - {fileID: 21300000, guid: 0e3b3ab09223ca949b40a901670c89ee, type: 3}
+  - {fileID: 21300000, guid: 52a799e0dbc4a3642bf7438ba3947eb7, type: 3}
+  - {fileID: 21300000, guid: b83d4de0ed535e042a6316577befea08, type: 3}
+  - {fileID: 21300000, guid: b8e1a7c1ca0f22b459e0eeec75859833, type: 3}
+  - {fileID: 21300000, guid: 55b200f1545617e4b9322f15654e6f6e, type: 3}
+  - {fileID: 21300000, guid: c1d57332d97d8f74d9fa22f6951c6738, type: 3}
+  - {fileID: 21300000, guid: 0d61cba251fbe064ea9bd24ceac134e2, type: 3}
+  - {fileID: 21300000, guid: 1a0ae5b238f396f4ebe144a7eb44044b, type: 3}
+  - {fileID: 21300000, guid: 367358532165bd04ba45f386823fbdce, type: 3}
+  - {fileID: 21300000, guid: 69b230f3692597743bb62c26e7517d20, type: 3}
+  - {fileID: 21300000, guid: 5ab205b469cf6084fab39f91160b7eda, type: 3}
+  - {fileID: 21300000, guid: f7f4cab4192b3134494871c5a428e754, type: 3}
+  - {fileID: 21300000, guid: bf2380450c58d7a4caabda78819dbe11, type: 3}
+  - {fileID: 21300000, guid: 5b1f29b522c18474c83c80b17d6f6b9c, type: 3}
+  - {fileID: 21300000, guid: 5da52bb5dd824104b93128165b5dfe52, type: 3}
+  - {fileID: 21300000, guid: d7221fd5a58d08d4c973cbc08585fc96, type: 3}
+  - {fileID: 21300000, guid: 79298f269ac1d2c4889421064cd7ea4b, type: 3}
+  - {fileID: 21300000, guid: 21aa32d664f621044b198084799a957a, type: 3}
+  - {fileID: 21300000, guid: 5733804728d1e0142abc9605795d00b1, type: 3}
+  - {fileID: 21300000, guid: dc768818642971b489b0a0b334551d3c, type: 3}
+  - {fileID: 21300000, guid: 7821adb83880b654cb832f07fbb28fc3, type: 3}
+  - {fileID: 21300000, guid: e2c393f8fe32e924db199685502a6e59, type: 3}
+  - {fileID: 21300000, guid: d442a479caf320942a4dd62c1caaef29, type: 3}
+  - {fileID: 21300000, guid: 9d026c99affe9d1429a87f3785b8360b, type: 3}
+  - {fileID: 21300000, guid: 42ca17b9e9962844eb8948e0143816a2, type: 3}
+  - {fileID: 21300000, guid: 12f930e9e41d1ff4bae5d0d2eafea0ad, type: 3}
+  - {fileID: 21300000, guid: 58d256e966b0ed54895bbb13048c5014, type: 3}
+  - {fileID: 21300000, guid: 8111cee9b44ee64489f8e269f703c87c, type: 3}
+  - {fileID: 21300000, guid: 331d7cf9f581d4943a5e566935f70ba0, type: 3}
+  - {fileID: 21300000, guid: 651de95a98ca1cb4188226c21ad44ed3, type: 3}
+  - {fileID: 21300000, guid: 57fdb76a928b7be41a7033a32a27cd21, type: 3}
+  - {fileID: 21300000, guid: 0603cd8abfca71c458ef2d989e4e950a, type: 3}
+  - {fileID: 21300000, guid: 09aa2d6c9cf55c74d8c57803faae1c85, type: 3}
+  - {fileID: 21300000, guid: 56bfb42d7b1acbc41b71500909d7c077, type: 3}
+  - {fileID: 21300000, guid: cf34235d91b88e94292586b8292e54ea, type: 3}
+  - {fileID: 21300000, guid: c345e48da99e6de409890acd7baeb798, type: 3}
+  - {fileID: 21300000, guid: be74f1ed0d5f91845a706963526ab333, type: 3}
+  - {fileID: 21300000, guid: edc5a8ed857b75e42b8e39444e6e8bce, type: 3}
+  - {fileID: 21300000, guid: 8769b09e846ee3a46ab8c46c979018df, type: 3}
+  - {fileID: 21300000, guid: 01938dae45ac27f4290a9f9d3ccaee5f, type: 3}
+  - {fileID: 21300000, guid: b3bbf7bea99047c43ad43c2bbf3a61c5, type: 3}
+  - {fileID: 21300000, guid: 83995dcea64fe99468b22d50829e75ce, type: 3}
+  - {fileID: 21300000, guid: 959b845f1ea39cc4dad4f206da401b12, type: 3}
+  - {fileID: 21300000, guid: 818ab78f6104c154abcfb52d4fd94efb, type: 3}
+  - {fileID: 21300000, guid: 883a00af122319f4b81182b5f1346b7e, type: 3}
+  - {fileID: 21300000, guid: 138e3ddf2564ba34fa32a143a2f55664, type: 3}
+  - {fileID: 21300000, guid: 9b84d2ef427104d439df9109d2152a5f, type: 3}
+  - {fileID: 21300000, guid: 45ee84ff77cb38442b53176ca009b132, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - levelRv10344
+  - levelRv10325
+  - levelRv10327
+  - levelRv10324
+  - levelRv10307
+  - levelRv10303
+  - levelRv10301
+  - levelRv10348
+  - levelRv10337
+  - levelRv10310
+  - levelRv10316
+  - levelRv10340
+  - levelRv10347
+  - levelRv10350
+  - levelRv10343
+  - levelRv10305
+  - levelRv10304
+  - levelRv10314
+  - levelRv10332
+  - levelRv10309
+  - levelRv10335
+  - levelRv10333
+  - levelRv10334
+  - levelRv10315
+  - levelRv10311
+  - levelRv10308
+  - levelRv10322
+  - levelRv10312
+  - levelRv10338
+  - levelRv10306
+  - levelRv10342
+  - levelRv10345
+  - levelRv10336
+  - levelRv10346
+  - levelRv10320
+  - levelRv10317
+  - levelRv10319
+  - levelRv10329
+  - levelRv10318
+  - levelRv10330
+  - levelRv10321
+  - levelRv10331
+  - levelRv10339
+  - levelRv10302
+  - levelRv10323
+  - levelRv10349
+  - levelRv10313
+  - levelRv10326
+  - levelRv10328
+  - levelRv10341
+  m_RenderDataMap: {}
+  m_Tag: levelR_7_asset
+  m_IsVariant: 0

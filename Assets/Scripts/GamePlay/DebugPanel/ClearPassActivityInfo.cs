@@ -44,4 +44,18 @@ namespace GamePlay.DebugPanel
             return "Clear Daily";
         }
     }
+    public class ClearAll : DebugCell
+    {
+        public override void DebugFun()
+        {
+            base.DebugFun();
+            StorageManager.Instance.DeleteSave();
+        }
+
+        public override string GetDes()
+        {
+            return "Clear";
+        }
+    }
+    
 }

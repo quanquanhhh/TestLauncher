@@ -107,6 +107,16 @@ namespace Foundation
             this.index = index;
         }
     }
+    public struct DownloadBundleFinish : IEvent
+    {
+        public int activityId;
+        public string bundle;
+        public DownloadBundleFinish(int activityId, string bundle = "")
+        {
+            this.bundle = bundle;
+            this.activityId = activityId;
+        }
+    }
     
     public struct UpdateThirdAreaEvent : IEvent { }
 
@@ -195,6 +205,7 @@ namespace Foundation
     public struct FocusLeft : IEvent { }
     public struct FocusEnter : IEvent { }
     public struct LanguageChange : IEvent { }
+ 
 
     public struct RestoreBuff : IEvent
     {

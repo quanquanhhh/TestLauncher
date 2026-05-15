@@ -88,6 +88,13 @@ namespace GamePlay.UIMain
             {
                 photoStates.Sort((a, b) => b.likeindex.CompareTo(a.likeindex));
             }
+            else if (_type == AlbumType.Albums)
+            {
+                photoStates = photoStates
+                .OrderByDescending(x => x.State == (int)PhotoState.Unlock)
+                .ThenByDescending(x => x.index)
+                .ToList();
+            }
             else
             {
                 photoStates.Sort((a, b) => b.index.CompareTo(a.index));

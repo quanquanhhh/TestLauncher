@@ -15,8 +15,6 @@ namespace GameConfig
             _activityGuides[PhotoType.SecretGift] = _config.SecretGift[0].HasGuide;
             _activityGuides[PhotoType.DailyChallenge] = true;
             _activityGuides[PhotoType.Pass] = _config.Pass[0].HasGuide;
-            // _activityGuides[PhotoType.DraftPackage] = _config.DraftPackage.HasGuide;
-            
         }
     }
 }

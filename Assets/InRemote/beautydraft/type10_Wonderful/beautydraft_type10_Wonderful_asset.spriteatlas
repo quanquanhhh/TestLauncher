@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: beautydraft_type10_Wonderful_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: b3a5b8e3b367b684f8a34da7d2940140, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 84f4d8684d07af948b3183fb249bb2c4: 21300000
+    - 337a3eeb380e30f42af532f70e82b2a2: 21300000
+    - 8bffc91d5bf69a0478b22716c7370742: 21300000
+    - 8dcaf6bd39fc7e54cb23288c672b6213: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 84f4d8684d07af948b3183fb249bb2c4, type: 3}
+  - {fileID: 21300000, guid: 337a3eeb380e30f42af532f70e82b2a2, type: 3}
+  - {fileID: 21300000, guid: 8bffc91d5bf69a0478b22716c7370742, type: 3}
+  - {fileID: 21300000, guid: 8dcaf6bd39fc7e54cb23288c672b6213, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - 10_Wonderful10001
+  - 10_Wonderful10004
+  - 10_Wonderful10003
+  - 10_Wonderful10002
+  m_RenderDataMap: {}
+  m_Tag: beautydraft_type10_Wonderful_asset
+  m_IsVariant: 0

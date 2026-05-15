@@ -222,8 +222,7 @@ namespace Foundation.GridViewLoop
                 if (kv.Value != null)
                     mOnBindItem?.Invoke(this, kv.Value, kv.Key);
             }
-        }
-
+        } 
         public void RefreshItemByItemIndex(int itemIndex)
         {
             if (mVisibleItemDict.TryGetValue(itemIndex, out var item) && item != null)

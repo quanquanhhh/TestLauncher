@@ -1,0 +1,20 @@
+
+spine_popup_pick.png
+size: 568,568
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dian0
+  rotate: false
+  xy: 2, 2
+  size: 27, 26
+  orig: 31, 30
+  offset: 2, 2
+  index: -1
+kuang1
+  rotate: false
+  xy: 2, 30
+  size: 443, 534
+  orig: 443, 534
+  offset: 0, 0
+  index: -1

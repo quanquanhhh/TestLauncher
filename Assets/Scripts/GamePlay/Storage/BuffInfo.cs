@@ -7,18 +7,20 @@ namespace GamePlay.Storage
     [Serializable]
     public class BuffInfo
     {
-        [JsonProperty] private bool isVip = false;
+        [JsonProperty] private bool isMonthlyVip = false;
         [JsonIgnore]
-        public bool IsVip
+        public bool IsMonthlyVip
         {
-            get { return isVip; }
+            get { return isMonthlyVip; }
             set
             {
-                isVip = value;
+                isMonthlyVip = value;
+                StorageManager.Instance.ChangeTimes++;
                 StorageManager.Instance.ForceSave = true;
+                
             }
         }
-        [JsonProperty] private long vipExpire ;
+        [JsonProperty] private long vipExpire;
         [JsonIgnore]
         public long VipExpire
         {
@@ -26,18 +28,20 @@ namespace GamePlay.Storage
             set
             {
                 vipExpire = value;
+                StorageManager.Instance.ChangeTimes++;
                 StorageManager.Instance.ForceSave = true;
             }
         }
         
-        [JsonProperty]private bool isPermanent = false;
+        [JsonProperty]private bool isLifeVip = false;
         [JsonIgnore]
-        public bool IsPermanent
+        public bool IsLifeVip
         {
-            get { return isPermanent; }
+            get { return isLifeVip; }
             set
             {
-                isPermanent = value;
+                isLifeVip = value;
+                StorageManager.Instance.ChangeTimes++;
                 StorageManager.Instance.ForceSave = true;
             }
         }
@@ -50,13 +54,5 @@ namespace GamePlay.Storage
             get { return removeAds; }
             set { removeAds = value; }
         }
-        [JsonProperty] private bool permanentRemoveAds = false;
-        [JsonIgnore]
-        public bool PermanentRemoveAds
-        {
-            get { return permanentRemoveAds; }
-            set { permanentRemoveAds = value; }
-        }
-        
     }
 }

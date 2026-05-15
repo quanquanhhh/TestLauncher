@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 185f6993d5150494d98da50e26cb1c25, type: 3}
   m_Name: AssetBundleCollectorSetting
   m_EditorClassIdentifier: 
-  ShowPackageView: 0
+  ShowPackageView: 1
   ShowEditorAlias: 0
   UniqueBundleName: 1
   Packages:
@@ -104,525 +104,1214 @@ MonoBehaviour:
         FilterRuleName: CollectAll
         AssetTags: 
         UserData: 
-    - GroupName: Coin1of3_1
+    - GroupName: VIP
       GroupDesc: 
-      AssetTags: Coin1of3_1
+      AssetTags: VIP
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/1
-        CollectorGUID: 2cf8d6e185c9e20499215be43196be1b
+      - CollectPath: Assets/InRemote/VIP
+        CollectorGUID: 346816bce3cd0854cbec711dd516fe54
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_1
+        AssetTags: VIP
         UserData: 
-    - GroupName: Coin1of3_10
+    - GroupName: beautydraft_type10_Wonderful
       GroupDesc: 
-      AssetTags: Coin1of3_10
+      AssetTags: beautydraft_type10_Wonderful
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/10
-        CollectorGUID: 1421b5d4ebefc134ab80bf48484c0012
+      - CollectPath: Assets/InRemote/beautydraft/type10_Wonderful
+        CollectorGUID: b3a5b8e3b367b684f8a34da7d2940140
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_10
+        AssetTags: beautydraft_type10_Wonderful
         UserData: 
-    - GroupName: Coin1of3_2
+    - GroupName: beautydraft_type11_BBC
       GroupDesc: 
-      AssetTags: Coin1of3_2
+      AssetTags: beautydraft_type11_BBC
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/2
-        CollectorGUID: 3ffd87c2dfd08fa4692e15c3fb351e0a
+      - CollectPath: Assets/InRemote/beautydraft/type11_BBC
+        CollectorGUID: eec92d9da683ace4cab30d268522d2df
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_2
+        AssetTags: beautydraft_type11_BBC
         UserData: 
-    - GroupName: Coin1of3_3
+    - GroupName: beautydraft_type12_Cat_Girl
       GroupDesc: 
-      AssetTags: Coin1of3_3
+      AssetTags: beautydraft_type12_Cat_Girl
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/3
-        CollectorGUID: 4a68f8945ca1d964a836465c8ccce4c1
+      - CollectPath: Assets/InRemote/beautydraft/type12_Cat_Girl
+        CollectorGUID: a92e6964f6918ec45bbf3e5160898ce2
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_3
+        AssetTags: beautydraft_type12_Cat_Girl
         UserData: 
-    - GroupName: Coin1of3_4
+    - GroupName: beautydraft_type13_Back
       GroupDesc: 
-      AssetTags: Coin1of3_4
+      AssetTags: beautydraft_type13_Back
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/4
-        CollectorGUID: 110b0b16ca7d7b342b28287c31af9cc0
+      - CollectPath: Assets/InRemote/beautydraft/type13_Back
+        CollectorGUID: d9502437c45c9c143b32e8aaa68c3779
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_4
+        AssetTags: beautydraft_type13_Back
         UserData: 
-    - GroupName: Coin1of3_5
+    - GroupName: beautydraft_type14_Insert
       GroupDesc: 
-      AssetTags: Coin1of3_5
+      AssetTags: beautydraft_type14_Insert
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/5
-        CollectorGUID: 483a8839428fdec4796639fde4fc9e44
+      - CollectPath: Assets/InRemote/beautydraft/type14_Insert
+        CollectorGUID: 246f10c16f9e7a84a96675a94a897c91
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_5
+        AssetTags: beautydraft_type14_Insert
         UserData: 
-    - GroupName: Coin1of3_6
+    - GroupName: beautydraft_type15_BlowJob1
       GroupDesc: 
-      AssetTags: Coin1of3_6
+      AssetTags: beautydraft_type15_BlowJob1
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/6
-        CollectorGUID: 7af03b7a67a0fe34380b0bc19bb8c0c7
+      - CollectPath: Assets/InRemote/beautydraft/type15_BlowJob1
+        CollectorGUID: 459ad80792ebebd488c431be95b56e1d
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_6
+        AssetTags: beautydraft_type15_BlowJob1
         UserData: 
-    - GroupName: Coin1of3_7
+    - GroupName: beautydraft_type16_BlowJob2
       GroupDesc: 
-      AssetTags: Coin1of3_7
+      AssetTags: beautydraft_type16_BlowJob2
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/7
-        CollectorGUID: ac013d6c69b6dae4cb57488b7a11402c
+      - CollectPath: Assets/InRemote/beautydraft/type16_BlowJob2
+        CollectorGUID: de5e978e58b8e824db4f04cc6c3339d8
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_7
+        AssetTags: beautydraft_type16_BlowJob2
         UserData: 
-    - GroupName: Coin1of3_8
+    - GroupName: beautydraft_type17_Robot
       GroupDesc: 
-      AssetTags: Coin1of3_8
+      AssetTags: beautydraft_type17_Robot
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/8
-        CollectorGUID: 005e797a948e1f94d8309a1168f6e174
+      - CollectPath: Assets/InRemote/beautydraft/type17_Robot
+        CollectorGUID: 02a840cf444b8f943a7c3674b70ed54b
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_8
+        AssetTags: beautydraft_type17_Robot
         UserData: 
-    - GroupName: Coin1of3_9
+    - GroupName: beautydraft_type18_Special_Anime
       GroupDesc: 
-      AssetTags: Coin1of3_9
+      AssetTags: beautydraft_type18_Special_Anime
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Coin1of3/9
-        CollectorGUID: ddf59c5b72761f549b685aaade43de29
+      - CollectPath: Assets/InRemote/beautydraft/type18_Special_Anime
+        CollectorGUID: 0d6a0da31f729f943bfda06f660777fd
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Coin1of3_9
+        AssetTags: beautydraft_type18_Special_Anime
         UserData: 
-    - GroupName: Free1of3_1
+    - GroupName: beautydraft_type19_Fantasy
       GroupDesc: 
-      AssetTags: Free1of3_1
+      AssetTags: beautydraft_type19_Fantasy
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/1
-        CollectorGUID: fd012b127b62f1243aeabc399fd6da86
+      - CollectPath: Assets/InRemote/beautydraft/type19_Fantasy
+        CollectorGUID: 03060e84502ef5748bdb198a9146ce37
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_1
+        AssetTags: beautydraft_type19_Fantasy
         UserData: 
-    - GroupName: Free1of3_10
+    - GroupName: beautydraft_type1_Wizard
       GroupDesc: 
-      AssetTags: Free1of3_10
+      AssetTags: beautydraft_type1_Wizard
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/10
-        CollectorGUID: b222d69ce2d1ef845b57a6e8584cb221
+      - CollectPath: Assets/InRemote/beautydraft/type1_Wizard
+        CollectorGUID: 5dd80940352926347acbfe47878d79fe
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_10
+        AssetTags: beautydraft_type1_Wizard
         UserData: 
-    - GroupName: Free1of3_2
+    - GroupName: beautydraft_type20_Pokemon
       GroupDesc: 
-      AssetTags: Free1of3_2
+      AssetTags: beautydraft_type20_Pokemon
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/2
-        CollectorGUID: bc991befacc6bc845a6f86cdf05b625a
+      - CollectPath: Assets/InRemote/beautydraft/type20_Pokemon
+        CollectorGUID: ccfe96d45f6a74b4ab2a0cbbf2735b50
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_2
+        AssetTags: beautydraft_type20_Pokemon
         UserData: 
-    - GroupName: Free1of3_3
+    - GroupName: beautydraft_type21_Cyber
       GroupDesc: 
-      AssetTags: Free1of3_3
+      AssetTags: beautydraft_type21_Cyber
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/3
-        CollectorGUID: 57d4aab2f43a3bf49901ce8e0f3cf561
+      - CollectPath: Assets/InRemote/beautydraft/type21_Cyber
+        CollectorGUID: 85c762172dee86c45b9e17bd5ecb8a5a
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_3
+        AssetTags: beautydraft_type21_Cyber
         UserData: 
-    - GroupName: Free1of3_4
+    - GroupName: beautydraft_type22_Live_Streaming
       GroupDesc: 
-      AssetTags: Free1of3_4
+      AssetTags: beautydraft_type22_Live_Streaming
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/4
-        CollectorGUID: d85fe62462f279349a828ccab677ff2b
+      - CollectPath: Assets/InRemote/beautydraft/type22_Live_Streaming
+        CollectorGUID: 116b98be927146d44ac04071bc23bab1
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_4
+        AssetTags: beautydraft_type22_Live_Streaming
         UserData: 
-    - GroupName: Free1of3_5
+    - GroupName: beautydraft_type23_Nightclub
       GroupDesc: 
-      AssetTags: Free1of3_5
+      AssetTags: beautydraft_type23_Nightclub
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/5
-        CollectorGUID: f4d3e8684e7b9ff45a1a43c3a5d51672
+      - CollectPath: Assets/InRemote/beautydraft/type23_Nightclub
+        CollectorGUID: 0cdbdbe017b583147bcce6c66830c821
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_5
+        AssetTags: beautydraft_type23_Nightclub
         UserData: 
-    - GroupName: Free1of3_6
+    - GroupName: beautydraft_type24_Silver_Hair
       GroupDesc: 
-      AssetTags: Free1of3_6
+      AssetTags: beautydraft_type24_Silver_Hair
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/6
-        CollectorGUID: 7ec494d363663db45a1a6f573ccfc245
+      - CollectPath: Assets/InRemote/beautydraft/type24_Silver_Hair
+        CollectorGUID: 0ce1324ba582a9a4e87daf57541f6d65
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_6
+        AssetTags: beautydraft_type24_Silver_Hair
         UserData: 
-    - GroupName: Free1of3_7
+    - GroupName: beautydraft_type25_Black_Girl
       GroupDesc: 
-      AssetTags: Free1of3_7
+      AssetTags: beautydraft_type25_Black_Girl
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/7
-        CollectorGUID: 094829237c3cbcc48b3712d85e278e48
+      - CollectPath: Assets/InRemote/beautydraft/type25_Black_Girl
+        CollectorGUID: 683c0b0967665b6469d8d1fc1b20afc7
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_7
+        AssetTags: beautydraft_type25_Black_Girl
         UserData: 
-    - GroupName: Free1of3_8
+    - GroupName: beautydraft_type2_Damp
       GroupDesc: 
-      AssetTags: Free1of3_8
+      AssetTags: beautydraft_type2_Damp
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/8
-        CollectorGUID: 70c03314b081d1f4e913af5e8e58b40e
+      - CollectPath: Assets/InRemote/beautydraft/type2_Damp
+        CollectorGUID: b2510976b1e96644693bdc74e0ba1173
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_8
+        AssetTags: beautydraft_type2_Damp
         UserData: 
-    - GroupName: Free1of3_9
+    - GroupName: beautydraft_type3_Anime
       GroupDesc: 
-      AssetTags: Free1of3_9
+      AssetTags: beautydraft_type3_Anime
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Free1of3/9
-        CollectorGUID: 0bcb1afab35d28d4487e2d8092a83f22
+      - CollectPath: Assets/InRemote/beautydraft/type3_Anime
+        CollectorGUID: dc1e723e95c7c4b42954bc0f4d4f2121
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Free1of3_9
+        AssetTags: beautydraft_type3_Anime
         UserData: 
-    - GroupName: Sign
+    - GroupName: beautydraft_type4_Japanese_Anime
       GroupDesc: 
-      AssetTags: Sign
+      AssetTags: beautydraft_type4_Japanese_Anime
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Sign
-        CollectorGUID: 292c967cce11e60419ff88930a5e9f14
+      - CollectPath: Assets/InRemote/beautydraft/type4_Japanese_Anime
+        CollectorGUID: 93e25b4de0e5fcd48a60492854115310
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Sign
+        AssetTags: beautydraft_type4_Japanese_Anime
         UserData: 
-    - GroupName: Store
+    - GroupName: beautydraft_type5_Subway
       GroupDesc: 
-      AssetTags: Store
+      AssetTags: beautydraft_type5_Subway
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Store
-        CollectorGUID: b1e79612c9ef44d4182e9485ae846e47
+      - CollectPath: Assets/InRemote/beautydraft/type5_Subway
+        CollectorGUID: 87e5ca53ddd03a7458557cc4c2e25e8a
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Store
+        AssetTags: beautydraft_type5_Subway
         UserData: 
-    - GroupName: VIP125
+    - GroupName: beautydraft_type6_Binding
       GroupDesc: 
-      AssetTags: VIP125
+      AssetTags: beautydraft_type6_Binding
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/VIP125
-        CollectorGUID: bfa3d18544370ec41874b5dc0bf2c6f6
+      - CollectPath: Assets/InRemote/beautydraft/type6_Binding
+        CollectorGUID: 0212874c6bacaa24fa5968a9d197fe60
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: VIP125
+        AssetTags: beautydraft_type6_Binding
         UserData: 
-    - GroupName: Zuan1of3_1
+    - GroupName: beautydraft_type7_Wild_Man
       GroupDesc: 
-      AssetTags: Zuan1of3_1
+      AssetTags: beautydraft_type7_Wild_Man
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/1
-        CollectorGUID: 77148263d38ae0a43bb93e56e27091c5
+      - CollectPath: Assets/InRemote/beautydraft/type7_Wild_Man
+        CollectorGUID: f15f04ff3a1db0f4d90b59533a3b48fd
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_1
+        AssetTags: beautydraft_type7_Wild_Man
         UserData: 
-    - GroupName: Zuan1of3_10
+    - GroupName: beautydraft_type8_Long_Hair
       GroupDesc: 
-      AssetTags: Zuan1of3_10
+      AssetTags: beautydraft_type8_Long_Hair
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/10
-        CollectorGUID: cbf22817d6dd7f64191f92c9c13de915
+      - CollectPath: Assets/InRemote/beautydraft/type8_Long_Hair
+        CollectorGUID: a13ba38396598f94c9d82d9271380f8f
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_10
+        AssetTags: beautydraft_type8_Long_Hair
         UserData: 
-    - GroupName: Zuan1of3_2
+    - GroupName: beautydraft_type9_Sweet
       GroupDesc: 
-      AssetTags: Zuan1of3_2
+      AssetTags: beautydraft_type9_Sweet
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/2
-        CollectorGUID: d155a6d1b5e68ec428510753b2cb5e14
+      - CollectPath: Assets/InRemote/beautydraft/type9_Sweet
+        CollectorGUID: dee1a9225336e724c8fd8728712b6b56
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_2
+        AssetTags: beautydraft_type9_Sweet
         UserData: 
-    - GroupName: Zuan1of3_3
+    - GroupName: challenge_first
       GroupDesc: 
-      AssetTags: Zuan1of3_3
+      AssetTags: challenge_first
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/3
-        CollectorGUID: 639dad54c6115d94caa7421bc41777f8
+      - CollectPath: Assets/InRemote/challenge/first
+        CollectorGUID: bc264875e5c0591498d917d487ea4472
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_3
+        AssetTags: challenge_first
         UserData: 
-    - GroupName: Zuan1of3_4
+    - GroupName: challenge_second
       GroupDesc: 
-      AssetTags: Zuan1of3_4
+      AssetTags: challenge_second
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/4
-        CollectorGUID: 96fa45ba5b2a11a42aad00e0630f9d65
+      - CollectPath: Assets/InRemote/challenge/second
+        CollectorGUID: 838fc678458b9a74891d0f77d46210e4
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_4
+        AssetTags: challenge_second
         UserData: 
-    - GroupName: Zuan1of3_5
+    - GroupName: daily
       GroupDesc: 
-      AssetTags: Zuan1of3_5
+      AssetTags: daily
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/5
-        CollectorGUID: 844bc8661bd088949bc46ee9f82a13f4
+      - CollectPath: Assets/InRemote/daily
+        CollectorGUID: 974713b9002021f4cb8dbc1857021763
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_5
+        AssetTags: daily
         UserData: 
-    - GroupName: Zuan1of3_6
+    - GroupName: levelN_1
       GroupDesc: 
-      AssetTags: Zuan1of3_6
+      AssetTags: levelN_1
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/6
-        CollectorGUID: 0b6902475cc83f348ae853326c07059a
+      - CollectPath: Assets/InRemote/levelN/1
+        CollectorGUID: a12979ede4a191547b30e7e03ad8586b
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_6
+        AssetTags: levelN_1
         UserData: 
-    - GroupName: Zuan1of3_7
+    - GroupName: levelN_10
       GroupDesc: 
-      AssetTags: Zuan1of3_7
+      AssetTags: levelN_10
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/7
-        CollectorGUID: 1b51974d043663b419f4fbed16b33682
+      - CollectPath: Assets/InRemote/levelN/10
+        CollectorGUID: 1d8392a6f8a7cd34dac190777667c2ef
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_7
+        AssetTags: levelN_10
         UserData: 
-    - GroupName: Zuan1of3_8
+    - GroupName: levelN_11
       GroupDesc: 
-      AssetTags: Zuan1of3_8
+      AssetTags: levelN_11
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/8
-        CollectorGUID: 871718c1421600a43a211c5454217650
+      - CollectPath: Assets/InRemote/levelN/11
+        CollectorGUID: 51b146b76ae944f4e9e868f0bd5421aa
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_8
+        AssetTags: levelN_11
         UserData: 
-    - GroupName: Zuan1of3_9
+    - GroupName: levelN_12
       GroupDesc: 
-      AssetTags: Zuan1of3_9
+      AssetTags: levelN_12
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Zuan1of3/9
-        CollectorGUID: 850cc704e568e7648a56387de9dc0b32
+      - CollectPath: Assets/InRemote/levelN/12
+        CollectorGUID: 49a17dc90618d8f459415d8b6950a206
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Zuan1of3_9
+        AssetTags: levelN_12
         UserData: 
-    - GroupName: challenge
+    - GroupName: levelN_13
       GroupDesc: 
-      AssetTags: challenge
+      AssetTags: levelN_13
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/challenge
-        CollectorGUID: cde423a5b5c3b4945b2e32fdf4ca34e2
+      - CollectPath: Assets/InRemote/levelN/13
+        CollectorGUID: 88d4eb9da7a6ea443913b5e6763848cf
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: challenge
+        AssetTags: levelN_13
         UserData: 
-    - GroupName: limitedtimegift_A
+    - GroupName: levelN_14
       GroupDesc: 
-      AssetTags: limitedtimegift_A
+      AssetTags: levelN_14
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/limitedtimegift/A
-        CollectorGUID: 5713b4f8b6e72bf418705483243c0d05
+      - CollectPath: Assets/InRemote/levelN/14
+        CollectorGUID: 019f427045724ef4c99a35a8a714aef5
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: limitedtimegift_A
+        AssetTags: levelN_14
         UserData: 
-    - GroupName: limitedtimegift_B
+    - GroupName: levelN_15
       GroupDesc: 
-      AssetTags: limitedtimegift_B
+      AssetTags: levelN_15
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/limitedtimegift/B
-        CollectorGUID: e300807d605223b4d8c00ecb1040cc2c
+      - CollectPath: Assets/InRemote/levelN/15
+        CollectorGUID: babe484f26af8b6428c0a71230e8995b
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: limitedtimegift_B
+        AssetTags: levelN_15
         UserData: 
-    - GroupName: limitedtimegift_C
+    - GroupName: levelN_16
       GroupDesc: 
-      AssetTags: limitedtimegift_C
+      AssetTags: levelN_16
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/limitedtimegift/C
-        CollectorGUID: 4e2bc5ab01bf20942b60b04491a736ea
+      - CollectPath: Assets/InRemote/levelN/16
+        CollectorGUID: 20e7d38e0b1aa4a45b710e769f58a16f
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: limitedtimegift_C
+        AssetTags: levelN_16
         UserData: 
-    - GroupName: limitedtimegift_D
+    - GroupName: levelN_17
       GroupDesc: 
-      AssetTags: limitedtimegift_D
+      AssetTags: levelN_17
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/limitedtimegift/D
-        CollectorGUID: 848471b6b25b2bc4680df7f1354dc87d
+      - CollectPath: Assets/InRemote/levelN/17
+        CollectorGUID: 407f1be9608c8b245a804cd6a8635b9f
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: limitedtimegift_D
+        AssetTags: levelN_17
         UserData: 
-    - GroupName: wheel
+    - GroupName: levelN_18
       GroupDesc: 
-      AssetTags: wheel
+      AssetTags: levelN_18
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/wheel
-        CollectorGUID: 99cacaa20d90b2b43810559479f82e84
+      - CollectPath: Assets/InRemote/levelN/18
+        CollectorGUID: 71f3e599aceab024ea28702516a62a5c
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: wheel
+        AssetTags: levelN_18
         UserData: 
-    - GroupName: xuanxiu
+    - GroupName: levelN_19
       GroupDesc: 
-      AssetTags: xuanxiu
+      AssetTags: levelN_19
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/xuanxiu
-        CollectorGUID: 70405ef589bef004a988d8a227545205
+      - CollectPath: Assets/InRemote/levelN/19
+        CollectorGUID: 35af27aa4387ae347b4491a989599de3
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: xuanxiu
+        AssetTags: levelN_19
+        UserData: 
+    - GroupName: levelN_2
+      GroupDesc: 
+      AssetTags: levelN_2
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/2
+        CollectorGUID: 1567e3eb5b9799a41a1d131e858d3bc2
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_2
+        UserData: 
+    - GroupName: levelN_20
+      GroupDesc: 
+      AssetTags: levelN_20
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/20
+        CollectorGUID: 9ad716a1c15e1dc4a9afcb7346d5f834
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_20
+        UserData: 
+    - GroupName: levelN_21
+      GroupDesc: 
+      AssetTags: levelN_21
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/21
+        CollectorGUID: bdbfe6a526c03664892ad2149b9fad7f
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_21
+        UserData: 
+    - GroupName: levelN_22
+      GroupDesc: 
+      AssetTags: levelN_22
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/22
+        CollectorGUID: 21495c83e4d696e469e399658a7fd925
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_22
+        UserData: 
+    - GroupName: levelN_23
+      GroupDesc: 
+      AssetTags: levelN_23
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/23
+        CollectorGUID: e868214753ec591469db964bbb94610d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_23
+        UserData: 
+    - GroupName: levelN_24
+      GroupDesc: 
+      AssetTags: levelN_24
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/24
+        CollectorGUID: 0d398d54390969e4ca42e186e11bf287
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_24
+        UserData: 
+    - GroupName: levelN_25
+      GroupDesc: 
+      AssetTags: levelN_25
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/25
+        CollectorGUID: 96a5cab2d765b5a4fb7b48afd416a911
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_25
+        UserData: 
+    - GroupName: levelN_26
+      GroupDesc: 
+      AssetTags: levelN_26
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/26
+        CollectorGUID: 5e6f71bd97caebc479571d5a7bd8ef6e
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_26
+        UserData: 
+    - GroupName: levelN_27
+      GroupDesc: 
+      AssetTags: levelN_27
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/27
+        CollectorGUID: 41e6ac6e7a8d7f7408dd0e69029b90da
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_27
+        UserData: 
+    - GroupName: levelN_28
+      GroupDesc: 
+      AssetTags: levelN_28
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/28
+        CollectorGUID: 5e0b796327f60fb409c5ad1ad17d7c01
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_28
+        UserData: 
+    - GroupName: levelN_29
+      GroupDesc: 
+      AssetTags: levelN_29
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/29
+        CollectorGUID: a324a28f70745cf46ace615820ec29da
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_29
+        UserData: 
+    - GroupName: levelN_3
+      GroupDesc: 
+      AssetTags: levelN_3
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/3
+        CollectorGUID: 2ec5be1d2a96b7740973fb1016d4edc2
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_3
+        UserData: 
+    - GroupName: levelN_30
+      GroupDesc: 
+      AssetTags: levelN_30
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/30
+        CollectorGUID: 8ad9ea514a494a6439949988a76ce3f6
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_30
+        UserData: 
+    - GroupName: levelN_31
+      GroupDesc: 
+      AssetTags: levelN_31
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/31
+        CollectorGUID: 86ed81bbdd97a1e48a0330c365187cbb
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_31
+        UserData: 
+    - GroupName: levelN_32
+      GroupDesc: 
+      AssetTags: levelN_32
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/32
+        CollectorGUID: 8af9b3917f480fc478941d9b8e9e8554
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_32
+        UserData: 
+    - GroupName: levelN_33
+      GroupDesc: 
+      AssetTags: levelN_33
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/33
+        CollectorGUID: 207ed85a72e64a64b81271e06013cbc2
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_33
+        UserData: 
+    - GroupName: levelN_34
+      GroupDesc: 
+      AssetTags: levelN_34
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/34
+        CollectorGUID: 1216460f12482f54c8f3b2d298bdadcd
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_34
+        UserData: 
+    - GroupName: levelN_35
+      GroupDesc: 
+      AssetTags: levelN_35
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/35
+        CollectorGUID: 8294136ac8a9bc14aac37db65ee03050
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_35
+        UserData: 
+    - GroupName: levelN_36
+      GroupDesc: 
+      AssetTags: levelN_36
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/36
+        CollectorGUID: 1487f751032e8ff4cadf2453f14d2f25
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_36
+        UserData: 
+    - GroupName: levelN_37
+      GroupDesc: 
+      AssetTags: levelN_37
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/37
+        CollectorGUID: f454f129a272ca94f976bfa1697c9d42
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_37
+        UserData: 
+    - GroupName: levelN_4
+      GroupDesc: 
+      AssetTags: levelN_4
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/4
+        CollectorGUID: 325d4fa9e9bbd0b409cae85bd1081a85
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_4
+        UserData: 
+    - GroupName: levelN_5
+      GroupDesc: 
+      AssetTags: levelN_5
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/5
+        CollectorGUID: 864d84b1dda92d244aa3d86b6697bc40
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_5
+        UserData: 
+    - GroupName: levelN_6
+      GroupDesc: 
+      AssetTags: levelN_6
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/6
+        CollectorGUID: 7b03a0b2274dde7478951597d6c077cd
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_6
+        UserData: 
+    - GroupName: levelN_7
+      GroupDesc: 
+      AssetTags: levelN_7
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/7
+        CollectorGUID: 9eeeefd23ec214542a767bb1538467d3
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_7
+        UserData: 
+    - GroupName: levelN_8
+      GroupDesc: 
+      AssetTags: levelN_8
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/8
+        CollectorGUID: d369bfc55fa1c224ea881ed2e89fb84e
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_8
+        UserData: 
+    - GroupName: levelN_9
+      GroupDesc: 
+      AssetTags: levelN_9
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelN/9
+        CollectorGUID: 127c7488742709f4e96c6fb16fa4d88a
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelN_9
+        UserData: 
+    - GroupName: levelR_1
+      GroupDesc: 
+      AssetTags: levelR_1
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/1
+        CollectorGUID: 431680a913a78a942bfe543395915be9
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_1
+        UserData: 
+    - GroupName: levelR_10
+      GroupDesc: 
+      AssetTags: levelR_10
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/10
+        CollectorGUID: f67e6f94a026ae8468f4ba8cd43c1ffd
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_10
+        UserData: 
+    - GroupName: levelR_11
+      GroupDesc: 
+      AssetTags: levelR_11
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/11
+        CollectorGUID: 627364407b925814e8b3bae63e54ac1f
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_11
+        UserData: 
+    - GroupName: levelR_12
+      GroupDesc: 
+      AssetTags: levelR_12
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/12
+        CollectorGUID: 500b981f9ec5ba44bb64a6339c6c9e6d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_12
+        UserData: 
+    - GroupName: levelR_13
+      GroupDesc: 
+      AssetTags: levelR_13
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/13
+        CollectorGUID: feb7f7d886ba8aa4a8c219b8eb22a100
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_13
+        UserData: 
+    - GroupName: levelR_14
+      GroupDesc: 
+      AssetTags: levelR_14
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/14
+        CollectorGUID: 818839603e035584784eb437c3f8edc8
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_14
+        UserData: 
+    - GroupName: levelR_15
+      GroupDesc: 
+      AssetTags: levelR_15
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/15
+        CollectorGUID: c87898a05750a8b4fbce70fde5c5449b
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_15
+        UserData: 
+    - GroupName: levelR_2
+      GroupDesc: 
+      AssetTags: levelR_2
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/2
+        CollectorGUID: e8a7cfd0bb46f294ebbd47f41f1f2ebf
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_2
+        UserData: 
+    - GroupName: levelR_3
+      GroupDesc: 
+      AssetTags: levelR_3
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/3
+        CollectorGUID: 341fd51983a56b746bfb39acda221b89
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_3
+        UserData: 
+    - GroupName: levelR_4
+      GroupDesc: 
+      AssetTags: levelR_4
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/4
+        CollectorGUID: 4a3f6649bf53714458f184f3e85f538d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_4
+        UserData: 
+    - GroupName: levelR_5
+      GroupDesc: 
+      AssetTags: levelR_5
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/5
+        CollectorGUID: 9a05970df8a21ea4ca0ab887ef79c769
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_5
+        UserData: 
+    - GroupName: levelR_6
+      GroupDesc: 
+      AssetTags: levelR_6
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/6
+        CollectorGUID: 6fc5db07c4087e84aa7f7f27e25f30a7
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_6
+        UserData: 
+    - GroupName: levelR_7
+      GroupDesc: 
+      AssetTags: levelR_7
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/7
+        CollectorGUID: 15cfc5e1531f5d54384cd35a7c59fd72
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_7
+        UserData: 
+    - GroupName: levelR_8
+      GroupDesc: 
+      AssetTags: levelR_8
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/8
+        CollectorGUID: 57e58859522e36c4d8d1fd395c84052c
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_8
+        UserData: 
+    - GroupName: levelR_9
+      GroupDesc: 
+      AssetTags: levelR_9
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelR/9
+        CollectorGUID: eea6adf98c156d747ab76f870e22d8be
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelR_9
+        UserData: 
+    - GroupName: levelV_1
+      GroupDesc: 
+      AssetTags: levelV_1
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelV/1
+        CollectorGUID: b9914dd22c621cd44b71a07301d8774d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelV_1
+        UserData: 
+    - GroupName: levelV_2
+      GroupDesc: 
+      AssetTags: levelV_2
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelV/2
+        CollectorGUID: 602140431d3941246aa694f74021d648
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelV_2
+        UserData: 
+    - GroupName: levelV_3
+      GroupDesc: 
+      AssetTags: levelV_3
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelV/3
+        CollectorGUID: 9dd25c5a776fb654cb02f6273f63d9d0
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelV_3
+        UserData: 
+    - GroupName: levelV_4
+      GroupDesc: 
+      AssetTags: levelV_4
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelV/4
+        CollectorGUID: 50ab49ffff481f041bba7ae9c728ef7d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelV_4
+        UserData: 
+    - GroupName: levelV_5
+      GroupDesc: 
+      AssetTags: levelV_5
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelV/5
+        CollectorGUID: b4e1a9ce9d4a61e4eaad2e9d6cac4400
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelV_5
+        UserData: 
+    - GroupName: levelV_6
+      GroupDesc: 
+      AssetTags: levelV_6
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/levelV/6
+        CollectorGUID: cf8f44f678ed8334190f38858dc61695
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: levelV_6
+        UserData: 
+    - GroupName: pack_Cumshot
+      GroupDesc: 
+      AssetTags: pack_Cumshot
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/pack/Cumshot
+        CollectorGUID: 81b4551a02f538e4192cd5ddfeb381f2
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: pack_Cumshot
+        UserData: 
+    - GroupName: pack_Facial_Sexy
+      GroupDesc: 
+      AssetTags: pack_Facial_Sexy
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/pack/Facial_Sexy
+        CollectorGUID: 8da85cfbd8f15c94988199da19bce66d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: pack_Facial_Sexy
+        UserData: 
+    - GroupName: pack_Game
+      GroupDesc: 
+      AssetTags: pack_Game
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/pack/Game
+        CollectorGUID: 40eca0a5b7a19f94b981aeb71f0ff6db
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: pack_Game
+        UserData: 
+    - GroupName: pack_Intense
+      GroupDesc: 
+      AssetTags: pack_Intense
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/pack/Intense
+        CollectorGUID: 2301a0fd6d5d2424b9b64cf64831086c
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: pack_Intense
+        UserData: 
+    - GroupName: pack_Japanese
+      GroupDesc: 
+      AssetTags: pack_Japanese
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/pack/Japanese
+        CollectorGUID: 5cbc38c15d340864d972b069ebd1fb99
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: pack_Japanese
+        UserData: 
+    - GroupName: pack_Two_Girls
+      GroupDesc: 
+      AssetTags: pack_Two_Girls
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/pack/Two_Girls
+        CollectorGUID: f39c438f21cd6f14a9a4cefc8c7d7635
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: pack_Two_Girls
         UserData: 
     - GroupName: pass
       GroupDesc: 
@@ -637,447 +1326,902 @@ MonoBehaviour:
         FilterRuleName: CollectAll
         AssetTags: pass
         UserData: 
-    - GroupName: Secretgift_1
+    - GroupName: store
       GroupDesc: 
-      AssetTags: Secretgift_1
+      AssetTags: store
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/1
-        CollectorGUID: bf31369c2f200d2498f73275a69d2aac
+      - CollectPath: Assets/InRemote/store
+        CollectorGUID: b1e79612c9ef44d4182e9485ae846e47
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_1
+        AssetTags: store
         UserData: 
-    - GroupName: Secretgift_10
+    - GroupName: wheel_wheel_jpg
       GroupDesc: 
-      AssetTags: Secretgift_10
+      AssetTags: wheel_wheel_jpg
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/10
-        CollectorGUID: f309d0f4487028b4f916ef9e7a40ea96
+      - CollectPath: Assets/InRemote/wheel/wheel_jpg
+        CollectorGUID: a5f107ca53d284648a25755a2e7f6cf6
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_10
+        AssetTags: wheel_wheel_jpg
         UserData: 
-    - GroupName: Secretgift_11
+    - GroupName: wheel_wheel_mp4
       GroupDesc: 
-      AssetTags: Secretgift_11
+      AssetTags: wheel_wheel_mp4
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/11
-        CollectorGUID: ed5ce3c497ebeb84ca32ecc54b0c7db5
+      - CollectPath: Assets/InRemote/wheel/wheel_mp4
+        CollectorGUID: 5dc026008ae1a534ea2ef832afa2b398
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_11
+        AssetTags: wheel_wheel_mp4
         UserData: 
-    - GroupName: Secretgift_12
+    - GroupName: challenge_other
       GroupDesc: 
-      AssetTags: Secretgift_12
+      AssetTags: challenge_other
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/12
-        CollectorGUID: 64640d884e7497c428cb376af2102ae0
+      - CollectPath: Assets/InRemote/challenge/other
+        CollectorGUID: c006c7abc1a389d4d89a839560e75705
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_12
+        AssetTags: challenge_other
         UserData: 
-    - GroupName: Secretgift_13
+    - GroupName: secretgift_1
       GroupDesc: 
-      AssetTags: Secretgift_13
+      AssetTags: secretgift_1
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/13
-        CollectorGUID: cd4e540fda40cd948a1de32f1916b0a4
+      - CollectPath: Assets/InRemote/secretgift/1
+        CollectorGUID: 7fafca6467d72634a8263bf3752272f5
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_13
+        AssetTags: secretgift_1
         UserData: 
-    - GroupName: Secretgift_14
+    - GroupName: secretgift_10
       GroupDesc: 
-      AssetTags: Secretgift_14
+      AssetTags: secretgift_10
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/14
-        CollectorGUID: 6794fa371719d6745b9d88b86155757f
+      - CollectPath: Assets/InRemote/secretgift/10
+        CollectorGUID: a025928de6660ff4fb8c6f63ced575e7
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_14
+        AssetTags: secretgift_10
         UserData: 
-    - GroupName: Secretgift_15
+    - GroupName: secretgift_11
       GroupDesc: 
-      AssetTags: Secretgift_15
+      AssetTags: secretgift_11
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/15
-        CollectorGUID: 8e0f0aaf394f4554a81a075fe44868e2
+      - CollectPath: Assets/InRemote/secretgift/11
+        CollectorGUID: acc25c387f019d046850ff17b9237682
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_15
+        AssetTags: secretgift_11
         UserData: 
-    - GroupName: Secretgift_16
+    - GroupName: secretgift_12
       GroupDesc: 
-      AssetTags: Secretgift_16
+      AssetTags: secretgift_12
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/16
-        CollectorGUID: df2e0c20e5b838448bbeb7acf33eeb28
+      - CollectPath: Assets/InRemote/secretgift/12
+        CollectorGUID: 71498dc5f5b4c3d4f90274ea120e489b
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_16
+        AssetTags: secretgift_12
         UserData: 
-    - GroupName: Secretgift_17
+    - GroupName: secretgift_13
       GroupDesc: 
-      AssetTags: Secretgift_17
+      AssetTags: secretgift_13
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/17
-        CollectorGUID: ab22ee8933ae6d941bb59c7c8d01120e
+      - CollectPath: Assets/InRemote/secretgift/13
+        CollectorGUID: 5bfb10eb31b94da4ea6e4a7bd8a2abf3
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_17
+        AssetTags: secretgift_13
         UserData: 
-    - GroupName: Secretgift_18
+    - GroupName: secretgift_14
       GroupDesc: 
-      AssetTags: Secretgift_18
+      AssetTags: secretgift_14
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/18
-        CollectorGUID: f06b0c2d0a9c1154fa9f4bd24456dae8
+      - CollectPath: Assets/InRemote/secretgift/14
+        CollectorGUID: 76d7596cf05b0b64d87c95b3c9272537
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_18
+        AssetTags: secretgift_14
         UserData: 
-    - GroupName: Secretgift_19
+    - GroupName: secretgift_15
       GroupDesc: 
-      AssetTags: Secretgift_19
+      AssetTags: secretgift_15
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/19
-        CollectorGUID: 067be7bd9fc5e7a448d1b1b005843c19
+      - CollectPath: Assets/InRemote/secretgift/15
+        CollectorGUID: cc2fab402d1e63e4088be8dc1e50d0bf
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_19
+        AssetTags: secretgift_15
         UserData: 
-    - GroupName: Secretgift_2
+    - GroupName: secretgift_16
       GroupDesc: 
-      AssetTags: Secretgift_2
+      AssetTags: secretgift_16
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/2
-        CollectorGUID: b35e8db37430c2d4f967e648858b34c8
+      - CollectPath: Assets/InRemote/secretgift/16
+        CollectorGUID: b38067be9dbc0d445ba2294748466947
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_2
+        AssetTags: secretgift_16
         UserData: 
-    - GroupName: Secretgift_20
+    - GroupName: secretgift_17
       GroupDesc: 
-      AssetTags: Secretgift_20
+      AssetTags: secretgift_17
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/20
-        CollectorGUID: c5554644c802b9c4fae8712157bf4712
+      - CollectPath: Assets/InRemote/secretgift/17
+        CollectorGUID: 8b8cfdb81eeb3fb46bd7ed19fe6a5bd5
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_20
+        AssetTags: secretgift_17
         UserData: 
-    - GroupName: Secretgift_21
+    - GroupName: secretgift_18
       GroupDesc: 
-      AssetTags: Secretgift_21
+      AssetTags: secretgift_18
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/21
-        CollectorGUID: 666d6d1452bc7ec44ac0d5c7562bf2f0
+      - CollectPath: Assets/InRemote/secretgift/18
+        CollectorGUID: 50a1bf3b1b0e7894ba58137951c43842
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_21
+        AssetTags: secretgift_18
         UserData: 
-    - GroupName: Secretgift_22
+    - GroupName: secretgift_19
       GroupDesc: 
-      AssetTags: Secretgift_22
+      AssetTags: secretgift_19
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/22
-        CollectorGUID: 856e4af9e4ee45a4ea03b31fc5f53dab
+      - CollectPath: Assets/InRemote/secretgift/19
+        CollectorGUID: 239c63808dda863428de589014bdc3c5
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_22
+        AssetTags: secretgift_19
         UserData: 
-    - GroupName: Secretgift_23
+    - GroupName: secretgift_2
       GroupDesc: 
-      AssetTags: Secretgift_23
+      AssetTags: secretgift_2
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/23
-        CollectorGUID: faf637000a51b3d43aa7bf0b432337d5
+      - CollectPath: Assets/InRemote/secretgift/2
+        CollectorGUID: 9da79d992b7f3404abd2ab4355f8de26
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_23
+        AssetTags: secretgift_2
         UserData: 
-    - GroupName: Secretgift_24
+    - GroupName: secretgift_20
       GroupDesc: 
-      AssetTags: Secretgift_24
+      AssetTags: secretgift_20
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/24
-        CollectorGUID: 6de932f2f6c25e14b847982efc052362
+      - CollectPath: Assets/InRemote/secretgift/20
+        CollectorGUID: 607a8d94b5294c84f9d688c3752f9ab0
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_24
+        AssetTags: secretgift_20
         UserData: 
-    - GroupName: Secretgift_25
+    - GroupName: secretgift_21
       GroupDesc: 
-      AssetTags: Secretgift_25
+      AssetTags: secretgift_21
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/25
-        CollectorGUID: 4ed3f109eea2aec4fb14cdd2c295551c
+      - CollectPath: Assets/InRemote/secretgift/21
+        CollectorGUID: 290f574cacb137245abc5df24cbb9826
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_25
+        AssetTags: secretgift_21
         UserData: 
-    - GroupName: Secretgift_26
+    - GroupName: secretgift_22
       GroupDesc: 
-      AssetTags: Secretgift_26
+      AssetTags: secretgift_22
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/26
-        CollectorGUID: c7742eb37652e644d897a4efdeff2aa7
+      - CollectPath: Assets/InRemote/secretgift/22
+        CollectorGUID: 696f9f8139cb2b148acc539f4bb327a8
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_26
+        AssetTags: secretgift_22
         UserData: 
-    - GroupName: Secretgift_27
+    - GroupName: secretgift_23
       GroupDesc: 
-      AssetTags: Secretgift_27
+      AssetTags: secretgift_23
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/27
-        CollectorGUID: 580e190d1f8bf654480fd243f0910cdd
+      - CollectPath: Assets/InRemote/secretgift/23
+        CollectorGUID: c9e2852c698406f4fa2cc5e4057038e2
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_27
+        AssetTags: secretgift_23
         UserData: 
-    - GroupName: Secretgift_28
+    - GroupName: secretgift_24
       GroupDesc: 
-      AssetTags: Secretgift_28
+      AssetTags: secretgift_24
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/28
-        CollectorGUID: f17adeea60803f4478388dc23d5067d6
+      - CollectPath: Assets/InRemote/secretgift/24
+        CollectorGUID: 60775200f97727a4396554f0dad0bfe5
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_28
+        AssetTags: secretgift_24
         UserData: 
-    - GroupName: Secretgift_29
+    - GroupName: secretgift_25
       GroupDesc: 
-      AssetTags: Secretgift_29
+      AssetTags: secretgift_25
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/29
-        CollectorGUID: ef08c232f466d674f81937dffc5c3328
+      - CollectPath: Assets/InRemote/secretgift/25
+        CollectorGUID: 5089873268f3ae243af74262c025763c
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_29
+        AssetTags: secretgift_25
         UserData: 
-    - GroupName: Secretgift_3
+    - GroupName: secretgift_26
       GroupDesc: 
-      AssetTags: Secretgift_3
+      AssetTags: secretgift_26
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/3
-        CollectorGUID: 8edbccddf540a1b44b04e6c2e047f2d9
+      - CollectPath: Assets/InRemote/secretgift/26
+        CollectorGUID: 88cf8a66a4b8c7c4e863e5d0e90cdf9d
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_3
+        AssetTags: secretgift_26
         UserData: 
-    - GroupName: Secretgift_30
+    - GroupName: secretgift_27
       GroupDesc: 
-      AssetTags: Secretgift_30
+      AssetTags: secretgift_27
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/30
-        CollectorGUID: aeb7ef1a8871fd846b4ba7f08d6134e6
+      - CollectPath: Assets/InRemote/secretgift/27
+        CollectorGUID: c75b30d95bdac4347b22dbda03c6c4b2
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_30
+        AssetTags: secretgift_27
         UserData: 
-    - GroupName: Secretgift_31
+    - GroupName: secretgift_28
       GroupDesc: 
-      AssetTags: Secretgift_31
+      AssetTags: secretgift_28
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/31
-        CollectorGUID: 9ecaf71c03f24b14c870b69d0f5e94fe
+      - CollectPath: Assets/InRemote/secretgift/28
+        CollectorGUID: d6f9716a8f8443a4faf7002a9a7b2972
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_31
+        AssetTags: secretgift_28
         UserData: 
-    - GroupName: Secretgift_32
+    - GroupName: secretgift_29
       GroupDesc: 
-      AssetTags: Secretgift_32
+      AssetTags: secretgift_29
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/32
-        CollectorGUID: 6c7c2533beb99a14c938f1c65d3f526d
+      - CollectPath: Assets/InRemote/secretgift/29
+        CollectorGUID: b7d714f8c1ac2b9459e2cbb8fe23263e
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_32
+        AssetTags: secretgift_29
         UserData: 
-    - GroupName: Secretgift_33
+    - GroupName: secretgift_3
       GroupDesc: 
-      AssetTags: Secretgift_33
+      AssetTags: secretgift_3
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/33
-        CollectorGUID: a8b5478238729cc4eba05ad64f34116e
+      - CollectPath: Assets/InRemote/secretgift/3
+        CollectorGUID: 0a0c7adb439e8cb4a9e67dd256610cc3
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_33
+        AssetTags: secretgift_3
         UserData: 
-    - GroupName: Secretgift_34
+    - GroupName: secretgift_30
       GroupDesc: 
-      AssetTags: Secretgift_34
+      AssetTags: secretgift_30
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/34
-        CollectorGUID: e80b2619c6042284a8fee42f9612fb34
+      - CollectPath: Assets/InRemote/secretgift/30
+        CollectorGUID: bdc9b983f48062c45869a6b905ac4530
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_34
+        AssetTags: secretgift_30
         UserData: 
-    - GroupName: Secretgift_4
+    - GroupName: secretgift_31
       GroupDesc: 
-      AssetTags: Secretgift_4
+      AssetTags: secretgift_31
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/4
-        CollectorGUID: b0acfd8facfd530478ada4bf5df2c53c
+      - CollectPath: Assets/InRemote/secretgift/31
+        CollectorGUID: 3b82c12faa945c14bbf25df55b959953
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_4
+        AssetTags: secretgift_31
         UserData: 
-    - GroupName: Secretgift_5
+    - GroupName: secretgift_32
       GroupDesc: 
-      AssetTags: Secretgift_5
+      AssetTags: secretgift_32
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/5
-        CollectorGUID: de54c0d1d717b8243909d819ea7da1e9
+      - CollectPath: Assets/InRemote/secretgift/32
+        CollectorGUID: 21aea0538c1a9734d94ef2952fb6b2d4
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_5
+        AssetTags: secretgift_32
         UserData: 
-    - GroupName: Secretgift_6
+    - GroupName: secretgift_33
       GroupDesc: 
-      AssetTags: Secretgift_6
+      AssetTags: secretgift_33
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/6
-        CollectorGUID: e195339c4d3beb7479773a67f7b948ae
+      - CollectPath: Assets/InRemote/secretgift/33
+        CollectorGUID: d1dfbbde8bd3dd24cba00ec914d74e1e
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_6
+        AssetTags: secretgift_33
         UserData: 
-    - GroupName: Secretgift_7
+    - GroupName: secretgift_34
       GroupDesc: 
-      AssetTags: Secretgift_7
+      AssetTags: secretgift_34
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/7
-        CollectorGUID: fe6cdf91924d0d74d87ae28cf02c570c
+      - CollectPath: Assets/InRemote/secretgift/34
+        CollectorGUID: 142864d6bd8b4d84ab978e3684afef3e
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_7
+        AssetTags: secretgift_34
         UserData: 
-    - GroupName: Secretgift_8
+    - GroupName: secretgift_35
       GroupDesc: 
-      AssetTags: Secretgift_8
+      AssetTags: secretgift_35
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/8
-        CollectorGUID: 9f1472e767dd17546b212c571f2e1ac9
+      - CollectPath: Assets/InRemote/secretgift/35
+        CollectorGUID: 85d81c319b44fb940b835e5c5bfa6d40
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_8
+        AssetTags: secretgift_35
         UserData: 
-    - GroupName: Secretgift_9
+    - GroupName: secretgift_36
       GroupDesc: 
-      AssetTags: Secretgift_9
+      AssetTags: secretgift_36
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/Secretgift/9
-        CollectorGUID: 95cf8baa1d7162042a77c2609eb0118d
+      - CollectPath: Assets/InRemote/secretgift/36
+        CollectorGUID: 4ab36e065dea7944f8daf2efe585a1dc
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: Secretgift_9
+        AssetTags: secretgift_36
+        UserData: 
+    - GroupName: secretgift_37
+      GroupDesc: 
+      AssetTags: secretgift_37
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/37
+        CollectorGUID: 08525be50834cdb468ed9d70ec38c060
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_37
+        UserData: 
+    - GroupName: secretgift_38
+      GroupDesc: 
+      AssetTags: secretgift_38
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/38
+        CollectorGUID: 86943ae5d1a6ebc4ab9536eed355733c
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_38
+        UserData: 
+    - GroupName: secretgift_39
+      GroupDesc: 
+      AssetTags: secretgift_39
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/39
+        CollectorGUID: 14f968b6ec5e5ca4b9490695d4d6f281
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_39
+        UserData: 
+    - GroupName: secretgift_4
+      GroupDesc: 
+      AssetTags: secretgift_4
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/4
+        CollectorGUID: e83934bb7d37bcf4bb39bdec0e53ee93
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_4
+        UserData: 
+    - GroupName: secretgift_40
+      GroupDesc: 
+      AssetTags: secretgift_40
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/40
+        CollectorGUID: 1963f5936ceca684f9b4904801022d5b
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_40
+        UserData: 
+    - GroupName: secretgift_41
+      GroupDesc: 
+      AssetTags: secretgift_41
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/41
+        CollectorGUID: d0a505a351fbadc42a0da7f700d46c58
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_41
+        UserData: 
+    - GroupName: secretgift_42
+      GroupDesc: 
+      AssetTags: secretgift_42
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/42
+        CollectorGUID: ca5ffc151ae946d44aa6b39a491c3b1a
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_42
+        UserData: 
+    - GroupName: secretgift_43
+      GroupDesc: 
+      AssetTags: secretgift_43
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/43
+        CollectorGUID: 8577177cc620dd24295e20c1dc57e458
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_43
+        UserData: 
+    - GroupName: secretgift_44
+      GroupDesc: 
+      AssetTags: secretgift_44
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/44
+        CollectorGUID: 5e14b12e5c12f71468025b54016affff
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_44
+        UserData: 
+    - GroupName: secretgift_45
+      GroupDesc: 
+      AssetTags: secretgift_45
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/45
+        CollectorGUID: ca3f4f2aa5ba81948945d03f6c6ce625
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_45
+        UserData: 
+    - GroupName: secretgift_46
+      GroupDesc: 
+      AssetTags: secretgift_46
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/46
+        CollectorGUID: 8537aa776a3c4f84882be1e4c6b7b444
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_46
+        UserData: 
+    - GroupName: secretgift_47
+      GroupDesc: 
+      AssetTags: secretgift_47
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/47
+        CollectorGUID: b5402ea848873154092105b93769aeb6
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_47
+        UserData: 
+    - GroupName: secretgift_48
+      GroupDesc: 
+      AssetTags: secretgift_48
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/48
+        CollectorGUID: 39c9aae994660ec40b1708e500e28d7a
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_48
+        UserData: 
+    - GroupName: secretgift_49
+      GroupDesc: 
+      AssetTags: secretgift_49
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/49
+        CollectorGUID: 56d364a208b914d488e212513da070dd
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_49
+        UserData: 
+    - GroupName: secretgift_5
+      GroupDesc: 
+      AssetTags: secretgift_5
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/5
+        CollectorGUID: 79f053e096f6e9b46bc6242506660ef0
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_5
+        UserData: 
+    - GroupName: secretgift_50
+      GroupDesc: 
+      AssetTags: secretgift_50
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/50
+        CollectorGUID: 3b37f0eee95b5db448e899baa1f18292
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_50
+        UserData: 
+    - GroupName: secretgift_51
+      GroupDesc: 
+      AssetTags: secretgift_51
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/51
+        CollectorGUID: 5cb48c91bab1bd04586e1c70fae949cc
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_51
+        UserData: 
+    - GroupName: secretgift_52
+      GroupDesc: 
+      AssetTags: secretgift_52
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/52
+        CollectorGUID: ca9fb2810db48814b95abe253210d77f
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_52
+        UserData: 
+    - GroupName: secretgift_53
+      GroupDesc: 
+      AssetTags: secretgift_53
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/53
+        CollectorGUID: f3cca0a9a23461244bce10661796d50e
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_53
+        UserData: 
+    - GroupName: secretgift_54
+      GroupDesc: 
+      AssetTags: secretgift_54
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/54
+        CollectorGUID: dff4d2b56942b9e499dec80203345385
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_54
+        UserData: 
+    - GroupName: secretgift_55
+      GroupDesc: 
+      AssetTags: secretgift_55
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/55
+        CollectorGUID: 3ace7adfbed10514bbca18ce2659155f
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_55
+        UserData: 
+    - GroupName: secretgift_56
+      GroupDesc: 
+      AssetTags: secretgift_56
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/56
+        CollectorGUID: ea52e6fb0d86cf54cbf3150a8d480029
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_56
+        UserData: 
+    - GroupName: secretgift_6
+      GroupDesc: 
+      AssetTags: secretgift_6
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/6
+        CollectorGUID: fbde315e4a92f15498d34065074b0b80
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_6
+        UserData: 
+    - GroupName: secretgift_7
+      GroupDesc: 
+      AssetTags: secretgift_7
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/7
+        CollectorGUID: 76123ac5b28291b4a94572662b772c77
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_7
+        UserData: 
+    - GroupName: secretgift_8
+      GroupDesc: 
+      AssetTags: secretgift_8
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/8
+        CollectorGUID: e775ab4b22201844989790619c78828d
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_8
+        UserData: 
+    - GroupName: secretgift_9
+      GroupDesc: 
+      AssetTags: secretgift_9
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/secretgift/9
+        CollectorGUID: f5c364f4fcda9ee498b956da2f60956a
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: secretgift_9
+        UserData: 
+    - GroupName: A10_first
+      GroupDesc: 
+      AssetTags: A10_first
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A10/first
+        CollectorGUID: 6db1ed7e4a0ec1a4db38a065318645d4
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A10_first
+        UserData: 
+    - GroupName: A4_1
+      GroupDesc: 
+      AssetTags: A4_1
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A4/1
+        CollectorGUID: 2b61ccffa8ec9d343ae6b931627883b1
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A4_1
+        UserData: 
+    - GroupName: A4_2
+      GroupDesc: 
+      AssetTags: A4_2
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A4/2
+        CollectorGUID: 4b0ff88ca8880284aa361f45619a01fb
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A4_2
+        UserData: 
+    - GroupName: A4_3
+      GroupDesc: 
+      AssetTags: A4_3
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A4/3
+        CollectorGUID: ac923bb262c023b47b0c045bebb769f0
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A4_3
+        UserData: 
+    - GroupName: A4_4
+      GroupDesc: 
+      AssetTags: A4_4
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A4/4
+        CollectorGUID: 681d639cc1e1a8b4f9ccce446f1a4551
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A4_4
+        UserData: 
+    - GroupName: A4_5
+      GroupDesc: 
+      AssetTags: A4_5
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A4/5
+        CollectorGUID: 27650ce9793fad74892ffa829019db2c
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A4_5
+        UserData: 
+    - GroupName: A4_6
+      GroupDesc: 
+      AssetTags: A4_6
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A4/6
+        CollectorGUID: c538f39d65c347b4aa88998504c72dbd
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A4_6
+        UserData: 
+    - GroupName: A8_1
+      GroupDesc: 
+      AssetTags: A8_1
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A8/1
+        CollectorGUID: 24702b4db5640ff45a7a58305b3484c8
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A8_1
+        UserData: 
+    - GroupName: A8_2
+      GroupDesc: 
+      AssetTags: A8_2
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A8/2
+        CollectorGUID: ad039ba9c26d6144c9d974c579fbb106
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A8_2
         UserData: 
     - GroupName: A0_1
       GroupDesc: 
@@ -1104,19 +2248,6 @@ MonoBehaviour:
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
         AssetTags: A1_1
-        UserData: 
-    - GroupName: A10
-      GroupDesc: 
-      AssetTags: A10
-      ActiveRuleName: EnableGroup
-      Collectors:
-      - CollectPath: Assets/InRemote/A10
-        CollectorGUID: 32ba4775485ca5344bcfcec403dbbc79
-        CollectorType: 0
-        AddressRuleName: AddressByFileName
-        PackRuleName: PackGroup
-        FilterRuleName: CollectAll
-        AssetTags: A10
         UserData: 
     - GroupName: A11
       GroupDesc: 
@@ -1157,19 +2288,6 @@ MonoBehaviour:
         FilterRuleName: CollectAll
         AssetTags: A3
         UserData: 
-    - GroupName: A4
-      GroupDesc: 
-      AssetTags: A4
-      ActiveRuleName: EnableGroup
-      Collectors:
-      - CollectPath: Assets/InRemote/A4
-        CollectorGUID: eec9ab0653d94de42872e4812aa1523b
-        CollectorType: 0
-        AddressRuleName: AddressByFileName
-        PackRuleName: PackGroup
-        FilterRuleName: CollectAll
-        AssetTags: A4
-        UserData: 
     - GroupName: A5
       GroupDesc: 
       AssetTags: A5
@@ -1183,18 +2301,226 @@ MonoBehaviour:
         FilterRuleName: CollectAll
         AssetTags: A5
         UserData: 
-    - GroupName: A6
+    - GroupName: A6_1
       GroupDesc: 
-      AssetTags: A6
+      AssetTags: A6_1
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/InRemote/A6
-        CollectorGUID: 10baa05360b220e4980a9700fb8c9bf3
+      - CollectPath: Assets/InRemote/A6/1
+        CollectorGUID: 28ce8dc212cdd6f4ebdf6e174be04008
         CollectorType: 0
         AddressRuleName: AddressByFileName
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
-        AssetTags: A6
+        AssetTags: A6_1
+        UserData: 
+    - GroupName: A6_10
+      GroupDesc: 
+      AssetTags: A6_10
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/10
+        CollectorGUID: 97da7367d378f914b998666f67158961
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_10
+        UserData: 
+    - GroupName: A6_11
+      GroupDesc: 
+      AssetTags: A6_11
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/11
+        CollectorGUID: fffa487d6ee114e42905a77268982e10
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_11
+        UserData: 
+    - GroupName: A6_12
+      GroupDesc: 
+      AssetTags: A6_12
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/12
+        CollectorGUID: bbb1acff5b045e24f96c7ecc0b06adaa
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_12
+        UserData: 
+    - GroupName: A6_13
+      GroupDesc: 
+      AssetTags: A6_13
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/13
+        CollectorGUID: 4edb628796f86284382efbe8ad95b006
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_13
+        UserData: 
+    - GroupName: A6_14
+      GroupDesc: 
+      AssetTags: A6_14
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/14
+        CollectorGUID: 200dd5039ca02164693caf4a4fe65655
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_14
+        UserData: 
+    - GroupName: A6_15
+      GroupDesc: 
+      AssetTags: A6_15
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/15
+        CollectorGUID: 27826eb949330f641a47ca720e70f100
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_15
+        UserData: 
+    - GroupName: A6_16
+      GroupDesc: 
+      AssetTags: A6_16
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/16
+        CollectorGUID: 69da3d414f8fef14381559b967a4b6db
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_16
+        UserData: 
+    - GroupName: A6_17
+      GroupDesc: 
+      AssetTags: A6_17
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/17
+        CollectorGUID: 0e040e836ca89f941baddfdbed546516
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_17
+        UserData: 
+    - GroupName: A6_2
+      GroupDesc: 
+      AssetTags: A6_2
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/2
+        CollectorGUID: a49df75281e123e40b7aa02b8b442710
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_2
+        UserData: 
+    - GroupName: A6_3
+      GroupDesc: 
+      AssetTags: A6_3
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/3
+        CollectorGUID: 85bde8e01aa958a4eb9019519796d6d2
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_3
+        UserData: 
+    - GroupName: A6_4
+      GroupDesc: 
+      AssetTags: A6_4
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/4
+        CollectorGUID: 16623b008f27c5c4483a8635422daeaf
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_4
+        UserData: 
+    - GroupName: A6_5
+      GroupDesc: 
+      AssetTags: A6_5
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/5
+        CollectorGUID: 3ca8db237a48729408f84ce4e38f977a
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_5
+        UserData: 
+    - GroupName: A6_6
+      GroupDesc: 
+      AssetTags: A6_6
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/6
+        CollectorGUID: 2ffaaabba3104024ea774f8e7b387b8b
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_6
+        UserData: 
+    - GroupName: A6_7
+      GroupDesc: 
+      AssetTags: A6_7
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/7
+        CollectorGUID: 1b453f26a0806dc459806603c01e6319
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_7
+        UserData: 
+    - GroupName: A6_8
+      GroupDesc: 
+      AssetTags: A6_8
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/8
+        CollectorGUID: 8726b8f888ca3b845aa88edc97fb7ebb
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_8
+        UserData: 
+    - GroupName: A6_9
+      GroupDesc: 
+      AssetTags: A6_9
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/InRemote/A6/9
+        CollectorGUID: bfc0efe30f252044a9a492986dae0304
+        CollectorType: 0
+        AddressRuleName: AddressByFileName
+        PackRuleName: PackGroup
+        FilterRuleName: CollectAll
+        AssetTags: A6_9
         UserData: 
     - GroupName: A7
       GroupDesc: 
@@ -1208,19 +2534,6 @@ MonoBehaviour:
         PackRuleName: PackGroup
         FilterRuleName: CollectAll
         AssetTags: A7
-        UserData: 
-    - GroupName: A8
-      GroupDesc: 
-      AssetTags: A8
-      ActiveRuleName: EnableGroup
-      Collectors:
-      - CollectPath: Assets/InRemote/A8
-        CollectorGUID: 8a73c8e60ddcb6b4cb776250256aaa56
-        CollectorType: 0
-        AddressRuleName: AddressByFileName
-        PackRuleName: PackGroup
-        FilterRuleName: CollectAll
-        AssetTags: A8
         UserData: 
     - GroupName: A9_1
       GroupDesc: 

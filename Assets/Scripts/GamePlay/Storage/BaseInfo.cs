@@ -7,7 +7,7 @@ namespace GamePlay.Storage
     [System.Serializable]
     public class BaseInfo : StorageBase
     {
-        [JsonProperty] private string userType = "A";
+        [JsonProperty] private string userType = "B";
 
         [JsonIgnore]
         public string UserType
@@ -145,6 +145,28 @@ namespace GamePlay.Storage
                 finishedGuide = value;
                 StorageManager.Instance.ChangeTimes++;
             }
+        }
+        
+        [JsonProperty] private UserAdInfo userAdInfo = new();
+        [JsonIgnore]
+        public UserAdInfo UserAdInfo
+        {
+            get { return userAdInfo; } 
+        }
+
+        [JsonProperty] private int vipPhotoTimes;
+        [JsonIgnore]
+        public int VipPhotoTimes
+        {
+            get { return vipPhotoTimes; }
+            set { vipPhotoTimes = value; }
+        }
+        [JsonProperty] private long vipPhotoStamp;
+        [JsonIgnore]
+        public long VipPhotoStamp
+        {
+            get { return vipPhotoStamp; }
+            set { vipPhotoStamp = value; }
         }
     }
 }

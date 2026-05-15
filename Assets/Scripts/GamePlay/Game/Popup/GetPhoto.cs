@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Foundation;
 using Foundation.AudioModule;
 using Foundation.Storage;
 using GamePlay.Component;
 using GamePlay.Storage;
 using GamePlay.Utility;
+using Spine.Unity;
 using UnityEngine;
 using UnityEngine.UI;
 using Event = Foundation.Event;
@@ -18,6 +20,7 @@ namespace GamePlay.Game.Popup
         [UIBinder("Img")] private Transform Img;
         [UIBinder("Download")] private Button download;
         [UIBinder("VipDownload")] private Button vipDownload;
+        [UIBinder("vipSpine")] private SkeletonGraphic vipspine;
         [UIBinder("Claim")] private Button closeBtn;
 
         private string from = "";
@@ -49,6 +52,10 @@ namespace GamePlay.Game.Popup
             vipDownload.onClick.AddListener(VipDownloadPhoto);
             download.gameObject.SetActive(!UserUtility.IsVip);
             vipDownload.gameObject.SetActive(UserUtility.IsVip);
+            if (UserUtility.IsMonthlyVip)
+            {
+                vipspine.ChangeSkin("vip2");
+            }
         }
 
         private async void VipDownloadPhoto()
@@ -57,7 +64,6 @@ namespace GamePlay.Game.Popup
             AudioModule.Instance.ClickAudio();
             
             bool ok = SaveImg();
-            //check download 
             if (!ok)
             {
                 await XResDownloadQueue.TryGetXRes(photoname);
@@ -80,6 +86,8 @@ namespace GamePlay.Game.Popup
             bool ok = false;
             ok = ResTool.SaveCachedMediaToPhone(photoname); 
 
+            string s = ok ? "success"   : "fail";
+            Event.Instance.SendEvent(new ShowTips("Download Photo " + s));
             return ok;
         }
         private void DownloadPhoto()

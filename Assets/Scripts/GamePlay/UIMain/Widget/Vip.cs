@@ -14,7 +14,7 @@ namespace GamePlay.UIMain.Widget
 
         private void OnVIPStateChange(VIPStateChange obj)
         {
-            bool v = StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsPermanent;
+            bool v = StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsLifeVip;
             gameObject.SetActive(!v);
         }
     }

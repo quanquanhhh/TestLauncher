@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pack_Game_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 40eca0a5b7a19f94b981aeb71f0ff6db, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - adc00f10a84abd444bcffb246f532b04: 21300000
+    - 1e994e90a18ec9d4e9906c7c5eeff684: 21300000
+    - fc7d50b009d17b44b8de34ad457e8d56: 21300000
+    - c410cb6417ace85468c4fb59b5e82f31: 21300000
+    - 8388fe5b3636bc3489e0c377cbb7ff6c: 21300000
+    - 8185716b8847ba4488a477fae512d5cb: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: adc00f10a84abd444bcffb246f532b04, type: 3}
+  - {fileID: 21300000, guid: 1e994e90a18ec9d4e9906c7c5eeff684, type: 3}
+  - {fileID: 21300000, guid: fc7d50b009d17b44b8de34ad457e8d56, type: 3}
+  - {fileID: 21300000, guid: c410cb6417ace85468c4fb59b5e82f31, type: 3}
+  - {fileID: 21300000, guid: 8388fe5b3636bc3489e0c377cbb7ff6c, type: 3}
+  - {fileID: 21300000, guid: 8185716b8847ba4488a477fae512d5cb, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - pack30002
+  - pack30006
+  - pack30003
+  - pack30001
+  - pack30005
+  - pack30004
+  m_RenderDataMap: {}
+  m_Tag: pack_Game_asset
+  m_IsVariant: 0

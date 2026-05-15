@@ -43,6 +43,7 @@ namespace GamePlay.UIMain
         [UIBinder("Download")] private Button costDownload;
         [UIBinder("vipSpine")] private SkeletonGraphic vipSpine;
 
+        [UIBinder("amount", "Download")] private TextMeshProUGUI diamondText;
 
         private List<string> names   = new List<string>();
         private int currentIndex;
@@ -86,12 +87,13 @@ namespace GamePlay.UIMain
            {
                DownloadPhoto("vip");
            });
+           diamondText.text = GameConfigSys.baseGame.DownloadCostAmount.ToString();
            vipDownload.gameObject.SetActive(UserUtility.IsVip);
            adDownload.gameObject.SetActive(!UserUtility.IsVip);
            costDownload.gameObject.SetActive(!UserUtility.IsVip);
            PlayBtn.onClick.AddListener(PlayPhoto);
            PauseBtn.onClick.AddListener(PausePhoto);
-           
+ 
            ShowBackGrounBtn();
 
            if (ViewUtility.UISize.x < 1080f)
@@ -99,9 +101,9 @@ namespace GamePlay.UIMain
                var s = ViewUtility.GetEnoughXScale();
                bottomGroup.localScale = Vector3.one * s;
            }
-           if (UserUtility.IsVip)
+           if (UserUtility.IsMonthlyVip)
            {
-               vipSpine.initialSkinName = "vip" + (UserUtility.IsLifeVip ? 1 : 2);
+               vipSpine.initialSkinName = "vip2" ;
                vipSpine.Initialize(true);
            }
 
@@ -229,8 +231,8 @@ namespace GamePlay.UIMain
                 dic["from"] = from;
                 TBAMgr.Instance.SendLogEvent("download", dic);
             }
-                
-            Debug.Log("保存到手机结果: " + ok); 
+            string s = ok ? "success"   : "fail";
+            Event.Instance.SendEvent(new ShowTips("Download Photo " + s));
         }
         private void ChangeLike()
         {

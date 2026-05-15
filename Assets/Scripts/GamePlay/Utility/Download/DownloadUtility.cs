@@ -1,10 +1,13 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Foundation;
 using Foundation.FSM;
 using Foundation.Storage;
 using GameConfig;
+using GamePlay.Activity;
 using GamePlay.Storage;
+using GamePlay.UIMain.Widget;
 using UnityEngine;
 using UnityEngine.U2D;
 using YooAsset;
@@ -16,59 +19,152 @@ namespace GamePlay
     {
         public Dictionary<PhotoType, List<string>> activityTags = new Dictionary<PhotoType, List<string>>();
         public Dictionary<string, bool> downloadState =  new Dictionary<string, bool>(); 
+        public Dictionary<string, float> downloadProgress = new Dictionary<string, float>();
         public override void OnInit()
         {
             base.OnInit();
             Event.Instance.Subscribe<CheckDownloadByLevel>(OnCheckDownloadByLevel);
         }
+ 
+
 
         public void OnCheckLauncherGameAssets(List<string> tags) //for level
         {
             foreach (var tag in tags)
             {
-                
                 downloadState[tag] = true; 
-                PreloadAtlasIfExists(tag);
+            }
+            PreloadAtlas(tags).Forget();
+        }
+
+        private async UniTaskVoid PreloadAtlas(List<string> tags)
+        {
+            await UniTaskMgr.Instance.Yield();
+            foreach (var tag in tags)
+            {
+                try
+                {
+                    await PreloadAtlasIfExists(tag);
+                    await UniTaskMgr.Instance.Yield();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"PreloadAtlas failed tag { tag } error = {e.Message}"); 
+                }
             }
         }
 
         public void OnCheckVipDownload()
         {
-            var tags=   GameConfigSys.GetActivityBundleTag(PhotoType.VIP); 
-            DownloadTags(tags, PhotoType.VIP);
+            var tags=   GameConfigSys.GetActivityBundleTag(PhotoType.VIP);  
+            DownloadTagsAsync(tags, PhotoType.VIP).Forget();
         }
+
+        public void CheckChallengeDownload(string tag)
+        {
+            if (string.IsNullOrEmpty(tag))
+            {
+                return;
+            }
+            List<string> tags = new() { };
+            tags.Add(tag); 
+            DownloadTagsAsync(tags, PhotoType.DailyChallenge).Forget();
+        }
+
+        public void NeedDownLoad(string tag, PhotoType ptype)
+        {
+            
+            List<string> tags = new List<string>(); 
+            tags.Add(tag); 
+            DownloadTagsAsync(tags, ptype).Forget();
+        }
+
         public void OnCheckActivityDownLoad()
         {
             int level = StorageManager.Instance.GetStorage<BaseInfo>().Level;
-            foreach (var activityPhoto in GameConfigSys.activityPhotos)
+            foreach (var activityType in activityDownloadOrder)
             {
-                if (GameConfigSys.activityOpenLevel[activityPhoto.Key] - 2 > level)
+                if (!GameConfigSys.activityPhotos.ContainsKey(activityType))
+                {
+                    continue;
+                }
+                // var activityPhoto = [activityType];
+                if (GameConfigSys.activityOpenLevel[activityType] - 2 > level)
                 {
                     continue;
                 }
 
                 List<string> tags = new List<string>();
-                var a=   GameConfigSys.GetActivityBundleTag(activityPhoto.Key);
-                foreach (var tag in a)
+
+                switch (activityType)
                 {
-                    if (tags.Contains(tag))
-                    {
-                        continue;
-                    }
-                    tags.Add(tag);
+                    case  PhotoType.LimitedGift:
+                        break;
+                    case PhotoType.DailyChallenge:
+                        CheckChallengeDownload(DailyChallengeEntrance.GetDownloadTag());
+                        break;
+                    default:
+                        var a=   GameConfigSys.GetActivityBundleTag(activityType);
+                        foreach (var tag in a)
+                        {
+                            if (tags.Contains(tag))
+                            {
+                                continue;
+                            }
+                            tags.Add(tag);
+                        }
+                        break;
                 }
-                
-                DownloadTags(tags, activityPhoto.Key);
+
+                if (tags.Count > 0 )
+                {
+                    DownloadTagsAsync(tags, activityType).Forget();
+                    
+                }
             }
         }
+
+        private List<PhotoType> activityDownloadOrder = new List<PhotoType>()
+        {
+            PhotoType.Sign,
+            PhotoType.LimitedGift,
+            PhotoType.DailyChallenge,
+            PhotoType.Pass,
+            PhotoType.LuckyWheel,
+            PhotoType.Shop,
+            PhotoType.VIP,
+            PhotoType.BeautyDraft,
+            PhotoType.SecretGift,
+            PhotoType.DraftPackage,
+        };
+
         private void OnCheckDownloadByLevel(CheckDownloadByLevel obj)
         {
             OnCheckActivityDownLoad();
         }
-
-        public async void DownloadTags(List<string> tags, PhotoType photoType)
+        public bool CheckPackageState()
         {
-            if (tags == null || tags.Count == 0)
+            if (GlobalSetting.RuntimeConfig.PlayMode == EPlayMode.EditorSimulateMode ||
+                GlobalSetting.RuntimeConfig.PlayMode == EPlayMode.OfflinePlayMode ||
+                Application.internetReachability == NetworkReachability.NotReachable  )
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        public float GetDownloadProgress(string tag)
+        {
+            if (downloadProgress.TryGetValue(tag, out float progress))
+            {
+                return progress;
+            }
+            return 0;
+        }
+        public async UniTaskVoid DownloadTagsAsync(List<string> tags, PhotoType photoType, bool priority = false)
+        {
+            if (tags == null || tags.Count == 0 )
             {
                 return;
             }
@@ -76,30 +172,56 @@ namespace GamePlay
             if (!activityTags.ContainsKey(photoType))
             {
                 activityTags.Add(photoType, new List<string>());
-            }
+            } 
             foreach (var tag in tags)
             {
+                if (string.IsNullOrEmpty(tag))
+                    continue; 
+                if (downloadState.TryGetValue(tag, out bool isDownloaded) && isDownloaded)
+                    continue;
                 downloadState[tag] = false;
-                var downloader = ResourceModule.Instance.CreateDownloader(tag);
-                if (downloader.TotalDownloadCount != 0)
+                downloadProgress[tag] = 0;
+                BundleDownloader.Instance.Download(tag,priority, async () =>
                 {
-                    var download = new DownloadItem();
-                    download.BeginDownload(downloader, () =>
-                    {
-                        downloadState[tag] = true;
-                        activityTags[photoType].Add(tag);
-                        PreloadAtlasIfExists(tag).Forget();
-                    }).Forget(); 
-                }
-                else
+                    OnActivityTagDownloadSuccess(tag, photoType).Forget();
+                }, (e) =>
                 {
-                    downloadState[tag] = true; 
-                    activityTags[photoType].Add(tag);
-                    await PreloadAtlasIfExists(tag);
-                }
+                    downloadProgress[tag] = e.Progress;
+                });
+                await UniTaskMgr.Instance.Yield();
             } 
         }
-         
+        private async UniTaskVoid OnActivityTagDownloadSuccess(string tag, PhotoType photoType)
+        {
+            try
+            {
+                await PreloadAtlasIfExists(tag);
+                downloadState[tag] = true;
+
+                if (!activityTags.ContainsKey(photoType))
+                    activityTags.Add(photoType, new List<string>());
+
+                if (!activityTags[photoType].Contains(tag))
+                    activityTags[photoType].Add(tag);
+
+
+                CheckActivityOpen(photoType, tag);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"OnActivityTagDownloadSuccess failed. tag={tag}, error={e}");
+            }
+        }
+        
+        private void CheckActivityOpen(PhotoType photoType, string bundle)
+        {
+            Event.Instance.SendEvent(new DownloadBundleFinish((int)photoType, bundle)); 
+        }
+
+        public bool CheckDownLoadState(string tag)
+        {
+            return downloadState.ContainsKey(tag) && downloadState[tag];
+        }
        
         public async UniTask PreloadAtlasIfExists(string atlasLocation)
         {
@@ -125,8 +247,7 @@ namespace GamePlay
                 if (atlas != null)
                 {
                     // _atlasHandles[atlasLocation] = handle;
-                    AssetLoad.Instance.PreLoadAtlas(atlasLocation);
-                    Debug.Log($"[AtlasPreload] preload success : {atlasLocation}");
+                    AssetLoad.Instance.PreLoadAtlas(atlasLocation); 
                 }
                 else
                 {

@@ -51,69 +51,9 @@ namespace GameConfig
         public int GameWinMul { get; set; }
 
         /// <summary>
-        /// 签到
+        /// 永久vip翻倍
         /// </summary>
-        public int SignIn { get; set; }
-
-        /// <summary>
-        /// 商场礼包
-        /// </summary>
-        public int MallGift { get; set; }
-
-        /// <summary>
-        /// 礼包1
-        /// </summary>
-        public int GiftPack { get; set; }
-
-        /// <summary>
-        /// 选秀
-        /// </summary>
-        public int SuperiseShowPack { get; set; }
-
-        /// <summary>
-        /// VIP
-        /// </summary>
-        public int VIP { get; set; }
-
-        /// <summary>
-        /// 通行证
-        /// </summary>
-        public int Adventure { get; set; }
-
-        /// <summary>
-        /// 秘密合集
-        /// </summary>
-        public int SecretAlbums { get; set; }
-
-        /// <summary>
-        /// 转转盘
-        /// </summary>
-        public int BonusWheel { get; set; }
-
-        /// <summary>
-        /// 选秀
-        /// </summary>
-        public int BeautyDraft { get; set; }
-
-        /// <summary>
-        /// 每日挑战
-        /// </summary>
-        public int Dailychallenge { get; set; }
-
-        /// <summary>
-        /// VIP
-        /// </summary>
-        public int PermanentVIP { get; set; }
-
-        /// <summary>
-        /// 大礼包
-        /// </summary>
-        public int Draftpackage { get; set; }
-
-        /// <summary>
-        /// 通行证2
-        /// </summary>
-        public int BeautyEncounters { get; set; }
+        public int LiftVipMul { get; set; }
 
         /// <summary>
         /// 选择第2个关卡图花费的金币
@@ -121,8 +61,13 @@ namespace GameConfig
         public int LevelChooseCost { get; set; }
 
         /// <summary>
-        /// 选择第3个关卡图花费的金币
+        /// 购买永久vip获得钻石
         /// </summary>
-        public int LevelChooseHighCost { get; set; }
+        public int LifeVipDiamond { get; set; }
+
+        /// <summary>
+        /// 购买月vip获得钻石
+        /// </summary>
+        public int MonthlyVipDiamond { get; set; }
     }
 }

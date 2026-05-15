@@ -145,12 +145,9 @@ namespace GamePlay.Game
             media.Init();
             currentPhotoName = photoName;
             bool isvideo =  currentPhotoName.ToLower().Contains("mp4");
-            if (isvideo)
-            {
-                blur.gameObject.SetActive(true);
-                VideoTag.gameObject.SetActive(true);
-                
-            }
+            
+            blur.gameObject.SetActive(isvideo);
+            VideoTag.gameObject.SetActive(isvideo);
             currentPhotoName = GUtility.GetPhotoName(currentPhotoName);
             
             CheckFromBeauty(); 

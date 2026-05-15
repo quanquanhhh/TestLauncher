@@ -21,6 +21,11 @@ namespace GameConfig
         public string name { get; set; }
 
         /// <summary>
+        /// 顺序
+        /// </summary>
+        public int order { get; set; }
+
+        /// <summary>
         /// 购买方式 0 iap 1  金币 2 钻石 3 广告
         /// </summary>
         public int buyType { get; set; }
@@ -59,5 +64,10 @@ namespace GameConfig
         /// 是否强引导
         /// </summary>
         public bool HasGuide { get; set; }
+
+        /// <summary>
+        /// ShowLevel
+        /// </summary>
+        public int ShowLevel { get; set; }
     }
 }

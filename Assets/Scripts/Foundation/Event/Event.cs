@@ -35,11 +35,11 @@ namespace Foundation
         {
             if (handler == null)
             {
-                Debug.Log(" [ Subscribe ] " + typeof(T).Name + " handler null " );
+                // Debug.Log(" [ Subscribe ] " + typeof(T).Name + " handler null " );
                 return null;
             }
 
-            Debug.Log(" [ Subscribe ] " + typeof(T).Name + " | " + handler.Method.Name);
+            // Debug.Log(" [ Subscribe ] " + typeof(T).Name + " | " + handler.Method.Name);
             Type key = typeof(T);
             List<Delegate> handlers;
             if (!_eventTable.TryGetValue(key, out handlers))

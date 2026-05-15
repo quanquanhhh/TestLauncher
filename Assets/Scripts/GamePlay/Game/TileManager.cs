@@ -197,8 +197,10 @@ namespace GamePlay.Game
                 info.Level = info.CurrentLevel.Level;
                 photoitem.State = (int)PhotoState.Unlock;
                 photoitem.index = info.Level;
-                photoitem.time = DateTime.Now.Year+"." + DateTime.Now.Month + "."+ DateTime.Now.Day ;
+                photoitem.time = DateTime.Now.Year+"." + DateTime.Now.Month + "."+ DateTime.Now.Day ; 
                 GameWin = true;
+                
+                StorageManager.Instance.GetStorage<PhotoInfo>().LevelRed = true;
                 Dictionary<int, int> rewardList = GetReward();
                 if (rewardList != null && rewardList.Count > 0)
                 {
@@ -267,6 +269,7 @@ namespace GamePlay.Game
                 foreach (var photoname in beauty.photoNames)
                 {
                     GUtility.CheckPhotoState(photoname, (int)PhotoType.BeautyDraft, false, PhotoState.Unlock);
+                    StorageManager.Instance.GetStorage<PhotoInfo>().AlbumRed = true;
                 }
             }
             else
@@ -322,6 +325,7 @@ namespace GamePlay.Game
         public void CheckSelectPic()
         {
             var info = StorageManager.Instance.GetStorage<BaseInfo>();
+            
             if (info.CurrentLevel.LevelShowSelectPic.Count == 0)
             {
                 for (int i = 0; i < 3; i++)
@@ -361,7 +365,7 @@ namespace GamePlay.Game
             deal.LevelShowSelectPic.Clear();
             CheckSelectPic();
             var res = GetLevelPicTags();
-            DownloadUtility.Instance.DownloadTags(res, PhotoType.Level1);
+            DownloadUtility.Instance.DownloadTagsAsync(res, PhotoType.Level1, true).Forget();
         }
 
         public void LevelFail()

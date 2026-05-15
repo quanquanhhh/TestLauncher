@@ -16,8 +16,39 @@ namespace GamePlay.Storage
     public class PhotoInfo : StorageBase
     {
         [JsonProperty] private Dictionary<string, PhotoItem> photoState = new();
+
         [JsonIgnore]
-        public Dictionary<string, PhotoItem> PhotoState => photoState;
+        public Dictionary<string, PhotoItem> PhotoState
+        {
+            get { return photoState; }
+            set
+            {
+                photoState = value; 
+                StorageManager.Instance.ChangeTimes++;
+            }
+        }
+
+        [JsonProperty] private bool levelRed = false;
+        [JsonIgnore]
+        public bool LevelRed
+        {
+            get { return levelRed; }
+            set
+            {
+                levelRed = value;
+            }
+        }
+        
+        [JsonProperty] private bool albumRed = false;
+        [JsonIgnore]
+        public bool AlbumRed
+        {
+            get { return albumRed; }
+            set
+            {
+                albumRed = value;
+            }
+        }
 
         [JsonProperty] private int likeCount = 0;
         [JsonIgnore]
@@ -73,6 +104,7 @@ namespace GamePlay.Storage
             set
             {
                 state = value;
+                StorageManager.Instance.ChangeTimes++;
             }
         } 
         public int from;

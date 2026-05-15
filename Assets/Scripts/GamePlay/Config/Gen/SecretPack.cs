@@ -16,7 +16,7 @@ namespace GameConfig
         public int id { get; set; }
 
         /// <summary>
-        /// 存储名字
+        /// 程序用，顺序往下写就行
         /// </summary>
         public string name { get; set; }
 

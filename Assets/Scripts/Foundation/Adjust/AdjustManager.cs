@@ -77,10 +77,10 @@ namespace Foundation
             }
             AdjustBack = true;
         }
-        public void LogAdjustRevenue(string sKey, double amount, string currency)
+        public void LogAdjustRevenue(string sKey, double amount )
         {
             AdjustEvent adjustEvent = new AdjustEvent(sKey);
-            adjustEvent.SetRevenue(amount, currency);
+            adjustEvent.SetRevenue(amount,"USD");
             Adjust.TrackEvent(adjustEvent);
         }
         public void LogAdjustRevenue(MaxSdkBase.AdInfo adInfo, string currency)

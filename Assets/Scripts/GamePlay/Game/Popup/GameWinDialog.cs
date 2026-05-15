@@ -55,7 +55,10 @@ namespace GamePlay.Game.Popup
             {
                 itemId = (int)ItemType.Coin;
                 coinAmount = GameConfigSys.baseGame.GameWinCoin;
-                
+                if (UserUtility.IsLifeVip)
+                {
+                    coinAmount *= GameConfigSys.baseGame.LiftVipMul;
+                }
             }
             
             adcoinAmount = mul * coinAmount;

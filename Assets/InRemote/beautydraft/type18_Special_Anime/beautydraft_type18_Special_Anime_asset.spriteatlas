@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: beautydraft_type18_Special_Anime_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 0d6a0da31f729f943bfda06f660777fd, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - c52847c0ab57a7a4583ab01806a94433: 21300000
+    - ea4bf7277667f364eae98df6a8d0f589: 21300000
+    - 89c7a57c4be25ab4cb453efd454dbfa8: 21300000
+    - befe479c54995a643a65a048da4d8aad: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: c52847c0ab57a7a4583ab01806a94433, type: 3}
+  - {fileID: 21300000, guid: ea4bf7277667f364eae98df6a8d0f589, type: 3}
+  - {fileID: 21300000, guid: 89c7a57c4be25ab4cb453efd454dbfa8, type: 3}
+  - {fileID: 21300000, guid: befe479c54995a643a65a048da4d8aad, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - 18_Special_Anime10002
+  - 18_Special_Anime10004
+  - 18_Special_Anime10003
+  - 18_Special_Anime10001
+  m_RenderDataMap: {}
+  m_Tag: beautydraft_type18_Special_Anime_asset
+  m_IsVariant: 0

@@ -1,0 +1,27 @@
+
+spine_vip2.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+light4
+  rotate: true
+  xy: 2, 402
+  size: 106, 175
+  orig: 111, 181
+  offset: 3, 4
+  index: -1
+vip1
+  rotate: false
+  xy: 179, 355
+  size: 166, 153
+  orig: 176, 170
+  offset: 10, 10
+  index: -1
+vip11
+  rotate: false
+  xy: 347, 348
+  size: 161, 160
+  orig: 176, 170
+  offset: 7, 5
+  index: -1

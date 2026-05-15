@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Foundation;
 using Foundation.Storage;
 using GamePlay.Component;
@@ -17,6 +18,52 @@ namespace GamePlay.UIMain
         private int startIndex = 0;
         UICoverFlow2 flow;
         List<string> names = new List<string>();
+        Dictionary<int, UguiMediaSource> medias = new ();
+        private void CreateCell()
+        {
+            flow.OnBindItem = (item, data, index) =>
+            {
+                string name = (string)data;
+
+                var p1 = item.Find("p1");
+                bool has = p1.GetComponent<UguiMediaSource>() != null;
+                
+                var media = p1.TryGetOrAddComponent<UguiMediaSource>();
+                media.Init();
+                bool isVideo = name.ToLower().Contains(".mp4");
+                string sourceName = GUtility.GetPhotoName(name);
+                media.SetSource(sourceName, isVideo, true).Forget();
+                if (has)
+                {
+                    // p1.GetComponent<UguiMediaSource>().StopVideo();
+                }
+                if (!medias.ContainsKey(index))
+                {
+                    medias.Add(index, media);
+                } 
+            };
+            flow.OnMoveUpdate = (data, index) =>
+            {
+                string name = (string)data;
+                if (UIModule.Instance.Get<ShowPhoto>() != null)
+                {
+                    UIModule.Instance.Get<ShowPhoto>().UpdatePhotoIndex(index,name); 
+                }
+                 
+                bool isVideo = name.ToLower().Contains(".mp4");
+                string sourceName = GUtility.GetPhotoName(name);
+                medias[index].SetSource(sourceName, isVideo).Forget();
+                
+            };
+            flow.SideScale = 1.0f;
+            flow.SideYOffset = 0f;
+            flow.SideAlpha = 1.0f;
+            flow.SetContain(1, 2);
+            flow.SetLoop(true); 
+            flow.SetData(names, PhotoModel, index:startIndex); 
+            // flow.JumpTo(startIndex, true);   
+        }
+
         public override void OnCreate()
         {
             base.OnCreate();
@@ -30,38 +77,6 @@ namespace GamePlay.UIMain
             PhotoModel.Find("p1").GetComponent<RectTransform>().sizeDelta =  rectTransform.rect.size;
             CreateCell();
 
-        }
- 
-        private void CreateCell()
-        {
-            flow.OnBindItem = (item, data, index) =>
-            {
-                string name = (string)data;
-                bool isVideo = name.ToLower().Contains("mp4");
-
-                var p1 = item.Find("p1");
-                var media = p1.TryGetOrAddComponent<UguiMediaSource>();
-                media.Init();
-
-                string sourceName = GUtility.GetPhotoName(name);
-                media.SetSource(sourceName, isVideo);
-            };
-            flow.OnMoveUpdate = (data, index) =>
-            {
-                string name = (string)data;
-                if (UIModule.Instance.Get<ShowPhoto>() != null)
-                {
-                    UIModule.Instance.Get<ShowPhoto>().UpdatePhotoIndex(index,name); 
-                } 
-            };
-            flow.SideScale = 1.0f;
-            flow.SideYOffset = 0f;
-            flow.SideAlpha = 1.0f; 
-            flow.SetData(names, PhotoModel); 
-            flow.SetLoop(true);
-            // flow.SetLoop(true);
-            // flow.SetAutoScroll(true); 
-            flow.JumpTo(startIndex, true);   
         }
 
         private bool isplay = false;

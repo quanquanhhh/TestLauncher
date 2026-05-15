@@ -251,7 +251,8 @@ public class CheckBundleWindow : EditorWindow
                 }
             }
         }
-
+        int removedNoneCollectorGroups = RemoveGroupsWhoseCollectorsAreAllNone(package);
+        removed += removedNoneCollectorGroups;
         package.FixConfigError();
         setting.FixAllPackageConfigError();
 
@@ -274,7 +275,78 @@ public class CheckBundleWindow : EditorWindow
 
         return true;
     }
+private static int RemoveGroupsWhoseCollectorsAreAllNone(AssetBundleCollectorPackage package)
+    {
+        if (package == null || package.Groups == null)
+            return 0;
 
+        int removed = 0;
+
+        for (int i = package.Groups.Count - 1; i >= 0; i--)
+        {
+            AssetBundleCollectorGroup group = package.Groups[i];
+
+            if (IsGroupCollectorsAllNone(group))
+            {
+                string groupName = group != null ? group.GroupName : "<null>";
+                package.Groups.RemoveAt(i);
+                removed++;
+
+                Debug.LogWarning($"[CheckBundle] Remove group because all collectors are None: {groupName}");
+            }
+        }
+
+        return removed;
+    }
+
+    private static bool IsGroupCollectorsAllNone(AssetBundleCollectorGroup group)
+    {
+        if (group == null)
+            return true;
+
+        if (group.Collectors == null || group.Collectors.Count == 0)
+            return true;
+
+        foreach (AssetBundleCollector collector in group.Collectors)
+        {
+            if (!IsCollectorNoneOrInvalid(collector))
+                return false;
+        }
+
+        return true;
+    }
+
+    private static bool IsCollectorNoneOrInvalid(AssetBundleCollector collector)
+    {
+        if (collector == null)
+            return true;
+
+        string collectPath = NormalizePath(collector.CollectPath);
+        string collectorGuid = collector.CollectorGUID;
+
+        // 有些旧数据可能会直接存成 None
+        if (string.Equals(collectPath, "None", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        // 如果 path 空，但 guid 还在，尝试从 guid 找回 path
+        if (string.IsNullOrEmpty(collectPath) && !string.IsNullOrEmpty(collectorGuid))
+            collectPath = NormalizePath(AssetDatabase.GUIDToAssetPath(collectorGuid));
+
+        // 如果 path 和 guid 都拿不到，基本就是 None
+        if (string.IsNullOrEmpty(collectPath))
+            return true;
+
+        // 路径存在就认为这个 collector 有效
+        if (AssetDatabase.IsValidFolder(collectPath))
+            return false;
+
+        UnityEngine.Object obj = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(collectPath);
+        if (obj != null)
+            return false;
+
+        // path 指向的资源不存在，视为 None / 无效
+        return true;
+    }
     private void ProcessAtlases()
     {
         if (!ValidateRootFolder())

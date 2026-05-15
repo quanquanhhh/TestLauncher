@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: beautydraft_type16_BlowJob2_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: de5e978e58b8e824db4f04cc6c3339d8, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - dbe659a28249c1e43aa23e3be8161bf3: 21300000
+    - 71ee6b27fe4ca8049b5e069075f0f840: 21300000
+    - ca772f5892ee68b46a5ca92f09acadca: 21300000
+    - ff1a8dd9ba9195c47b9dac635676a9e6: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: dbe659a28249c1e43aa23e3be8161bf3, type: 3}
+  - {fileID: 21300000, guid: 71ee6b27fe4ca8049b5e069075f0f840, type: 3}
+  - {fileID: 21300000, guid: ca772f5892ee68b46a5ca92f09acadca, type: 3}
+  - {fileID: 21300000, guid: ff1a8dd9ba9195c47b9dac635676a9e6, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - 16_BlowJob210003
+  - 16_BlowJob210001
+  - 16_BlowJob210002
+  - 16_BlowJob210004
+  m_RenderDataMap: {}
+  m_Tag: beautydraft_type16_BlowJob2_asset
+  m_IsVariant: 0

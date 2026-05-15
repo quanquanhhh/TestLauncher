@@ -1141,11 +1141,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  skeletonDataAsset: {fileID: 11400000, guid: b2c26365743e84c48841070af831a42a, type: 2}
-  initialSkinName: 
+  skeletonDataAsset: {fileID: 11400000, guid: 01693100c15163e42ab26fee14eb3541, type: 2}
+  initialSkinName: vip2
   initialFlipX: 0
   initialFlipY: 0
-  startingAnimation: loop
+  startingAnimation: animation
   startingLoop: 1
   timeScale: 1
   freeze: 0
@@ -1232,11 +1232,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  skeletonDataAsset: {fileID: 11400000, guid: bec9a79a162cc834ba6d28a39edfe79d, type: 2}
-  initialSkinName: 
+  skeletonDataAsset: {fileID: 11400000, guid: 01693100c15163e42ab26fee14eb3541, type: 2}
+  initialSkinName: vip1
   initialFlipX: 0
   initialFlipY: 0
-  startingAnimation: loop
+  startingAnimation: animation
   startingLoop: 1
   timeScale: 1
   freeze: 0
@@ -1957,7 +1957,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.35
+  m_fontSize: 32.3
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3144,11 +3144,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  skeletonDataAsset: {fileID: 11400000, guid: bec9a79a162cc834ba6d28a39edfe79d, type: 2}
-  initialSkinName: 
+  skeletonDataAsset: {fileID: 11400000, guid: 01693100c15163e42ab26fee14eb3541, type: 2}
+  initialSkinName: vip1
   initialFlipX: 0
   initialFlipY: 0
-  startingAnimation: loop
+  startingAnimation: animation
   startingLoop: 1
   timeScale: 1
   freeze: 0
@@ -3227,7 +3227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85b887af7e6c3f45a2e2d2920d641bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 2100000, guid: b66cf7a186d13054989b33a5c90044e4, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -3235,11 +3235,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  skeletonDataAsset: {fileID: 11400000, guid: b2c26365743e84c48841070af831a42a, type: 2}
-  initialSkinName: 
+  skeletonDataAsset: {fileID: 11400000, guid: 01693100c15163e42ab26fee14eb3541, type: 2}
+  initialSkinName: vip2
   initialFlipX: 0
   initialFlipY: 0
-  startingAnimation: loop
+  startingAnimation: animation
   startingLoop: 1
   timeScale: 1
   freeze: 0
@@ -3353,7 +3353,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.35
+  m_fontSize: 32.3
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3741,11 +3741,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  skeletonDataAsset: {fileID: 11400000, guid: b2c26365743e84c48841070af831a42a, type: 2}
-  initialSkinName: 
+  skeletonDataAsset: {fileID: 11400000, guid: 01693100c15163e42ab26fee14eb3541, type: 2}
+  initialSkinName: vip2
   initialFlipX: 0
   initialFlipY: 0
-  startingAnimation: loop
+  startingAnimation: animation
   startingLoop: 1
   timeScale: 1
   freeze: 0
@@ -3832,11 +3832,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  skeletonDataAsset: {fileID: 11400000, guid: bec9a79a162cc834ba6d28a39edfe79d, type: 2}
-  initialSkinName: 
+  skeletonDataAsset: {fileID: 11400000, guid: 01693100c15163e42ab26fee14eb3541, type: 2}
+  initialSkinName: vip1
   initialFlipX: 0
   initialFlipY: 0
-  startingAnimation: loop
+  startingAnimation: animation
   startingLoop: 1
   timeScale: 1
   freeze: 0
@@ -4300,7 +4300,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.35
+  m_fontSize: 32.3
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: A8_2_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: ad039ba9c26d6144c9d974c579fbb106, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 64c76751fb705a24a8316af0f2657e70: 21300000
+    - 8b914d9131291d041ba05f574fdda7c0: 21300000
+    - 9773b2e1222e18c4f9d13316073b1244: 21300000
+    - 378f0dca2c184d944b0ffb1d5e60d054: 21300000
+    - b0c5b66b89d605647a885407cc7d876d: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 64c76751fb705a24a8316af0f2657e70, type: 3}
+  - {fileID: 21300000, guid: 8b914d9131291d041ba05f574fdda7c0, type: 3}
+  - {fileID: 21300000, guid: 9773b2e1222e18c4f9d13316073b1244, type: 3}
+  - {fileID: 21300000, guid: 378f0dca2c184d944b0ffb1d5e60d054, type: 3}
+  - {fileID: 21300000, guid: b0c5b66b89d605647a885407cc7d876d, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - A100190
+  - A100189
+  - A100188
+  - A100192
+  - A100191
+  m_RenderDataMap: {}
+  m_Tag: A8_2_asset
+  m_IsVariant: 0

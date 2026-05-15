@@ -29,5 +29,10 @@ namespace GameConfig
         /// HasGuide
         /// </summary>
         public bool HasGuide { get; set; }
+
+        /// <summary>
+        /// ShowLevel
+        /// </summary>
+        public int ShowLevel { get; set; }
     }
 }

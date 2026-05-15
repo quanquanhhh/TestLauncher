@@ -29,27 +29,21 @@ namespace GamePlay
     }
 
     public static class GlobalSetting
-    {
-        
+    { 
         public static string ResourceVersion = "v1";
-        public static string Group = "A";
-
+        public static string Group = "Test"; //test 内部用 user 线上用
         public static string HostUrl = "https://tile.desiregirls.net/";
-        public static string PhotoUrl = "https://tile.desiregirls.net/APhoto";
-        // public static string MainHostServer = "https://tile.desiregirls.net/Test";
-        // public static string FallbackHostServer = "https://tile.desiregirls.net/Test";
         
         private static YooAssetRuntimeConfig _runtimeConfig = new YooAssetRuntimeConfig();
 
         public static YooAssetRuntimeConfig RuntimeConfig => _runtimeConfig;
         public static string PackageName => _runtimeConfig.PackageName;
 
-        // public static string ResourceVersion
-        // {
-        //     get => GlobalSetting.ResourceVersion;
-        //     set => GlobalSetting.ResourceVersion = value;
-        // }
 
+        public static string GetPhotoUrl()
+        {
+            return $"{HostUrl}{UserUtility.UserType}Photo";
+        }
         public static void Configure(YooAssetRuntimeConfig runtimeConfig)
         {
             if (runtimeConfig == null)

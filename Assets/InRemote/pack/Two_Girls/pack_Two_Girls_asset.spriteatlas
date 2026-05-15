@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pack_Two_Girls_asset
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: f39c438f21cd6f14a9a4cefc8c7d7635, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 2915074079d529242b9d6f0d483966a0: 21300000
+    - 419079846441e6349a0dfbf044d3ddc0: 21300000
+    - d4ea79b4e6d76de48b2a5516831ae253: 21300000
+    - 161d75f46eda94644b0763c0dc5af994: 21300000
+    - d722c28727b2cd24fa561ba590136859: 21300000
+    - 60d5736bfa92d4c418f98d3ce5cb2831: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 2915074079d529242b9d6f0d483966a0, type: 3}
+  - {fileID: 21300000, guid: 419079846441e6349a0dfbf044d3ddc0, type: 3}
+  - {fileID: 21300000, guid: d4ea79b4e6d76de48b2a5516831ae253, type: 3}
+  - {fileID: 21300000, guid: 161d75f46eda94644b0763c0dc5af994, type: 3}
+  - {fileID: 21300000, guid: d722c28727b2cd24fa561ba590136859, type: 3}
+  - {fileID: 21300000, guid: 60d5736bfa92d4c418f98d3ce5cb2831, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - pack60003
+  - pack60004
+  - pack60006
+  - pack60005
+  - pack60002
+  - pack60001
+  m_RenderDataMap: {}
+  m_Tag: pack_Two_Girls_asset
+  m_IsVariant: 0

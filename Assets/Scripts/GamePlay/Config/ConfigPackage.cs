@@ -1,11 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Foundation;
+using System.Collections.Generic; 
 using Foundation.Storage;
 using GamePlay;
 using GamePlay.Storage;
-using Unity.VisualScripting;
+using GamePlay.UIMain.Widget;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -40,6 +38,7 @@ namespace GameConfig
         public List<VIP> VIP;
         public Sign Sign;
         public AdConfig AdConfig;
+        public List<LevelPhoto> LevelPhoto;
         
         public LimitPack LimitPack;
         public Wheel Wheel;
@@ -65,7 +64,8 @@ namespace GameConfig
         public static List<VIP> vips;
         public static List<Pass> pass;
         public static List<Daily> daily;
-        public static AdConfig AdConfig;
+        public static AdConfig adConfig;
+        public static List<LevelPhoto> levelPhoto;
         /// <summary>
         /// photo相关
         /// </summary>
@@ -98,7 +98,8 @@ namespace GameConfig
             pass = config.Pass;
             sign = config.Sign;
             daily = config.Daily;
-            AdConfig = config.AdConfig;
+            adConfig = config.AdConfig;
+            levelPhoto = config.LevelPhoto;
             SetGuide(); 
             
             DealLevelDifficultConfig();
@@ -145,29 +146,7 @@ namespace GameConfig
         public static Item GetItemConfig(int itemId)
         {
             return item.Find(x=>x.id == itemId);
-        }
- 
-        // public static void DealPhotos(List<Photo> config)
-        // {
-        //     foreach (var photo in config)
-        //     {
-        //         if (!VaildPhoto(photo.name))
-        //         {
-        //             continue;
-        //         }
-        //         allPhoto.Add(photo);
-        //
-        //         switch ((PhotoType)photo.sourceFrom)
-        //         {
-        //             case PhotoType.Level1: NormalPhotos.Add(photo); break;
-        //             case PhotoType.Level2: AdPhotos.Add(photo); break;
-        //             case PhotoType.LuckyWheel: LuckyWheelPhotos.Add(photo); break;
-        //             case PhotoType.Shop: ShopPhotos.Add(photo); break;
-        //         } 
-        //         
-        //     }
-        // }
-        
+        } 
 
         #region luckywheel
 
@@ -307,36 +286,43 @@ namespace GameConfig
         {
             var storage = StorageManager.Instance.GetStorage<ActivityInfo>().BeautyInfo;
             var name = activityPhotos[PhotoType.BeautyDraft];
-            if (storage.BeautyItemPhotos.Count > 0 && (name.Count / 4) == storage.BeautyItemPhotos.Count)
-            {
-                return;
-            }
             for (int index = 0; index < _config.Beauty.Count; index++)
             {
-                var binfo =  _config.Beauty[index];
-
-                if (storage.BeautyItemPhotos.ContainsKey(binfo.id.ToString()))
+                var activityInfo = _config.Beauty[index];
+                List<string> tName = new();
+                if (storage.BeautyItemPhotos.ContainsKey(activityInfo.id.ToString()))
                 {
                     continue;
                 }
-                var item = new BeautyItemPhotos();
-                item.name = binfo.name;
-                int start = index * 4;
-                for (int j = 0; j < 4; j++)
+
+                
+                foreach (var n in name)
                 {
-                    if (name.Count <= start + j)
+                    var checkName = GUtility.GetPhotoName(n);
+                    string numStr = photos[checkName].other.Replace("type", "").Split('_')[0];
+                    if (numStr == activityInfo.id.ToString())
                     {
-                        storage.IsInit = true;
-                        storage.ShowOrder = storage.BeautyItemPhotos.Keys.ToList();
-                        return;
+                        tName.Add(n);
                     }
-                    item.photoNames.Add(name[start + j]);
+                    if (tName.Count == 4)
+                    {
+                        break;
+                    }
                 }
+                foreach (var r in tName)
+                {
+                    name.Remove(r);
+                }
+                var item = new BeautyItemPhotos();
+                item.name = activityInfo.name;
+                item.photoNames = tName;
                 item.finishedCount = 0;
-                storage.BeautyItemPhotos.Add(binfo.id.ToString(),item); 
+                storage.BeautyItemPhotos.Add(activityInfo.id.ToString(),item);
+                if (name.Count == 0)
+                {
+                    break;
+                }
             }
-            storage.IsInit = true;
-            storage.ShowOrder = storage.BeautyItemPhotos.Keys.ToList();
         }
 
         #endregion
@@ -368,11 +354,37 @@ namespace GameConfig
 
             return names;
         }
-        
 
-        public static List<string> GetSecretGiftPhotos(string tag)
+        private static Dictionary<string, List<string>> secretGroupInfo = new();
+
+        public static List<string> GetSecretGiftPhotos(string name)
         {
-            return activityPhotos[PhotoType.SecretGift].FindAll(x => GetPhotoByName(x).other == tag);
+            if (secretGroupInfo.Count  > 0)
+            {
+                return secretGroupInfo[name];
+            }
+            GetSecretGiftPhotos();
+            return secretGroupInfo[name];
+        }
+        public static Dictionary<string, List<string>> GetSecretGiftPhotos()
+        {
+            if (secretGroupInfo.Count > 0)
+            {
+                return secretGroupInfo;
+            }
+            Dictionary<string, List<string>> rsecret = new Dictionary<string, List<string>>();
+            foreach (var name in activityPhotos[PhotoType.SecretGift])
+            {
+                var t = GetPhotoByName(name).other;
+                if (!rsecret.ContainsKey(t))
+                {
+                    rsecret.Add(t, new List<string>());
+                }
+                rsecret[t].Add(name);
+            }
+
+            secretGroupInfo = rsecret;
+            return rsecret; 
         }
 
         #endregion
@@ -393,9 +405,55 @@ namespace GameConfig
         }
         #endregion
 
-        public static void PreLoadActivityConfig()
+        private static List<PhotoType> preloadedInfo = new();
+        public static void CheckActivityPreLoad(int level)
         {
-            DealBeautyInfo();
+            foreach (var activity in activityOpenLevel)
+            {
+                if (activity.Value <= level + 1 && !preloadedInfo.Contains(activity.Key))
+                {
+                    switch (activity.Key)
+                    {
+                        case PhotoType.LimitedGift:
+                            PreLoadLimitedActivityConfig();
+                            preloadedInfo.Add(activity.Key);
+                            break;
+                        case PhotoType.BeautyDraft:
+                            DealBeautyInfo();
+                            preloadedInfo.Add(activity.Key);
+                            break;
+                    }
+                }
+            }
+        }
+        // public static void PreLoadActivityConfig()
+        // {
+        //     DealBeautyInfo();
+        // }
+
+        public static void PreLoadLimitedActivityConfig()
+        {
+            var bought = StorageManager.Instance.GetStorage<ActivityInfo>().LimitPackInfo.Bought;
+            limitedGroup.Clear();
+            foreach (var name in activityPhotos[PhotoType.LimitedGift])
+            {
+                
+                var group = GetPhotoByName(name).other;
+                if (bought.Contains(group))
+                {
+                    continue;
+                }
+                if (!limitedGroup.ContainsKey(group))
+                {
+                    limitedGroup.Add(group, new ());
+                }
+                limitedGroup[group].Add(name);
+            }
+
+            if (limitedGroup.Count > 0)
+            {
+                LimitedEntrance.CheckNextCurrentTag();
+            }
         }
     }
 }

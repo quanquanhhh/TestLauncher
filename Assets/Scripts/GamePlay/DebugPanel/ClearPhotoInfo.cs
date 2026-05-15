@@ -27,6 +27,9 @@ namespace GamePlay.DebugPanel
         public override void DebugFun()
         {
             base.DebugFun();
+            StorageManager.Instance.GetStorage<PhotoInfo>().Clear();
+            StorageManager.Instance.GetStorage<BaseInfo>().Clear();
+            StorageManager.Instance.GetStorage<ActivityInfo>().Clear();
             if (info.UserType == "A")
             {
                 info.UserType = "B";

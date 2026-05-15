@@ -154,7 +154,7 @@ namespace GamePlay.Activity.Pass
             StorageManager.Instance.GetStorage<ActivityInfo>().PassInfo;
 
         private string showName;
-        private bool vipFree => StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsPermanent;
+        private bool vipFree = false;// => StorageManager.Instance.GetStorage<BaseInfo>().Buff.IsLifeVip;
         public override void OnCreate()
         {
             base.OnCreate();

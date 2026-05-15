@@ -12,7 +12,7 @@ namespace GamePlay.UIMain.Widget
 
         private void OnVIPStateChange(VIPStateChange obj)
         {
-            if (!StorageManager.Instance.GetStorage<BaseInfo>().Buff.RemoveAds)
+            if (!UserUtility.IsRemoveAd)
             {
                 gameObject.SetActive(true);
             }

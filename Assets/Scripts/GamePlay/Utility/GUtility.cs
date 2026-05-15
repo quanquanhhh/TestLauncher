@@ -245,5 +245,24 @@ namespace GamePlay
 #endif
             }
         }
+
+
+        public static void PlayIv(string pos, Action callback)
+        {
+            if (UserUtility.IsRemoveAd)
+            {
+                callback?.Invoke();
+                return;
+            }
+            bool playIv = GameConfigSys.CheckIv();
+            if (playIv)
+            {
+                AdMgr.Instance.PlayIV(callback, pos);
+            }
+            else
+            {
+                callback?.Invoke();
+            }
+        }
     }
 }

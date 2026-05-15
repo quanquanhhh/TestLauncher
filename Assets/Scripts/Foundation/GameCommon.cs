@@ -12,7 +12,7 @@ namespace Foundation
     {
         public static string GameName;
         public static bool PlayerFirstOpenApp = false ;
-        public static bool AdSwitch = true; //资源包
+        public static bool AdSwitch = false;  // 广告开关， false 的时候就是资源包
         public static bool IsCoin = false;
         public static void InitSDKsByPlatform()
         {
